@@ -87,7 +87,7 @@
     @keyframes hammerSwing { 0%, 100% { transform: rotate(10deg); } 50% { transform: rotate(-30deg); } }
     .emergency-warning { font-size: 13px; color: #be185d; font-weight: 600; margin-top: 25px; background: rgba(255,228,230,0.8); padding: 8px 15px; border-radius: 12px; border: 1px dashed #fda4af; text-align: center;}
 
-    /* 🎬 โอเวอร์เลย์วิดีโอ (ล็อกหน้าจอ + ไม่มี controls) */
+    /* 🎬 โอเวอร์เลย์วิดีโอ (ล็อกหน้าจอ 100%) */
     #emergency-video-overlay { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(15, 23, 42, 0.98); z-index: 10020; display: none; flex-direction: column; justify-content: center; align-items: center; backdrop-filter: blur(20px); animation: fadeIn 0.8s; padding: 20px; overflow: hidden; }
     .video-glow-box { position: relative; padding: 6px; background: linear-gradient(135deg, #ff7eb3, #ff758c); border-radius: 24px; box-shadow: 0 0 40px rgba(255, 117, 140, 0.6), 0 0 80px rgba(255, 126, 179, 0.4); animation: pulseGlowBox 2s infinite alternate; width: 100%; max-width: 420px; }
     @keyframes pulseGlowBox { from { box-shadow: 0 0 30px rgba(255, 117, 140, 0.5); } to { box-shadow: 0 0 60px rgba(255, 117, 140, 0.8), 0 0 100px rgba(255, 126, 179, 0.6); } }
@@ -175,10 +175,8 @@
     .media-buttons { display: flex; gap: 10px; margin-top: 12px; }
     .record-btn, .image-upload-btn { flex: 1; border: 2px solid; padding: 12px; border-radius: 14px; font-family: 'Kanit'; font-weight: 600; cursor: pointer; transition: 0.3s; text-align: center; font-size: 14px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
     .record-btn { background: #fef08a; border-color: #fcd34d; color: #92400e; }
-    .record-btn:hover { background: #fde047; transform: translateY(-2px); }
     .record-btn.recording { background: #fca5a5; border-color: #ef4444; color: white; animation: pulse 1s infinite; }
     .image-upload-btn { background: #fce7f3; border-color: #fbcfe8; color: #be185d; }
-    .image-upload-btn:hover { background: #fbcfe8; transform: translateY(-2px); }
     
     .media-preview-box { display: none; background: #fffbeb; border: 1px dashed #f59e0b; padding: 10px; border-radius: 12px; margin-top: 10px; text-align: center; }
     .media-preview-box img { max-width: 100%; max-height: 150px; border-radius: 8px; object-fit: contain; margin-bottom: 5px; border: 1px solid #fcd34d; }
@@ -194,7 +192,7 @@
     .hint-input-wrapper input, .hint-input-wrapper textarea { width: 100%; border: 2px dashed #f59e0b; border-radius: 12px; padding: 14px; font-family: 'Kanit'; font-size: 15px; outline: none; background: #fffbeb; text-align: center; }
     .save-note-btn { margin-top: 15px; background: linear-gradient(135deg, #f59e0b, #d97706); color: white; border: none; padding: 15px 20px; border-radius: 16px; font-family: 'Kanit'; font-size: 17px; font-weight: 700; cursor: pointer; width: 100%; box-shadow: 0 6px 15px rgba(217, 119, 6, 0.4); }
 
-    /* 💌 ดีไซน์ใหม่ซองจดหมายจิ๋ว (Mini Envelopes) */
+    /* 💌 ดีไซน์ใหม่ซองจดหมายจิ๋ว (Mini Envelopes) ปิดข้อความไว้ ไม่ให้ลายตา */
     .notes-board { display: flex; flex-wrap: wrap; gap: 15px; justify-content: flex-start; border-top: 2px dashed #fcd34d; padding-top: 25px; margin-top: 15px;}
     .envelope-note { 
       width: calc(50% - 7.5px); aspect-ratio: 1.25; 
@@ -207,11 +205,20 @@
     }
     .envelope-note:nth-child(even) { animation-delay: 0.8s; animation-duration: 4.5s; }
     
-    .env-flap { position: absolute; top: 0; left: 0; width: 100%; height: 55%; background: rgba(255,255,255,0.9); clip-path: polygon(0 0, 100% 0, 50% 100%); border-bottom: 2px solid rgba(0,0,0,0.05); z-index: 2; }
+    /* รอยพับซองจดหมายด้านบน (Flap) */
+    .env-flap {
+      position: absolute; top: 0; left: 0; width: 100%; height: 55%;
+      background: rgba(255,255,255,0.9);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      border-bottom: 2px solid rgba(0,0,0,0.05);
+      z-index: 2;
+    }
+    
     .envelope-note:hover { transform: scale(1.05) translateY(-5px) !important; box-shadow: 0 12px 25px rgba(0,0,0,0.15); z-index: 10; }
     
     @keyframes floatNoteAnim { 0% { transform: translateY(0); } 50% { transform: translateY(-6px); } 100% { transform: translateY(0); } }
     
+    /* สีของซองจดหมาย */
     .envelope-note.note-may { background: linear-gradient(135deg, #e0f2fe, #f0f9ff); border: 2px solid #bae6fd; }
     .envelope-note.note-may .env-flap { background: #bae6fd; }
     .envelope-note.note-may .env-to { color: #0369a1; }
@@ -226,11 +233,13 @@
     
     .envelope-note.locked-note { background: linear-gradient(135deg, #f8fafc, #f1f5f9) !important; border: 2px dashed #cbd5e1 !important; }
     .envelope-note.locked-note .env-flap { background: #e2e8f0; }
+    
     .envelope-note.time-capsule { background: linear-gradient(135deg, #e2e8f0, #cbd5e1) !important; border: 2px dashed #94a3b8 !important; }
     .envelope-note.time-capsule .env-flap { background: #cbd5e1; }
     
     .env-seal { position: absolute; top: 45%; left: 50%; transform: translate(-50%, -50%); font-size: 24px; z-index: 4; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2)); }
     .env-seal.magic-pin { animation: floatBox 2s ease-in-out infinite, glowing 1.5s infinite alternate; font-size: 28px; }
+    
     .env-content { margin-top: 35px; display: flex; flex-direction: column; align-items: center; z-index: 3; }
     .env-to { font-size: 14px; font-weight: 700; word-break: break-word; line-height: 1.2; margin-bottom: 2px; background: rgba(255,255,255,0.7); padding: 2px 10px; border-radius: 10px;}
     .mini-icons { font-size: 12px; margin-top: 4px; }
@@ -289,6 +298,9 @@
     .best-btn { background-color: #f0f9ff; border-color: #bae6fd; color: #0284c7; }
     .white-btn { background-color: #f1f5f9; border-color: #cbd5e1; color: #475569; }
 
+    /* ✨ โซน 1 พ.ย. (อีเวนต์ต้อนรับเดือนใหม่) ✨ */
+    #nov1-experience-container { position: relative; z-index: 50; }
+    
     /* ✨ โซน 3 ก.ย. ✨ */
     #sept3-experience-container { position: relative; z-index: 50; }
     .envelope-box { position: relative; display: inline-block; margin-bottom: 20px; }
@@ -298,8 +310,12 @@
     .sparkle-heart { position: absolute; top: -10px; right: -10px; font-size: 30px; }
     .welcome-card { background: rgba(255, 255, 255, 0.95); border-radius: 28px; padding: 28px 20px; box-shadow: 0 15px 35px rgba(255, 182, 193, 0.4); border: 2px solid #ffffff; animation: popUp 0.9s ease-out 0.4s forwards; opacity: 0; }
     .next-btn { background: linear-gradient(135deg, #ff758c 0%, #ff7eb3 100%); color: #ffffff; border: none; padding: 14px 28px; font-size: 16px; font-weight: 600; font-family: 'Kanit'; border-radius: 30px; cursor: pointer; width: 100%; transition: all 0.3s ease; }
+    
+    /* 🎬 Video Wrapper สำหรับอีเวนต์ */
     .video-wrapper { width: 100%; border-radius: 28px; overflow: hidden; background: #000; border: 3px solid #ffffff; animation: popUp 0.5s ease-out forwards; }
-    .video-wrapper video { width: 100%; height: auto; display: block; }
+    /* ปิดไม่ให้มีปุ่ม controls กวนใจตอนดูวิดีโอ */
+    .video-wrapper video { width: 100%; height: auto; display: block; pointer-events: none; }
+    
     .big-rain-card { background: rgba(255, 255, 255, 0.95); border-radius: 28px; padding: 35px 20px; border: 2px solid #ffffff; width: 100%; animation: popUp 0.6s forwards; }
     .fade-item { opacity: 0; transform: translateY(40px) scale(0.95); transition: opacity 1.2s, transform 1.2s; }
     .fade-item.show { opacity: 1; transform: translateY(0) scale(1); }
@@ -391,7 +407,7 @@
       <div id="mailbox-status" class="shake-status">✨ ตู้ไปรษณีย์พร้อมแล้ว ลองเปิดดูสิ!</div>
       <button id="mailboxBtn" class="mail-btn" onclick="drawFromMailbox()">📬 สุ่มเปิดจดหมาย!</button>
       
-      <!-- จดหมายบิน -->
+      <!-- จดหมายบิน (ซ่อนไว้ก่อน) -->
       <div id="flying-letter" style="display: none; position: absolute; z-index: 100; font-size: 55px; filter: drop-shadow(0 10px 10px rgba(0,0,0,0.3));">💌</div>
     </div>
 
@@ -492,6 +508,29 @@
     <button class="back-cal-btn" onclick="backToCalendar()">🔙 กลับไปหน้าปฏิทิน</button>
   </div>
   
+  <!-- ✨ โซนความทรงจำ 1 พ.ย. (ต้อนรับเดือนใหม่) ✨ -->
+  <div id="nov1-experience-container" class="step-box" style="display: none;">
+    <div id="nov1-step-1" class="step-box">
+      <div class="envelope-box roll-in-anim"><div class="envelope-icon">📅</div><div class="sparkle-heart pulse-anim">✨</div></div>
+      <div class="welcome-card">
+        <div class="morning-title">Welcome to November! 🍂💖</div>
+        <p class="special-today-text" style="font-weight: 500; color: #475569; line-height: 1.6;">
+          เริ่มต้นเดือนใหม่แล้วนะคนเก่ง!<br>อะไรที่ไม่ดี เหนื่อย หรือเศร้า <br>ทิ้งมันไว้ที่เดือนเก่านะคะ 🧹💨<br><br>
+          เดือนนี้เป็นเดือนสำคัญของเรา <br>ขอให้มีแต่รอยยิ้มนะ สู้ๆ! ✌️🥰
+        </p>
+        <button class="next-btn bounce-anim" onclick="playNov1Video()">✨ ดูของขวัญต้อนรับเดือนใหม่ 🎁</button>
+      </div>
+    </div>
+    <div id="nov1-step-2" class="step-box" style="display: none;">
+      <div class="video-wrapper">
+        <video id="nov1Video" playsinline disablePictureInPicture style="pointer-events: none;">
+          <source src="13c2fea0-ede3-481f-a003-76bb4b6776e5.mp4" type="video/mp4">
+        </video>
+      </div>
+      <button id="nov1-finish-btn" class="next-btn bounce-anim" style="margin-top: 15px; display: none;" onclick="finishNov1Experience()">📝 ไปเขียนไดอารี่ของวันนี้กัน 💌</button>
+    </div>
+  </div>
+
   <!-- ✨ โซน 3 ก.ย. ✨ -->
   <div id="sept3-experience-container" class="step-box" style="display: none;">
     <div id="step-1-intro" class="step-box">
@@ -503,7 +542,7 @@
       </div>
     </div>
     <div id="step-2-video" class="step-box" style="display: none;">
-      <div class="video-wrapper"><video id="myVideo" playsinline muted><source src="https://ozonemassage.com/wp-content/uploads/2026/09/download-2.mp4" type="video/mp4"></video></div>
+      <div class="video-wrapper"><video id="myVideo" playsinline muted style="pointer-events: none;"><source src="https://ozonemassage.com/wp-content/uploads/2026/09/download-2.mp4" type="video/mp4"></video></div>
     </div>
     <div id="step-3-rain-text" class="step-box" style="display: none;">
       <div class="big-rain-card pulse-anim"><div class="rain-icon">🌧️</div><h1 class="big-rain-title">ไม่อยากให้เปียกฝนคนเดียวแล้ว</h1><p class="sub-rain-text">เดี๋ยวไม่สบายหรอกคนดื้อ!</p></div>
@@ -926,6 +965,29 @@
     }, 800);
   }
 
+  // ✨ โซน 1 พ.ย. ✨
+  function startNov1Experience() {
+    document.getElementById('dynamic-calendar-sec').style.display = 'none';
+    document.getElementById('nov1-experience-container').style.display = 'block';
+    document.getElementById('nov1-step-1').style.display = 'block';
+    document.getElementById('nov1-step-2').style.display = 'none';
+  }
+  
+  function playNov1Video() {
+    document.getElementById('nov1-step-1').style.display = 'none';
+    document.getElementById('nov1-step-2').style.display = 'block';
+    const vid = document.getElementById('nov1Video');
+    vid.play().catch(e=>console.log(e));
+    vid.onended = function() {
+      document.getElementById('nov1-finish-btn').style.display = 'block';
+    };
+  }
+  
+  function finishNov1Experience() {
+    document.getElementById('nov1-experience-container').style.display = 'none';
+    proceedToNotesBoard(1); 
+  }
+
   // 📅 ระบบจัดการเดือน
   function requestMonthAccess(mIndex) {
     const realMonth = new Date().getMonth(); pendingMonthIndex = mIndex;
@@ -1009,6 +1071,7 @@
 
   function clickDay(day) {
     if (currentViewingMonthIndex === 8 && day === 3) { document.getElementById('sept3ChoiceModal').style.display = 'flex'; lockScroll(); } 
+    else if (currentViewingMonthIndex === 10 && day === 1) { startNov1Experience(); } // ✨ เข้า Event 1 พ.ย.
     else if (currentViewingMonthIndex === 10 && day === 21) { document.getElementById('nov21Modal').style.display = 'flex'; lockScroll(); }
     else if (currentViewingMonthIndex === 10 && day === 24) { document.getElementById('loyKrathongModal').style.display = 'flex'; lockScroll(); }
     else { proceedToNotesBoard(day); }
@@ -1156,10 +1219,15 @@
   function goHome() {
     document.getElementById('home-btn').style.display = 'none'; currentViewingDay = null; noteToUnlock = null; 
     document.getElementById('daily-notes-sec').style.display = 'none'; document.getElementById('dynamic-calendar-sec').style.display = 'none';
-    const bgMusic = document.getElementById('bgMusic'); const video = document.getElementById('myVideo');
-    if (bgMusic) bgMusic.pause(); if (video) video.pause();
+    
+    // เคลียร์วิดีโอ 3 ก.ย. และ 1 พ.ย.
+    const bgMusic = document.getElementById('bgMusic'); const video = document.getElementById('myVideo'); const nov1Video = document.getElementById('nov1Video');
+    if (bgMusic) bgMusic.pause(); if (video) video.pause(); if (nov1Video) nov1Video.pause();
+    
     document.getElementById('sept3-experience-container').style.display = 'none';
     document.getElementById('step-1-intro').style.display = 'block'; document.getElementById('step-2-video').style.display = 'none'; document.getElementById('step-3-rain-text').style.display = 'none'; document.getElementById('step-4-main').style.display = 'none'; document.getElementById('step-5-final').style.display = 'none'; document.getElementById('typewriter-text').innerHTML = ''; typeIndex = 0; 
+    
+    document.getElementById('nov1-experience-container').style.display = 'none';
     document.getElementById('memory-box-step').style.display = 'block'; document.getElementById('memory-box-step').scrollIntoView({ behavior: 'smooth' }); 
   }
 
