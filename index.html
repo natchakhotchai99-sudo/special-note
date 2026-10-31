@@ -30,8 +30,10 @@
     @keyframes glowing { from { text-shadow: 0 0 5px #fff, 0 0 10px #7dd3fc; } to { text-shadow: 0 0 10px #fff, 0 0 20px #f472b6; } }
     .float-anim { animation: floatBox 3s ease-in-out infinite; }
     @keyframes floatBox { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
-    .sparkle { position: absolute; font-size: 20px; pointer-events: none; animation: sparkleAnim 1.5s infinite; z-index: 10; }
-    @keyframes sparkleAnim { 0% { transform: scale(0) rotate(0deg); opacity: 0; } 50% { transform: scale(1.5) rotate(180deg); opacity: 1; } 100% { transform: scale(0) rotate(360deg); opacity: 0; } }
+    
+    /* ✨ เอฟเฟกต์ละอองเวทมนตร์ (Magical Dust) แบบใหม่ ✨ */
+    .magical-dust { position: fixed; bottom: -10vh; pointer-events: none; z-index: 0; animation: floatMagic linear infinite; opacity: 0; filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.8)); }
+    @keyframes floatMagic { 0% { transform: translateY(0) translateX(0) scale(0.3) rotate(0deg); opacity: 0; } 10% { opacity: 0.9; } 50% { transform: translateY(-60vh) translateX(20px) scale(1) rotate(180deg); } 90% { opacity: 0.8; } 100% { transform: translateY(-120vh) translateX(-20px) scale(1.5) rotate(360deg); opacity: 0; } }
 
     /* 🎁 Greeting Screen */
     #greeting-overlay { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: linear-gradient(135deg, #e0f2fe 0%, #fce7f3 100%); z-index: 10005; display: flex; flex-direction: column; justify-content: center; align-items: center; transition: opacity 0.8s ease, transform 0.8s ease; }
@@ -47,8 +49,6 @@
     .home-btn:hover, .home-btn:active { transform: scale(0.9) rotate(-10deg); }
     .back-cal-btn { background: #f8fafc; color: #475569; border: 2px solid #cbd5e1; width: 100%; margin-top: 15px; font-size: 15px; border-radius: 16px; padding: 12px; cursor: pointer; font-weight: 600; font-family: 'Kanit'; transition: background 0.2s, transform 0.2s; }
     .back-cal-btn:hover { background: #f1f5f9; transform: translateY(-2px); border-color: #94a3b8;}
-    .floating-item-bg { position: fixed; font-size: 22px; color: rgba(244, 114, 182, 0.3); pointer-events: none; z-index: 0; animation: floatUp 6s linear infinite; }
-    @keyframes floatUp { 0% { transform: translateY(100vh) scale(0.8) rotate(0deg); opacity: 0; } 50% { opacity: 0.8; } 100% { transform: translateY(-10vh) scale(1.2) rotate(360deg); opacity: 0; } }
 
     .cute-container { width: 100%; max-width: 440px; min-height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 20px 16px; text-align: center; position: relative; z-index: 1; }
     .step-box { width: 100%; animation: slideUpFade 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
@@ -70,7 +70,7 @@
     .glass-liquid { height: 100%; width: 0%; background: linear-gradient(90deg, #7dd3fc, #fbcfe8, #f472b6); box-shadow: 0 0 20px #f472b6, inset 0 2px 5px rgba(255,255,255,0.6); border-radius: 18px; transition: width 1.5s cubic-bezier(0.25, 1, 0.5, 1); position: relative; }
     .glass-liquid::after { content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background-image: radial-gradient(circle, rgba(255,255,255,0.6) 15%, transparent 20%), radial-gradient(circle, rgba(255,255,255,0.4) 15%, transparent 20%); background-size: 15px 15px, 20px 20px; background-position: 0 0, 10px 10px; animation: bubbles 2s linear infinite; border-radius: 18px; }
 
-    /* 🚨 ตู้กระจกทุบเมื่อคิดถึงฉุกเฉิน (Emergency Miss You 3D) */
+    /* 🚨 ตู้กระจกทุบเมื่อคิดถึงฉุกเฉิน */
     .emergency-wrapper { margin-bottom: 25px; background: #ffffff; padding: 25px 20px; border-radius: 28px; border: 4px solid #fce7f3; box-shadow: 0 15px 35px rgba(244, 114, 182, 0.15); display: flex; flex-direction: column; align-items: center; position: relative; overflow: hidden; }
     .emergency-wrapper::before { content:''; position: absolute; top:0; left:0; right:0; height: 8px; background: repeating-linear-gradient(45deg, #7dd3fc, #7dd3fc 10px, #fbcfe8 10px, #fbcfe8 20px); }
     .emergency-title { font-size: 16px; font-weight: 700; color: #0284c7; margin-bottom: 25px; margin-top: 10px; }
@@ -86,7 +86,7 @@
     @keyframes hammerSwing { 0%, 100% { transform: rotate(10deg); } 50% { transform: rotate(-30deg); } }
     .emergency-warning { font-size: 13px; color: #db2777; font-weight: 600; margin-top: 25px; background: #fdf2f8; padding: 8px 15px; border-radius: 12px; border: 1px dashed #fbcfe8; text-align: center;}
 
-    /* 🎬 โอเวอร์เลย์วิดีโอ (ล็อกหน้าจอ 100%) */
+    /* 🎬 โอเวอร์เลย์วิดีโอ (ล็อกหน้าจอ 100% + ไร้ปุ่มหยุด) */
     #emergency-video-overlay { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(15, 23, 42, 0.98); z-index: 10020; display: none; flex-direction: column; justify-content: center; align-items: center; backdrop-filter: blur(20px); animation: fadeIn 0.8s; padding: 20px; overflow: hidden; }
     .video-glow-box { position: relative; padding: 6px; background: linear-gradient(135deg, #38bdf8, #f472b6); border-radius: 24px; box-shadow: 0 0 40px rgba(56, 189, 248, 0.4), 0 0 80px rgba(244, 114, 182, 0.3); animation: pulseGlowBoxBlue 2s infinite alternate; width: 100%; max-width: 420px; }
     @keyframes pulseGlowBoxBlue { from { box-shadow: 0 0 30px rgba(56, 189, 248, 0.4); } to { box-shadow: 0 0 60px rgba(244, 114, 182, 0.6), 0 0 100px rgba(56, 189, 248, 0.5); } }
@@ -96,25 +96,26 @@
     .close-video-btn { margin-top: 30px; background: transparent; color: #e0f2fe; border: 2px solid #bae6fd; padding: 12px 35px; border-radius: 30px; font-size: 16px; font-family: 'Kanit'; font-weight: 700; cursor: pointer; transition: all 0.3s; }
     .close-video-btn:hover { background: #bae6fd; color: #0284c7; box-shadow: 0 0 20px rgba(186, 230, 253, 0.5); }
 
-    /* 📮💌 ตู้ไปรษณีย์เวทมนตร์ (Magical Mailbox) */
+    /* 📮💌 ตู้ไปรษณีย์เวทมนตร์ (กลับมาเป็นสีแดง!) */
     .mailbox-wrapper { margin-bottom: 25px; position: relative; width: 100%; display: flex; flex-direction: column; align-items: center; background: #fdf2f8; padding: 25px 20px 20px 20px; border-radius: 24px; border: 3px dashed #fbcfe8; box-shadow: inset 0 0 20px rgba(244, 114, 182, 0.1); }
     .mailbox-header { font-size: 17px; font-weight: 700; color: #db2777; margin-bottom: 8px; }
     .mailbox-instruction { font-size: 13px; color: #0284c7; margin-bottom: 25px; background: rgba(255,255,255,0.7); padding: 5px 15px; border-radius: 12px; font-weight: 500; text-align: center; }
     
-    .mailbox-body { width: 140px; height: 160px; background: linear-gradient(135deg, #38bdf8, #ec4899); border-radius: 70px 70px 10px 10px; border: 5px solid #e2e8f0; position: relative; display: flex; flex-direction: column; align-items: center; box-shadow: inset -5px -5px 15px rgba(0,0,0,0.2), 0 10px 20px rgba(0,0,0,0.15); cursor: pointer; transition: transform 0.2s; z-index: 5; }
+    /* ตู้ไปรษณีย์สีแดงคลาสสิก */
+    .mailbox-body { width: 140px; height: 160px; background: linear-gradient(135deg, #ef4444, #b91c1c); border-radius: 70px 70px 10px 10px; border: 5px solid #7f1d1d; position: relative; display: flex; flex-direction: column; align-items: center; box-shadow: inset -5px -5px 15px rgba(0,0,0,0.3), 0 10px 20px rgba(0,0,0,0.3); cursor: pointer; transition: transform 0.2s; z-index: 5; }
     .mailbox-body:hover { transform: translateY(-5px); }
     .mailbox-body:active { transform: scale(0.95); }
     
-    .mailbox-door { width: 90px; height: 110px; background: #f8fafc; border: 3px solid #cbd5e1; border-radius: 45px 45px 8px 8px; margin-top: 25px; position: relative; box-shadow: inset 0 2px 5px rgba(0,0,0,0.05); display: flex; flex-direction: column; align-items: center; padding-top: 15px; overflow: hidden; }
-    .mailbox-slot { width: 60px; height: 12px; background: #334155; border-radius: 6px; box-shadow: inset 0 4px 6px rgba(0,0,0,0.5); position: relative; z-index: 10; }
+    .mailbox-door { width: 90px; height: 110px; background: #dc2626; border: 3px solid #991b1b; border-radius: 45px 45px 8px 8px; margin-top: 25px; position: relative; box-shadow: inset 0 2px 5px rgba(255,255,255,0.2); display: flex; flex-direction: column; align-items: center; padding-top: 15px; overflow: hidden; }
+    .mailbox-slot { width: 60px; height: 12px; background: #450a0a; border-radius: 6px; box-shadow: inset 0 4px 6px rgba(0,0,0,0.8); position: relative; z-index: 10; }
     
-    .sticking-letter { position: absolute; font-size: 35px; filter: drop-shadow(0 2px 3px rgba(0,0,0,0.2)); z-index: 5; transition: transform 0.3s; }
+    .sticking-letter { position: absolute; font-size: 35px; filter: drop-shadow(0 2px 3px rgba(0,0,0,0.4)); z-index: 5; transition: transform 0.3s; }
     .sl-1 { top: 20px; left: 10px; transform: rotate(-15deg); }
     .sl-2 { top: 25px; right: 5px; transform: rotate(20deg); }
     .sl-3 { top: 15px; left: 25px; font-size: 40px; transform: rotate(5deg); }
     .mailbox-body:hover .sticking-letter { transform: translateY(-5px) rotate(0deg); }
     
-    .mailbox-pole { width: 20px; height: 40px; background: linear-gradient(to right, #cbd5e1, #f1f5f9, #cbd5e1); border-radius: 4px; box-shadow: 0 5px 10px rgba(0,0,0,0.1); position: relative; z-index: 4; margin-top: -5px;}
+    .mailbox-pole { width: 20px; height: 40px; background: linear-gradient(to right, #475569, #94a3b8, #475569); border-radius: 4px; box-shadow: 0 5px 10px rgba(0,0,0,0.2); position: relative; z-index: 4; margin-top: -5px;}
     
     .flying-letter-anim { animation: flyOutLetter 1.5s cubic-bezier(0.25, 1, 0.5, 1) forwards; position: absolute; z-index: 100; font-size: 55px; pointer-events: none; filter: drop-shadow(0 10px 10px rgba(0,0,0,0.2));}
     @keyframes flyOutLetter { 
@@ -124,14 +125,14 @@
       100% { top: 50%; left: 50%; transform: translate(-50%, -50%) scale(3) rotate(0deg); opacity: 0; } 
     }
 
-    .shake-status { font-size: 14px; font-weight: 600; color: #0284c7; margin-bottom: 10px; display: none; background: #e0f2fe; padding: 6px 14px; border-radius: 12px; border: 1px dashed #7dd3fc; animation: popUp 0.3s; margin-top: 15px;}
+    .shake-status { font-size: 14px; font-weight: 600; color: #0369a1; margin-bottom: 10px; display: none; background: #e0f2fe; padding: 6px 14px; border-radius: 12px; border: 1px dashed #7dd3fc; animation: popUp 0.3s; margin-top: 15px;}
     
-    .mail-btn { background: linear-gradient(135deg, #38bdf8, #f472b6); color: white; border: 3px solid #fff; padding: 12px 35px; border-radius: 25px; font-size: 17px; font-weight: 700; font-family: 'Kanit'; cursor: pointer; box-shadow: 0 6px 15px rgba(244, 114, 182, 0.3); transition: transform 0.2s; animation: pulseGlowMix 2s infinite; margin-top: 10px; }
+    .mail-btn { background: linear-gradient(135deg, #38bdf8, #0ea5e9); color: white; border: 3px solid #bae6fd; padding: 12px 35px; border-radius: 25px; font-size: 17px; font-weight: 700; font-family: 'Kanit'; cursor: pointer; box-shadow: 0 6px 15px rgba(14, 165, 233, 0.4); transition: transform 0.2s; animation: pulseGlowBlue 2s infinite; margin-top: 10px; }
     .mail-btn:active { transform: scale(0.92); }
     .mail-btn:disabled { background: #94a3b8; border-color: #cbd5e1; box-shadow: none; cursor: not-allowed; animation: none; transform: none; }
 
     /* ปุ่มๆ */
-    .choice-btn { padding: 12px 16px; border-radius: 14px; border: 2px solid #bae6fd; font-family: 'Kanit', sans-serif; font-size: 15px; font-weight: 600; color: #0284c7; cursor: pointer; transition: transform 0.2s ease, box-shadow 0.2s ease; background: #fff;}
+    .choice-btn { padding: 12px 16px; border-radius: 14px; border: 2px solid #e0f2fe; font-family: 'Kanit', sans-serif; font-size: 15px; font-weight: 600; color: #0284c7; cursor: pointer; transition: transform 0.2s ease, box-shadow 0.2s ease; background: #fff;}
     .choice-btn:active { transform: scale(0.95); }
     
     .today-btn { background: linear-gradient(135deg, #7dd3fc, #f472b6); color: white; border: none; width: 100%; margin-bottom: 20px; font-size: 17px; box-shadow: 0 6px 20px rgba(56, 189, 248, 0.4); animation: pulseGlowMix 2s infinite; display: flex; align-items: center; justify-content: center; gap: 8px;}
@@ -163,7 +164,7 @@
     .crown-icon { position: absolute; top: -10px; font-size: 16px; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2)); z-index: 6; animation: floatBox 2s infinite; }
     .locked-legend-box { display: none; margin-top: 20px; padding: 15px; background: #fdf2f8; border: 2px dashed #fbcfe8; border-radius: 16px; font-size: 14px; color: #db2777; font-weight: 600; text-align: center; box-shadow: 0 4px 10px rgba(244,114,182,0.1); animation: popUp 0.5s; }
 
-    /* 📝 กระดานเขียนโน้ต (ธีม ฟ้า-ชมพู) */
+    /* 📝 กระดานโน้ต (หน้าป้อนข้อมูล) ธีม ฟ้า-ชมพู */
     .shared-note-box { background: #ffffff; border: 2px dashed #fbcfe8; border-radius: 20px; padding: 18px; text-align: left; margin-bottom: 15px; position: relative; box-shadow: inset 0 0 15px rgba(244, 114, 182, 0.1); transition: background 0.3s; }
     .shared-note-title { font-size: 17px; font-weight: 700; color: #0284c7; margin-bottom: 15px; display: flex; align-items: center; justify-content: center; gap: 8px; border-bottom: 1px dashed #7dd3fc; padding-bottom: 12px; }
     
@@ -215,20 +216,11 @@
     }
     .envelope-note:nth-child(even) { animation-delay: 0.8s; animation-duration: 4.5s; }
     
-    /* รอยพับซองจดหมายด้านบน (Flap) */
-    .env-flap {
-      position: absolute; top: 0; left: 0; width: 100%; height: 55%;
-      background: rgba(255,255,255,0.9);
-      clip-path: polygon(0 0, 100% 0, 50% 100%);
-      border-bottom: 2px solid rgba(0,0,0,0.03);
-      z-index: 2;
-    }
-    
+    .env-flap { position: absolute; top: 0; left: 0; width: 100%; height: 55%; background: rgba(255,255,255,0.9); clip-path: polygon(0 0, 100% 0, 50% 100%); border-bottom: 2px solid rgba(0,0,0,0.03); z-index: 2; }
     .envelope-note:hover { transform: scale(1.05) translateY(-5px) !important; box-shadow: 0 12px 25px rgba(0,0,0,0.12); z-index: 10; }
     
     @keyframes floatNoteAnim { 0% { transform: translateY(0); } 50% { transform: translateY(-6px); } 100% { transform: translateY(0); } }
     
-    /* สีของซองจดหมาย */
     .envelope-note.note-may { background: linear-gradient(135deg, #fdf2f8, #fff); border: 2px solid #fbcfe8; }
     .envelope-note.note-may .env-flap { background: #fbcfe8; }
     .envelope-note.note-may .env-to { color: #db2777; }
@@ -253,14 +245,12 @@
     .env-content { margin-top: 35px; display: flex; flex-direction: column; align-items: center; z-index: 3; }
     .env-to { font-size: 14px; font-weight: 700; word-break: break-word; line-height: 1.2; margin-bottom: 2px; background: rgba(255,255,255,0.8); padding: 2px 10px; border-radius: 10px;}
     .mini-icons { font-size: 12px; margin-top: 4px; }
-    .mini-hint { font-size: 10px; margin-top: 8px; padding: 2px 8px; border-radius: 10px; font-weight: 600; background: rgba(255,255,255,0.9); color: #64748b;}
-    .envelope-note.unlocked-past-note .mini-hint { background: #e0f2fe; color: #0284c7; border: 1px solid #7dd3fc; }
     .mini-time-stamp { font-size: 9px; margin-top: 6px; opacity: 0.6; font-weight: 500; color: #64748b; }
 
-    /* 🌟 Modals กลาง (สำหรับอ่านจดหมาย/โน้ต) ใช้ Layout แบบเดียวกันเป๊ะๆ */
+    /* 🌟 Modals */
     .popup-modal { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(15, 23, 42, 0.75); display: none; justify-content: center; align-items: center; z-index: 10000; padding: 20px; backdrop-filter: blur(8px); overflow: hidden; }
     
-    /* 💌 ดีไซน์หน้าต่างอ่านจดหมายที่จัดโครงสร้างใหม่ให้อยู่ตรงกลางจอ 100% */
+    /* 💌 ดีไซน์หน้าต่างอ่านจดหมาย/โน้ตที่จัดโครงสร้างใหม่ให้อยู่ตรงกลางจอ และ Scroll ได้เนียนๆ */
     .read-note-content { background: #ffffff; border: 4px solid #fbcfe8; border-radius: 28px; padding: 40px 24px 24px 24px; text-align: left; max-width: 360px; width: 100%; box-shadow: 0 20px 50px rgba(0,0,0,0.2); animation: popUp 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); position: relative; max-height: 85vh; display: flex; flex-direction: column; }
     .read-note-pin { position: absolute; top: -20px; left: 50%; transform: translateX(-50%); font-size: 45px; filter: drop-shadow(0 5px 8px rgba(0,0,0,0.2)); z-index: 5; flex-shrink: 0;}
     .read-note-fromto { font-weight: 700; color: #0284c7; font-size: 18px; margin-bottom: 15px; border-bottom: 2px dashed #bae6fd; padding-bottom: 12px; text-align: center; flex-shrink: 0;}
@@ -320,9 +310,6 @@
     .next-btn { background: linear-gradient(135deg, #38bdf8 0%, #f472b6 100%); color: #ffffff; border: none; padding: 14px 28px; font-size: 16px; font-weight: 600; font-family: 'Kanit'; border-radius: 30px; cursor: pointer; width: 100%; transition: all 0.3s ease; box-shadow: 0 4px 15px rgba(244, 114, 182, 0.3);}
     
     .video-wrapper { width: 100%; border-radius: 28px; overflow: hidden; background: #000; border: 3px solid #ffffff; animation: popUp 0.5s ease-out forwards; }
-    /* ปิด controls วิดีโอ */
-    .video-wrapper video { width: 100%; height: auto; display: block; pointer-events: none; }
-    
     .big-rain-card { background: rgba(255, 255, 255, 0.95); border-radius: 28px; padding: 35px 20px; border: 2px solid #ffffff; width: 100%; animation: popUp 0.6s forwards; }
     .fade-item { opacity: 0; transform: translateY(40px) scale(0.95); transition: opacity 1.2s, transform 1.2s; }
     .fade-item.show { opacity: 1; transform: translateY(0) scale(1); }
@@ -352,12 +339,12 @@
   <button class="open-box-btn" onclick="openPackage()">✨ แตะเพื่อเปิดกล่อง!</button>
 </div>
 
-<!-- 🚨 โอเวอร์เลย์วิดีโอฉุกเฉิน (ล็อกหน้าจอ + ไร้ปุ่มกวนใจเล่นอัตโนมัติ) -->
+<!-- 🚨 โอเวอร์เลย์วิดีโอฉุกเฉิน (ล็อกหน้าจอ + ไร้ปุ่มกวนใจ) -->
 <div id="emergency-video-overlay">
   <div style="font-size: 24px; color: #38bdf8; font-weight: 700; margin-bottom: 20px; font-family: 'Kanit';" class="magic-glow">💖 Emergency Miss You 💖</div>
   <div class="video-glow-box">
-    <!-- เอา controls ออก และใช้ pointer-events: none -->
-    <video id="emergency-video" playsinline disablePictureInPicture style="pointer-events: none;">
+    <!-- เอา controls ออก และใช้ pointer-events: none ป้องกันการกด -->
+    <video id="emergency-video" playsinline disablePictureInPicture>
       <source src="ae59483c-7771-4b6c-a736-d52859c39d23.mp4" type="video/mp4">
     </video>
   </div>
@@ -395,13 +382,12 @@
       </div>
     </div>
 
-    <!-- 📮💌 ตู้ไปรษณีย์เวทมนตร์ (Magical Mailbox) ดึงโน้ตอดีตมาสุ่ม -->
+    <!-- 📮💌 ตู้ไปรษณีย์เวทมนตร์ (สีแดง) -->
     <div class="mailbox-wrapper">
       <div class="mailbox-header">📮 ตู้จดหมายแห่งความทรงจำ 💌</div>
       <div class="mailbox-instruction">เปิดอ่านข้อความที่เราเคยเขียนหากันในเดือนที่ผ่านมา...<br><span style="font-size:10px; color:#0369a1;">(สุ่มเปิดอ่านได้วันละ 1 ฉบับนะ!)</span></div>
       
       <div class="mailbox-body" onclick="drawFromMailbox()">
-         <div class="mailbox-flag" id="mailboxFlag" style="position: absolute; right: -8px; top: 20px; width: 15px; height: 40px; background: #fbbf24; border-radius: 8px; transform-origin: bottom; transform: rotate(15deg); transition: transform 0.5s; z-index: 1;"></div>
          <div class="mailbox-door">
             <div class="mailbox-slot"></div>
             <div class="sticking-letter sl-1">✉️</div>
@@ -414,7 +400,6 @@
       <div id="mailbox-status" class="shake-status">✨ ตู้ไปรษณีย์พร้อมแล้ว ลองเปิดดูสิ!</div>
       <button id="mailboxBtn" class="mail-btn" onclick="drawFromMailbox()">📬 สุ่มเปิดจดหมาย!</button>
       
-      <!-- จดหมายบิน (ซ่อนไว้ก่อน) -->
       <div id="flying-letter" style="display: none; position: absolute; z-index: 100; font-size: 55px; filter: drop-shadow(0 10px 10px rgba(0,0,0,0.3));">💌</div>
     </div>
 
@@ -453,7 +438,7 @@
     </div>
   </div>
 
-  <!-- 📝 กระดานโน้ตเฉพาะวัน -->
+  <!-- 📝 กระดานโน้ตเฉพาะวัน (สีฟ้า-ชมพู) -->
   <div id="daily-notes-sec" class="step-box card-base" style="display: none;">
     <div class="shared-note-box">
       <div class="shared-note-title" id="daily-note-title">📌 กระดานจดหมายวันที่ X</div>
@@ -523,7 +508,7 @@
         <div class="morning-title">Welcome to November! 🍂💖</div>
         <p class="special-today-text" style="font-weight: 500; color: #475569; line-height: 1.6;">
           เริ่มต้นเดือนใหม่แล้วนะคนเก่ง!<br>อะไรที่ไม่ดี เหนื่อย หรือเศร้า <br>ทิ้งมันไว้ที่เดือนเก่านะคะ 🧹💨<br><br>
-          พิเศษหน่อยเพราะเดือนนี้เป็นเดือนสำคัญของพี่ <br> ไม่รู้ว่าที่ผ่านมาเจอเรื่องหนักแค่ไหนแต่ต่อไปเราจะสร้างความทรงจำที่ดีด้วยกันไปทุกเดือนนะ! ✌️🥰
+          พิเศษหน่อยเพราะเดือนนี้เป็นเดือนสำคัญของพี่ <br> ไม่รู้ว่าที่ผ่านมาเจอเรื่องหนักแค่ไหนแต่ต่อไปพี่จะมีเด็กดื้อคนนี้คอยอยู่ข้างๆเสมอไม่ทิ้งไปไหน! ✌️🥰
         </p>
         <button class="next-btn bounce-anim" onclick="playNov1Video()">✨ ดูของขวัญต้อนรับเดือนใหม่ 🎁</button>
       </div>
@@ -680,9 +665,8 @@
   </div>
 </div>
 
-<!-- 🔮 ป๊อปอัปอ่านจดหมายจากตู้ไปรษณีย์ (Scrollable แก้ให้รูปไม่ล้นแล้ว) -->
+<!-- 🔮 ป๊อปอัปอ่านจดหมายจากตู้ไปรษณีย์ (Scrollable กลางจอเป๊ะ) -->
 <div id="drawnLetterModal" class="popup-modal">
-  <!-- ใช้ดีไซน์เดียวกับป๊อปอัปเปิดโน้ตเป๊ะๆ เพื่อแก้บั๊กจัดกลางจอ -->
   <div class="read-note-content" style="border-color: #f472b6; background: #fff0f3;">
     <div class="read-note-pin" style="font-size: 45px;">💌</div>
     <div class="read-note-fromto" style="color: #db2777; border-bottom-color: #fbcfe8;">จดหมายความทรงจำ</div>
@@ -738,7 +722,7 @@
   </div>
 </div>
 
-<!-- 💌 Popup สำหรับเปิดอ่านโน้ต (Scrollable) -->
+<!-- 💌 Popup สำหรับเปิดอ่านโน้ตปกติ (Scrollable) -->
 <div id="noteDetailModal" class="popup-modal">
   <div class="read-note-content">
     <div class="read-note-pin" id="detailPinIcon">📌</div>
@@ -807,6 +791,22 @@
   }
   updateTimeGreeting();
 
+  // ✨ เอฟเฟกต์ละอองเวทมนตร์ 
+  function createMagicDust() {
+    const container = document.getElementById('heart-bg-container');
+    const symbols = ['✨', '⭐', '💖', '🌟', '🫧', '💫'];
+    for(let i=0; i<35; i++) {
+      const item = document.createElement('div');
+      item.classList.add('magical-dust');
+      item.innerText = symbols[Math.floor(Math.random() * symbols.length)];
+      item.style.left = Math.random() * 100 + 'vw';
+      item.style.fontSize = (Math.random() * 15 + 10) + 'px';
+      item.style.animationDuration = (Math.random() * 8 + 6) + 's';
+      item.style.animationDelay = (Math.random() * 5) + 's';
+      container.appendChild(item);
+    }
+  }
+
   // 🚨 ระบบทุบกระจกฉุกเฉิน
   let smashCount = 0;
   function smashGlass() {
@@ -839,7 +839,7 @@
     const video = document.getElementById('emergency-video'); video.pause(); video.currentTime = 0; 
   }
 
-  // 📮💌 ตู้ไปรษณีย์เวทมนตร์ (Magical Mailbox) ดึงโน้ตอดีตมาสุ่ม
+  // 📮💌 ตู้ไปรษณีย์เวทมนตร์ (ดึงเฉพาะอดีต)
   let mailboxState = null; 
   let isMailboxPlaying = false;
   let pastNotesPool = [];
@@ -971,6 +971,7 @@
     greeting.style.opacity = '0'; greeting.style.transform = 'scale(1.2)';
     setTimeout(() => {
       greeting.style.display = 'none'; document.getElementById('main-app-container').style.display = 'flex'; 
+      createMagicDust(); 
     }, 800);
   }
 
@@ -994,7 +995,7 @@
   
   function finishNov1Experience() {
     const v = document.getElementById('nov1Video');
-    v.pause(); v.currentTime = 0; // ตัดเสียงออกชัวร์ๆ
+    v.pause(); v.currentTime = 0; 
     document.getElementById('nov1-experience-container').style.display = 'none';
     proceedToNotesBoard(1); 
   }
@@ -1055,7 +1056,7 @@
           extraClass = 'nov21-day'; crownHtml = '<div class="crown-icon" style="animation: none;">🤍</div>'; 
       }
       else if (currentViewingMonthIndex === 10 && i === 24) { 
-          extraClass = 'loy-krathong-day'; crownHtml = ''; // ไม่ให้เด่น รอให้กดเข้าไปถึงจะเจอ
+          extraClass = 'loy-krathong-day'; crownHtml = ''; 
       }
 
       grid.innerHTML += `<div class="day ${extraClass}" id="cal-day-${i}" onclick="clickDay(${i})">${crownHtml}${i}</div>`;
@@ -1160,7 +1161,6 @@
       let senderClass = note.from && note.from.includes('มาย') ? ' note-may' : ' note-k';
       let pinIcon = '💖'; let isUnlockedPast = false;
 
-      // ปิดไม่ให้เห็นข้อความด้านหน้า ให้ดูเป็นซองจดหมายคลีนๆ
       if (timeCapsule) { 
         noteEl.className = 'envelope-note time-capsule' + senderClass; pinIcon = '⏳'; 
       } 
