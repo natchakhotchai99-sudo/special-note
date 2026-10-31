@@ -83,26 +83,40 @@
     .close-video-btn { margin-top: 30px; background: transparent; color: #ff7eb3; border: 2px solid #ff7eb3; padding: 12px 35px; border-radius: 30px; font-size: 16px; font-family: 'Kanit'; font-weight: 700; cursor: pointer; transition: all 0.3s; }
     .close-video-btn:hover { background: #ff7eb3; color: #fff; box-shadow: 0 0 20px rgba(255, 126, 179, 0.5); }
 
-    /* 🕹️ ตู้คีบ */
-    .claw-wrapper { margin-bottom: 25px; position: relative; width: 100%; display: flex; flex-direction: column; align-items: center; background: #fffdf0; padding: 25px 20px 15px 20px; border-radius: 24px; border: 3px dashed #f59e0b; box-shadow: inset 0 0 20px rgba(245, 158, 11, 0.15); }
-    .claw-header { font-size: 17px; font-weight: 700; color: #d97706; margin-bottom: 10px; }
-    .claw-instruction { font-size: 13px; color: #b45309; margin-bottom: 20px; background: rgba(255,255,255,0.7); padding: 5px 15px; border-radius: 12px; font-weight: 500; text-align: center; }
-    .claw-machine-box { width: 220px; height: 200px; background: linear-gradient(to bottom, #bae6fd 0%, #e0f2fe 100%); border: 6px solid #fbbf24; border-radius: 16px 16px 4px 4px; position: relative; overflow: hidden; box-shadow: inset 0 10px 20px rgba(0,0,0,0.1), 0 8px 15px rgba(0,0,0,0.1); margin-bottom: 15px; display: flex; flex-direction: column; }
-    .claw-roof { position: absolute; top: 0; left: 0; width: 100%; height: 12px; background: #f59e0b; z-index: 15; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
-    .claw-arm-container { position: absolute; top: 12px; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; z-index: 10; transition: left 0.5s ease-out; }
-    .claw-moving { animation: clawSwing 2.5s ease-in-out infinite alternate; }
-    @keyframes clawSwing { 0% { left: 20%; } 100% { left: 80%; } }
-    .claw-line { width: 4px; height: 25px; background: #94a3b8; transition: height 0.8s cubic-bezier(0.25, 1, 0.5, 1); box-shadow: -1px 0 2px rgba(0,0,0,0.2); }
-    .claw-hand { font-size: 40px; line-height: 0.8; margin-top: -2px; filter: drop-shadow(0 5px 5px rgba(0,0,0,0.3)); position: relative; z-index: 12;}
-    .grabbed-capsule { position: absolute; bottom: -20px; left: 50%; transform: translateX(-50%); font-size: 25px; display: none; z-index: 11; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.4));}
-    .capsule-pile { position: absolute; bottom: -10px; left: 0; width: 100%; text-align: center; font-size: 38px; line-height: 0.6; z-index: 5; filter: drop-shadow(0 3px 6px rgba(0,0,0,0.3)); user-select: none; letter-spacing: -8px;}
-    .claw-btn { background: linear-gradient(135deg, #ec4899, #be185d); color: white; border: 3px solid #fbcfe8; padding: 12px 35px; border-radius: 25px; font-size: 18px; font-weight: 700; font-family: 'Kanit'; cursor: pointer; box-shadow: 0 6px 15px rgba(236, 72, 153, 0.4); transition: transform 0.2s; animation: pulseGlowPink 2s infinite; margin-bottom: 5px; }
-    .claw-btn:active { transform: scale(0.92); box-shadow: 0 2px 5px rgba(236, 72, 153, 0.4); }
+    /* 📮💌 ตู้ไปรษณีย์เวทมนตร์ (Magical Mailbox) */
+    .mailbox-wrapper { margin-bottom: 25px; position: relative; width: 100%; display: flex; flex-direction: column; align-items: center; background: #fffdf0; padding: 25px 20px 20px 20px; border-radius: 24px; border: 3px dashed #fcd34d; box-shadow: inset 0 0 20px rgba(245, 158, 11, 0.1); }
+    .mailbox-header { font-size: 17px; font-weight: 700; color: #d97706; margin-bottom: 8px; }
+    .mailbox-instruction { font-size: 13px; color: #b45309; margin-bottom: 25px; background: rgba(255,255,255,0.7); padding: 5px 15px; border-radius: 12px; font-weight: 500; text-align: center; }
+    
+    .mailbox-body { width: 140px; height: 160px; background: linear-gradient(135deg, #ef4444, #b91c1c); border-radius: 70px 70px 10px 10px; border: 5px solid #7f1d1d; position: relative; display: flex; flex-direction: column; align-items: center; box-shadow: inset -5px -5px 15px rgba(0,0,0,0.3), 0 10px 20px rgba(0,0,0,0.3); cursor: pointer; transition: transform 0.2s; z-index: 5; }
+    .mailbox-body:hover { transform: translateY(-5px); }
+    .mailbox-body:active { transform: scale(0.95); }
+    
+    .mailbox-door { width: 90px; height: 110px; background: #dc2626; border: 3px solid #991b1b; border-radius: 45px 45px 8px 8px; margin-top: 25px; position: relative; box-shadow: inset 0 2px 5px rgba(255,255,255,0.2); display: flex; flex-direction: column; align-items: center; padding-top: 15px; overflow: hidden; }
+    .mailbox-slot { width: 60px; height: 12px; background: #450a0a; border-radius: 6px; box-shadow: inset 0 4px 6px rgba(0,0,0,0.8); position: relative; z-index: 10; }
+    
+    /* จดหมายที่เสียบอยู่ในตู้ */
+    .sticking-letter { position: absolute; font-size: 35px; filter: drop-shadow(0 2px 3px rgba(0,0,0,0.4)); z-index: 5; transition: transform 0.3s; }
+    .sl-1 { top: 20px; left: 10px; transform: rotate(-15deg); }
+    .sl-2 { top: 25px; right: 5px; transform: rotate(20deg); }
+    .sl-3 { top: 15px; left: 25px; font-size: 40px; transform: rotate(5deg); }
+    .mailbox-body:hover .sticking-letter { transform: translateY(-5px) rotate(0deg); }
+    
+    .mailbox-pole { width: 20px; height: 40px; background: linear-gradient(to right, #475569, #94a3b8, #475569); border-radius: 4px; box-shadow: 0 5px 10px rgba(0,0,0,0.2); position: relative; z-index: 4; margin-top: -5px;}
+    
+    /* แอนิเมชันจดหมายบินออกจากตู้ */
+    .flying-letter-anim { animation: flyOutLetter 1.5s cubic-bezier(0.25, 1, 0.5, 1) forwards; position: absolute; z-index: 100; font-size: 45px; pointer-events: none; }
+    @keyframes flyOutLetter { 
+      0% { top: 50%; left: 50%; transform: translate(-50%, -50%) scale(0.5); opacity: 0; } 
+      20% { top: 20%; left: 50%; transform: translate(-50%, -50%) scale(1.2) rotate(15deg); opacity: 1; } 
+      60% { top: 30%; left: 50%; transform: translate(-50%, -50%) scale(1.5) rotate(-5deg); opacity: 1; }
+      100% { top: 50%; left: 50%; transform: translate(-50%, -50%) scale(3) rotate(0deg); opacity: 0; } 
+    }
+
+    .shake-status { font-size: 14px; font-weight: 600; color: #059669; margin-bottom: 10px; display: none; background: #d1fae5; padding: 6px 14px; border-radius: 12px; border: 1px dashed #34d399; animation: popUp 0.3s; margin-top: 15px;}
+    .claw-btn { background: linear-gradient(135deg, #f43f5e, #be185d); color: white; border: 3px solid #fecdd3; padding: 12px 35px; border-radius: 25px; font-size: 17px; font-weight: 700; font-family: 'Kanit'; cursor: pointer; box-shadow: 0 6px 15px rgba(225, 29, 72, 0.4); transition: transform 0.2s; animation: pulseGlowPink 2s infinite; margin-top: 10px; }
+    .claw-btn:active { transform: scale(0.92); }
     .claw-btn:disabled { background: #94a3b8; border-color: #cbd5e1; box-shadow: none; cursor: not-allowed; animation: none; transform: none; }
-    .shake-status { font-size: 14px; font-weight: 600; color: #059669; margin-bottom: 10px; display: none; background: #d1fae5; padding: 6px 14px; border-radius: 12px; border: 1px dashed #34d399; animation: popUp 0.3s; }
-    .shared-fortune-controls { display: flex; gap: 10px; width: 100%; margin-top: 15px; border-top: 1px dashed #fcd34d; padding-top: 15px; }
-    .shared-btn { flex: 1; background: #fffbeb; border: 2px dashed #f59e0b; color: #d97706; border-radius: 14px; padding: 10px 5px; font-size: 13px; font-weight: 700; font-family: 'Kanit'; cursor: pointer; transition: all 0.2s; box-shadow: 0 2px 5px rgba(245,158,11,0.1); }
-    .shared-btn:active { transform: scale(0.95); background: #fef3c7; }
 
     /* ปุ่มๆ */
     .choice-btn { padding: 12px 16px; border-radius: 14px; border: 2px solid #ffe4e8; font-family: 'Kanit', sans-serif; font-size: 15px; font-weight: 600; color: #2d3748; cursor: pointer; transition: transform 0.2s ease, box-shadow 0.2s ease; }
@@ -134,7 +148,7 @@
     .crown-icon { position: absolute; top: -10px; font-size: 16px; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3)); z-index: 6; animation: floatBox 2s infinite; }
     .locked-legend-box { display: none; margin-top: 20px; padding: 15px; background: #fffbeb; border: 2px dashed #f59e0b; border-radius: 16px; font-size: 14px; color: #b45309; font-weight: 600; text-align: center; box-shadow: 0 4px 10px rgba(245,158,11,0.1); animation: popUp 0.5s; }
 
-    /* 📝 กระดานโน้ต */
+    /* 📝 กระดานโน้ต (หน้าป้อนข้อมูล) */
     .shared-note-box { background: #fffdf0; border: 2px dashed #fcd34d; border-radius: 20px; padding: 18px; text-align: left; margin-bottom: 15px; position: relative; box-shadow: inset 0 0 15px rgba(245,158,11,0.1); transition: background 0.3s; }
     .shared-note-title { font-size: 17px; font-weight: 700; color: #d97706; margin-bottom: 15px; display: flex; align-items: center; justify-content: center; gap: 8px; border-bottom: 1px dashed #fcd34d; padding-bottom: 12px; }
     .past-note-message { display: none; text-align: center; padding: 15px; background: #f0f9ff; border-radius: 18px; margin-bottom: 15px; border: 2px dashed #7dd3fc; color: #0284c7; font-weight: 600; box-shadow: inset 0 0 12px rgba(125,211,252,0.3); animation: popUp 0.4s; }
@@ -162,66 +176,64 @@
     .hint-input-wrapper input, .hint-input-wrapper textarea { width: 100%; border: 2px dashed #f59e0b; border-radius: 12px; padding: 14px; font-family: 'Kanit'; font-size: 15px; outline: none; background: #fffbeb; text-align: center; }
     .save-note-btn { margin-top: 15px; background: linear-gradient(135deg, #f59e0b, #d97706); color: white; border: none; padding: 15px 20px; border-radius: 16px; font-family: 'Kanit'; font-size: 17px; font-weight: 700; cursor: pointer; width: 100%; box-shadow: 0 6px 15px rgba(217, 119, 6, 0.4); }
 
-    /* 🎀 อัปเกรดความน่ารักของกระดาษโน้ต (ลอยได้ + มุมพับ) */
+    /* 💌 ดีไซน์ใหม่ของกระดาษโน้ต (ซองจดหมายจิ๋ว) */
     .notes-board { display: flex; flex-wrap: wrap; gap: 15px; justify-content: flex-start; border-top: 2px dashed #fcd34d; padding-top: 25px; margin-top: 15px;}
-    .mini-note { 
-      width: calc(50% - 7.5px); aspect-ratio: 1; 
-      border-radius: 8px 8px 24px 8px; /* มุมขวาล่างมนขึ้นสำหรับรอยพับ */
-      padding: 20px 12px 15px 12px; position: relative; cursor: pointer; 
-      box-shadow: 2px 6px 15px rgba(0,0,0,0.08); 
-      display: flex; flex-direction: column; align-items: center; text-align: center; 
+    .envelope-note { 
+      width: calc(50% - 7.5px); aspect-ratio: 1.1; 
+      border-radius: 8px; position: relative; cursor: pointer; 
+      box-shadow: 0 8px 15px rgba(0,0,0,0.1); 
+      display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; 
       transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.3s ease; 
       animation: floatNoteAnim 4s ease-in-out infinite; 
+      background: #fff; border: 2px solid #fbcfe8; padding: 15px 10px 10px 10px; overflow: hidden;
     }
-    .mini-note:nth-child(even) { animation-delay: 0.8s; animation-duration: 4.5s; }
+    .envelope-note:nth-child(even) { animation-delay: 0.8s; animation-duration: 4.5s; }
     
-    /* เทปแปะกระดาษแบบน่ารัก (Washi Tape) */
-    .mini-note::before { 
-      content: ''; position: absolute; top: -10px; left: 50%; transform: translateX(-50%) rotate(-2deg); 
-      width: 55px; height: 18px; border-radius: 2px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); z-index: 3; 
-    }
-    /* รอยพับกระดาษด้านขวาล่าง 3D */
-    .mini-note::after {
-      content: ''; position: absolute; bottom: 0; right: 0; width: 22px; height: 22px;
-      background: linear-gradient(135deg, rgba(0,0,0,0.05) 50%, transparent 50%);
-      border-radius: 0 0 24px 0; box-shadow: -2px -2px 4px rgba(0,0,0,0.03); z-index: 5;
+    /* รอยพับซองจดหมายด้านบน (Flap) */
+    .env-flap {
+      position: absolute; top: 0; left: 0; width: 100%; height: 50%;
+      background: rgba(255,255,255,0.85);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      border-bottom: 2px solid rgba(0,0,0,0.05);
+      z-index: 2;
     }
     
-    .mini-note:hover { transform: scale(1.08) rotate(0deg) !important; box-shadow: 6px 12px 25px rgba(0,0,0,0.15); z-index: 10; }
+    .envelope-note:hover { transform: scale(1.08) rotate(2deg) !important; box-shadow: 0 12px 25px rgba(0,0,0,0.15); z-index: 10; }
     
     @keyframes floatNoteAnim { 
-      0% { transform: translateY(0) rotate(-1deg); } 
-      50% { transform: translateY(-6px) rotate(1deg); } 
-      100% { transform: translateY(0) rotate(-1deg); } 
+      0% { transform: translateY(0); } 
+      50% { transform: translateY(-8px); } 
+      100% { transform: translateY(0); } 
     }
     
-    /* สีของโน้ต */
-    .mini-note.note-may { background: linear-gradient(135deg, #e0f2fe, #f0f9ff); border: 1px solid #bae6fd; }
-    .mini-note.note-may::before { background: rgba(186, 230, 253, 0.85); }
-    .mini-note.note-may .mini-from-text { color: #0369a1; }
+    /* สีของซองจดหมาย */
+    .envelope-note.note-may { background: linear-gradient(135deg, #e0f2fe, #f0f9ff); border-color: #bae6fd; }
+    .envelope-note.note-may .env-flap { background: #bae6fd; }
+    .envelope-note.note-may .env-to { color: #0369a1; }
     
-    .mini-note.note-k { background: linear-gradient(135deg, #fef08a, #fef9c3); border: 1px solid #fde047; }
-    .mini-note.note-k::before { background: rgba(253, 224, 71, 0.85); }
-    .mini-note.note-k .mini-from-text { color: #a16207; }
+    .envelope-note.note-k { background: linear-gradient(135deg, #fef08a, #fef9c3); border-color: #fde047; }
+    .envelope-note.note-k .env-flap { background: #fde047; }
+    .envelope-note.note-k .env-to { color: #a16207; }
     
-    .mini-note.unlocked-past-note { background: linear-gradient(135deg, #fffbeb, #fef3c7) !important; border: 1px solid #fcd34d !important; box-shadow: 0 0 15px rgba(245,158,11,0.3) !important; animation: glowNote 2s infinite alternate !important; }
-    .mini-note.unlocked-past-note::before { background: rgba(252, 211, 77, 0.85); }
+    .envelope-note.unlocked-past-note { background: linear-gradient(135deg, #fffbeb, #fef3c7) !important; border-color: #fcd34d !important; box-shadow: 0 0 15px rgba(245,158,11,0.3) !important; animation: glowNote 2s infinite alternate !important; }
+    .envelope-note.unlocked-past-note .env-flap { background: #fcd34d; }
     @keyframes glowNote { from { box-shadow: 0 0 10px rgba(245,158,11,0.2); transform: translateY(0); } to { box-shadow: 0 0 20px rgba(245,158,11,0.5); transform: translateY(-4px); } }
     
-    .mini-note.locked-note { background: linear-gradient(135deg, #f8fafc, #f1f5f9) !important; border: 1px dashed #cbd5e1 !important; }
-    .mini-note.locked-note::before { background: rgba(203, 213, 225, 0.85); }
+    .envelope-note.locked-note { background: linear-gradient(135deg, #f8fafc, #f1f5f9) !important; border: 2px dashed #cbd5e1 !important; }
+    .envelope-note.locked-note .env-flap { background: #e2e8f0; }
     
-    .mini-note.time-capsule { background: linear-gradient(135deg, #e2e8f0, #cbd5e1) !important; border: 1px dashed #94a3b8 !important; }
-    .mini-note.time-capsule::before { background: rgba(148, 163, 184, 0.85); }
+    .envelope-note.time-capsule { background: linear-gradient(135deg, #e2e8f0, #cbd5e1) !important; border: 2px dashed #94a3b8 !important; }
+    .envelope-note.time-capsule .env-flap { background: #cbd5e1; }
     
-    .mini-pin { position: absolute; top: -20px; font-size: 26px; filter: drop-shadow(0 3px 5px rgba(0,0,0,0.3)); z-index: 4; }
-    .mini-pin.magic-pin { animation: floatBox 2s ease-in-out infinite, glowing 1.5s infinite alternate; font-size: 30px; }
-    .mini-from-text { font-size: 15px; font-weight: 700; word-break: break-word; line-height: 1.2; margin-bottom: 2px; }
+    .env-seal { position: absolute; top: 40%; left: 50%; transform: translate(-50%, -50%); font-size: 26px; z-index: 4; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2)); }
+    .env-seal.magic-pin { animation: floatBox 2s ease-in-out infinite, glowing 1.5s infinite alternate; font-size: 32px; }
+    
+    .env-content { margin-top: 30px; display: flex; flex-direction: column; align-items: center; z-index: 3; }
+    .env-to { font-size: 15px; font-weight: 700; word-break: break-word; line-height: 1.2; margin-bottom: 2px; background: rgba(255,255,255,0.7); padding: 2px 10px; border-radius: 10px;}
     .mini-icons { font-size: 13px; margin-top: 4px; }
-    .note-text-preview { font-size: 11px; margin-top: 6px; color: #475569; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; text-align: left; background: rgba(255,255,255,0.6); padding: 5px 8px; border-radius: 6px; line-height: 1.4; width: 95%; font-weight: 500;}
-    .mini-hint { font-size: 11px; margin-top: 8px; padding: 3px 10px; border-radius: 12px; font-weight: 600; background: rgba(255,255,255,0.6); color: #475569;}
-    .mini-note.unlocked-past-note .mini-hint { background: #d1fae5; color: #059669; border: 1px solid #34d399; }
-    .mini-time-stamp { font-size: 10px; margin-top: auto; opacity: 0.6; font-weight: 500; color: #475569; }
+    .mini-hint { font-size: 11px; margin-top: 8px; padding: 3px 10px; border-radius: 12px; font-weight: 600; background: rgba(255,255,255,0.8); color: #475569;}
+    .envelope-note.unlocked-past-note .mini-hint { background: #d1fae5; color: #059669; border: 1px solid #34d399; }
+    .mini-time-stamp { font-size: 10px; margin-top: 8px; opacity: 0.6; font-weight: 500; color: #475569; }
 
     /* 🌟 Modals */
     .popup-modal { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(15, 23, 42, 0.75); display: none; justify-content: center; align-items: center; z-index: 10000; padding: 20px; backdrop-filter: blur(8px); overflow: hidden; }
@@ -231,11 +243,14 @@
     .summary-title { font-size: 24px; font-weight: 700; color: #d97706; margin-bottom: 10px; }
     .summary-stat { font-size: 18px; color: #4a5568; font-weight: 600; margin: 15px 0; background: white; padding: 15px; border-radius: 16px; box-shadow: 0 4px 10px rgba(0,0,0,0.05); }
     .summary-unlock-text { font-size: 15px; color: #059669; font-weight: 700; background: #d1fae5; padding: 12px; border-radius: 12px; border: 2px dashed #10b981; margin-bottom: 20px; animation: pulse 2s infinite; }
-    .fortune-modal { background: linear-gradient(135deg, #fffbeb, #fef3c7); border: 4px solid #f59e0b; padding: 35px 25px; }
-    .fortune-number-badge { font-size: 20px; font-weight: bold; color: white; background: #e11d48; padding: 5px 15px; border-radius: 20px; display: inline-block; margin-bottom: 10px; }
-    .fortune-message { font-size: 16px; color: #4a5568; font-weight: 600; line-height: 1.5; background: white; padding: 20px; border-radius: 16px; margin-bottom: 20px; border: 2px dashed #fcd34d; }
-    .admin-modal-content { background: white; border-radius: 24px; padding: 25px; width: 100%; max-width: 360px; text-align: left; position: relative; max-height: 85vh; overflow-y: auto; animation: popUp 0.3s; }
-    .fortune-list-item { background: #f8fafc; border: 1px dashed #cbd5e1; border-radius: 12px; padding: 12px; margin-bottom: 10px; font-size: 14px;}
+    
+    /* ป๊อปอัปอ่านจดหมายจากตู้ไปรษณีย์ */
+    .drawn-letter-modal { background: linear-gradient(135deg, #fef3c7, #fffdf0); border: 4px solid #f59e0b; padding: 30px 20px 20px 20px; }
+    .drawn-letter-title { font-size: 20px; font-weight: 700; color: #d97706; margin-bottom: 15px; border-bottom: 2px dashed #fcd34d; padding-bottom: 10px;}
+    .drawn-letter-text { font-size: 16px; color: #4a5568; font-weight: 500; line-height: 1.6; background: rgba(255,255,255,0.8); padding: 20px; border-radius: 16px; box-shadow: inset 0 0 10px rgba(0,0,0,0.05); margin-bottom: 15px; text-align: left; word-break: break-word;}
+    .drawn-letter-from { font-size: 14px; font-weight: 700; color: #b45309; text-align: right; }
+    .drawn-letter-date { font-size: 12px; color: #94a3b8; text-align: right; margin-top: 5px;}
+    
     .read-note-content { background: #fffdf0; border: 3px solid #fcd34d; border-radius: 24px; padding: 40px 24px 24px 24px; text-align: left; max-width: 380px; width: 100%; animation: popUp 0.4s; max-height: 90vh; overflow-y: auto; }
     .read-note-pin { position: absolute; top: -20px; left: 50%; transform: translateX(-50%); font-size: 45px; filter: drop-shadow(0 5px 8px rgba(0,0,0,0.3)); z-index: 5; }
     .read-note-text { font-size: 16px; color: #374151; line-height: 1.6; margin-bottom: 20px; font-weight: 500; }
@@ -307,7 +322,7 @@
   <button class="open-box-btn" onclick="openPackage()">✨ แตะเพื่อเปิดกล่อง!</button>
 </div>
 
-<!-- 🚨 โอเวอร์เลย์วิดีโอฉุกเฉิน -->
+<!-- 🚨 โอเวอร์เลย์วิดีโอฉุกเฉิน (ล็อกหน้าจอ) -->
 <div id="emergency-video-overlay">
   <div style="font-size: 24px; color: #a78bfa; font-weight: 700; margin-bottom: 20px; font-family: 'Kanit';" class="magic-glow">💖 Emergency Miss You 💖</div>
   <div class="video-glow-box">
@@ -349,29 +364,33 @@
       </div>
     </div>
 
-    <!-- 🕹️🧸 ตู้คีบแคปซูลสื่อรัก -->
-    <div class="claw-wrapper">
-      <div class="claw-header">🕹️ ตู้คีบแคปซูลความรัก 🧸</div>
-      <div class="claw-instruction">กดปุ่มเพื่อปล่อยที่คีบลงมาจับของรางวัล!<br><span style="font-size:10px; color:#92400e;">(วันนึงคีบกี่รอบก็ได้นะ ลองเลย!)</span></div>
-      <div class="claw-machine-box">
-        <div class="claw-roof"></div>
-        <div class="claw-arm-container claw-moving" id="clawArm">
-          <div class="claw-line" id="clawLine"></div>
-          <div class="claw-hand">🗜️</div>
-          <div class="grabbed-capsule" id="grabbedCapsule">🎁</div>
-        </div>
-        <div class="capsule-pile">🟡🔵🔴🟢🟣<br>🎁💖🧸🎀✨</div>
+    <!-- 📮💌 ตู้ไปรษณีย์เวทมนตร์ (Magical Mailbox) ดึงโน้ตในอดีตมาสุ่ม -->
+    <div class="mailbox-wrapper">
+      <div class="mailbox-header">📮 ตู้จดหมายแห่งความทรงจำ 💌</div>
+      <div class="mailbox-instruction">เปิดอ่านข้อความที่เราเคยเขียนหากันในเดือนที่ผ่านมา...<br><span style="font-size:10px; color:#92400e;">(สุ่มเปิดอ่านได้วันละ 1 ฉบับนะ!)</span></div>
+      
+      <div class="mailbox-body" onclick="drawFromMailbox()">
+         <!-- ธงแจ้งเตือน -->
+         <div class="mailbox-flag" id="mailboxFlag" style="position: absolute; right: -8px; top: 20px; width: 15px; height: 40px; background: #fbbf24; border-radius: 8px; transform-origin: bottom; transform: rotate(15deg); transition: transform 0.5s; z-index: 1;"></div>
+         
+         <div class="mailbox-door">
+            <div class="mailbox-slot"></div>
+            <div class="sticking-letter sl-1">✉️</div>
+            <div class="sticking-letter sl-2">💌</div>
+            <div class="sticking-letter sl-3">📝</div>
+         </div>
       </div>
-      <div id="claw-status" class="shake-status">✨ ลองคีบดูสิ!</div>
-      <button id="clawBtn" class="claw-btn" onclick="playClawMachine()">🕹️ กดคีบเลย!</button>
-      <div class="shared-fortune-controls">
-        <button class="shared-btn" onclick="openAddFortuneModal()">✍️ ใส่ของรางวัลเพิ่มลงตู้</button>
-        <button class="shared-btn" onclick="openAllFortunesModal()">📜 แอบดูของในตู้ทั้งหมด</button>
-      </div>
+      <div class="mailbox-pole"></div>
+      
+      <div id="mailbox-status" class="shake-status">✨ ตู้ไปรษณีย์พร้อมแล้ว ลองเปิดดูสิ!</div>
+      <button id="mailboxBtn" class="claw-btn" onclick="drawFromMailbox()">📬 สุ่มเปิดจดหมาย!</button>
+      
+      <!-- จดหมายบิน (ซ่อนไว้ก่อน) -->
+      <div id="flying-letter" style="display: none; position: absolute; z-index: 100;">💌</div>
     </div>
 
     <button class="choice-btn today-btn" onclick="openTodayNotes()">
-      <span style="font-size: 20px;">❄️</span> กดเพื่อเพิ่มกระดาษโน้ตของวันนี้เลย!
+      <span style="font-size: 20px;">❄️</span> กดเพื่อเขียนจดหมายของวันนี้เลย!
     </button>
     
     <p style="font-size: 14px; color: #94a3b8; margin-bottom: 12px; font-weight: 500;">หรือเลือกเดือนเพื่อดูปฏิทินย้อนหลัง/อนาคต</p>
@@ -454,7 +473,7 @@
             <div class="hint-input-wrapper"><input type="text" id="lockHint" placeholder="❓ คำใบ้ (ไม่ใส่ก็ได้ ให้เดาเอาเอง!)"></div>
           </div>
         </div>
-        <button id="saveNoteBtn" class="save-note-btn" onclick="saveSharedNote()">💌 แปะกระดาษโน้ต</button>
+        <button id="saveNoteBtn" class="save-note-btn" onclick="saveSharedNote()">💌 หย่อนจดหมายลงตู้</button>
       </div>
       <div id="past-note-message" class="past-note-message">
         🕰 ไดอารี่ความทรงจำ...<br>
@@ -549,37 +568,14 @@
 
 </div> <!-- ปิด main-app-container -->
 
-<!-- ➕ ป๊อปอัป ร่วมเขียนคำทำนายใส่ตู้คีบ -->
-<div id="addFortuneModal" class="popup-modal">
-  <div class="admin-modal-content">
-    <div class="admin-title">✍️ ใส่ของรางวัลเพิ่มลงตู้คีบ</div>
-    <div class="hint-input-wrapper"><textarea id="newFortuneText" class="note-input" placeholder="เช่น: วันนี้มีคนแอบคิดถึง..."></textarea></div>
-    <div class="hint-input-wrapper"><select id="newFortuneType" class="note-input-small" onchange="toggleCouponInput()"><option value="normal">🔮 คำทำนายทั่วไป</option><option value="coupon">🎟️ คูปองสิทธิพิเศษ</option></select></div>
-    <div id="couponInputDiv" class="hint-input-wrapper" style="display: none;"><input type="text" id="newFortuneCoupon" placeholder="เช่น: ขอรูปน่ารักๆ 1 รูป 📸"></div>
-    <div style="display: flex; gap: 10px; margin-top: 20px;">
-      <button class="choice-btn bad-btn" style="flex: 1;" onclick="closePopup('addFortuneModal')">พับเก็บไว้ก่อน</button>
-      <button class="choice-btn best-btn" style="flex: 1;" onclick="saveNewFortune()">หย่อนใส่ตู้คีบ 🧸</button>
-    </div>
-  </div>
-</div>
-
-<!-- 📜 ป๊อปอัป แอบดูของในตู้ทั้งหมด -->
-<div id="allFortunesModal" class="popup-modal">
-  <div class="admin-modal-content">
-    <div class="admin-title">📜 ของรางวัลทั้งหมดที่เรามี</div>
-    <div id="fortuneListContainer" style="margin-top: 10px; margin-bottom: 15px;"></div>
-    <button class="choice-btn bad-btn" style="width: 100%;" onclick="closePopup('allFortunesModal')">ปิดหน้าต่าง ❌</button>
-  </div>
-</div>
-
 <!-- 🎉 Popup สรุปความทรงจำรายเดือน -->
 <div id="monthlySummaryModal" class="popup-modal">
   <div class="popup-content summary-modal">
     <div style="font-size: 60px; margin-bottom: 10px; animation: bounce 2s infinite;">📜✨</div>
     <div class="summary-title">สรุปความทรงจำเดือน<br><span id="summaryMonthName" class="magic-glow">เดือน</span>!</div>
-    <div class="summary-stat">📝 เดือนนี้เราเขียนหากันไป<br><span id="summaryTotalNotes" class="summary-highlight">0</span> แผ่น</div>
+    <div class="summary-stat">📝 เดือนนี้เราเขียนหากันไป<br><span id="summaryTotalNotes" class="summary-highlight">0</span> ฉบับ</div>
     <div id="summaryLockedText" class="summary-unlock-text" style="display: none;">
-      ✨ มหัศจรรย์แห่งกาลเวลา! ✨<br>โน้ต <span id="summaryLockedCount">0</span> แผ่นที่เคยล็อกรหัสไว้ถูกปลดล็อกแล้ว 🔓💖
+      ✨ มหัศจรรย์แห่งกาลเวลา! ✨<br>จดหมาย <span id="summaryLockedCount">0</span> ฉบับที่เคยล็อกรหัสไว้ถูกปลดล็อกแล้ว 🔓💖
     </div>
     <button class="choice-btn best-btn" style="width: 100%; border-radius: 20px; padding: 14px;" onclick="closeSummaryAndProceed()">เปิดดูไดอารี่เดือนนี้ 📖</button>
   </div>
@@ -592,7 +588,7 @@
     <div style="font-size: 20px; font-weight: 700; color: #e11d48; margin-bottom: 20px;">วันนี้เป็นวันพิเศษ! เลือกดูอะไรดีคะ? 🥰</div>
     <div style="display: flex; flex-direction: column; gap: 10px;">
       <button class="choice-btn best-btn" onclick="openSept3Memory()">✨ ดูความทรงจำพิเศษ 💖</button>
-      <button class="choice-btn good-btn" onclick="openSept3Notes()">📝 ดูกระดานโน้ตปกติ</button>
+      <button class="choice-btn good-btn" onclick="openSept3Notes()">📝 ดูกระดานจดหมายปกติ</button>
       <button class="choice-btn bad-btn" onclick="closePopup('sept3ChoiceModal')">กลับไปก่อน 🔙</button>
     </div>
   </div>
@@ -610,7 +606,7 @@
       และเป็นกำลังใจให้พี่เคเสมอนะคะ ✨<br><br>
       กอดแน่นๆ นะคนเก่ง 🤍
     </div>
-    <button class="choice-btn white-btn" style="width: 100%; border-radius: 20px; font-weight: bold;" onclick="openNov21Notes()">เปิดดูกระดานโน้ต 💌</button>
+    <button class="choice-btn white-btn" style="width: 100%; border-radius: 20px; font-weight: bold;" onclick="openNov21Notes()">เปิดดูกระดานจดหมาย 💌</button>
   </div>
 </div>
 
@@ -626,19 +622,26 @@
       ลอยออกไปกับกระทงให้หมดเลยนะ<br>
       ขอให้ต่อจากนี้มีแต่รอยยิ้มเข้ามานะคะ ✨
     </div>
-    <button class="choice-btn best-btn" style="width: 100%; border: none; background: #f59e0b; color: #78350f; font-weight: bold;" onclick="openLoyKrathongNotes()">เปิดดูกระดานโน้ต 💌</button>
+    <button class="choice-btn best-btn" style="width: 100%; border: none; background: #f59e0b; color: #78350f; font-weight: bold;" onclick="openLoyKrathongNotes()">เปิดดูกระดานจดหมาย 💌</button>
   </div>
 </div>
 
-<!-- 🔮 ป๊อปอัปผลลัพธ์ ตู้คีบ -->
-<div id="fortuneResultModal" class="popup-modal">
-  <div class="popup-content fortune-modal">
-    <div class="fortune-number-badge" id="fortuneNumberBadge">แคปซูลเบอร์ ?</div>
-    <div class="fortune-icon" id="fortuneIcon">🎁</div>
-    <div class="fortune-title" id="fortuneTitle">ผลลัพธ์การคีบ!</div>
-    <div class="fortune-message" id="fortuneMessage">...</div>
-    <div class="fortune-coupon" id="fortuneCoupon" style="display: none;"></div>
-    <button class="choice-btn best-btn" style="width: 100%; border-radius: 18px;" onclick="closePopup('fortuneResultModal')">รับทราบค่ะ! ✨</button>
+<!-- 🔮 ป๊อปอัปผลลัพธ์ ตู้ไปรษณีย์ -->
+<div id="drawnLetterModal" class="popup-modal">
+  <div class="popup-content drawn-letter-modal">
+    <div class="drawn-letter-title">💌 จดหมายความทรงจำ</div>
+    <div class="drawn-letter-text" id="drawnLetterText">...</div>
+    
+    <div id="drawnAudioContainer" style="display: none; margin-bottom: 15px; background: rgba(255,255,255,0.6); padding: 10px; border-radius: 12px; border: 1px dashed #fcd34d;">
+      <div style="font-size: 12px; color: #b45309; font-weight: 700; margin-bottom: 5px; text-align: center;">🎵 เสียงจากในจดหมาย:</div>
+      <audio id="drawnAudio" controls style="width: 100%; height: 35px; outline: none;"></audio>
+    </div>
+    
+    <img id="drawnImage" class="detail-image" src="" style="display: none; border-color: #fcd34d;">
+    
+    <div class="drawn-letter-from" id="drawnLetterFrom"></div>
+    <div class="drawn-letter-date" id="drawnLetterDate"></div>
+    <button class="choice-btn best-btn" style="width: 100%; border-radius: 18px; margin-top: 15px;" onclick="closePopup('drawnLetterModal')">พับเก็บจดหมาย 🤍</button>
   </div>
 </div>
 
@@ -646,7 +649,7 @@
 <div id="timeCapsuleModal" class="popup-modal">
   <div class="popup-content">
     <div style="font-size: 60px; margin-bottom: 10px;">⏳</div>
-    <div style="font-size: 20px; font-weight: 700; margin-bottom: 15px;">โน้ตข้ามเวลา!</div>
+    <div style="font-size: 20px; font-weight: 700; margin-bottom: 15px;">จดหมายข้ามเวลา!</div>
     <p style="font-size: 15px;" id="capsuleUnlockText"></p>
     <button class="choice-btn good-btn" style="width: 100%;" onclick="closePopup('timeCapsuleModal')">อดใจรอหน่อยนะ! 😉</button>
   </div>
@@ -656,7 +659,7 @@
 <div id="unlockModal" class="popup-modal">
   <div class="unlock-box">
     <div class="unlock-icon">🔒</div>
-    <div class="unlock-title">ข้อความนี้ถูกล็อกไว้!</div>
+    <div class="unlock-title">จดหมายฉบับนี้ถูกล็อกไว้!</div>
     <div style="font-size: 14px; color: #0ea5e9; font-weight: 700; margin-bottom: 15px;" id="displayUnlockHint"></div>
     <div class="pin-display" id="unlock-pin-display">
       <div class="pin-dot"></div><div class="pin-dot"></div><div class="pin-dot"></div><div class="pin-dot"></div><div class="pin-dot"></div><div class="pin-dot"></div>
@@ -675,7 +678,7 @@
   </div>
 </div>
 
-<!-- 💌 Popup สำหรับเปิดอ่านโน้ต -->
+<!-- 💌 Popup สำหรับเปิดอ่านโน้ต (รูปภาพ & เสียง) -->
 <div id="noteDetailModal" class="popup-modal">
   <div class="read-note-content">
     <div class="read-note-pin" id="detailPinIcon">📌</div>
@@ -686,7 +689,7 @@
       <audio id="detailAudio" controls style="width: 100%;"></audio>
     </div>
     <div id="secretRevealBox" class="secret-revealed-box"></div>
-    <button class="choice-btn bad-btn" style="width: 100%; margin-top: 15px;" onclick="closePopup('noteDetailModal')">พับเก็บกระดาษโน้ต 💌</button>
+    <button class="choice-btn bad-btn" style="width: 100%; margin-top: 15px;" onclick="closePopup('noteDetailModal')">พับเก็บจดหมาย 💌</button>
   </div>
 </div>
 
@@ -727,7 +730,6 @@
   const database = firebase.database();
   const notesRef = database.ref('memory_box_notes_v7'); 
   const shakeRef = database.ref('memory_box_shake_v7'); 
-  const fortunesPoolRef = database.ref('memory_box_fortunes_pool_v7');
 
   function updateTimeGreeting() {
     const hour = new Date().getHours(); let text = "";
@@ -771,111 +773,109 @@
     const video = document.getElementById('emergency-video'); video.pause(); video.currentTime = 0; 
   }
 
-  // 🕹️🧸 ระบบตู้คีบแคปซูล
-  let currentShakeData = null; let isClawPlaying = false; let fortunesPool = []; let drawnNumber = null; 
-  const capsuleEmojis = ['🔴', '🔵', '🟡', '🟢', '🟣', '💖', '🎁'];
+  // 📮💌 ตู้ไปรษณีย์เวทมนตร์ (Magical Mailbox) ดึงโน้ตอดีตมาสุ่ม
+  let mailboxState = null; 
+  let isMailboxPlaying = false;
+  let pastNotesPool = []; // เก็บจดหมายเก่าทั้งหมด
 
-  fortunesPoolRef.on('value', (snapshot) => {
-    const data = snapshot.val();
-    if (data) { fortunesPool = Object.values(data); } 
-    else {
-      const defaultFortunes = [
-        { number: 1, type: "normal", icon: "🔮", text: "คำทำนาย: วันนี้ห้ามดื้อ ห้ามเถียง 24 ชั่วโมง เริ่ม!" },
-        { number: 2, type: "coupon", icon: "🎟️", text: "แจ็คพอตแตก! คุณได้รับสิทธิ์:", coupon: "ขอรูปน่ารักๆ 1 รูป 📸" }
-      ];
-      defaultFortunes.forEach(f => fortunesPoolRef.push(f));
-    }
-  });
+  shakeRef.on('value', (snapshot) => { mailboxState = snapshot.val(); checkMailboxStatus(); });
 
-  shakeRef.on('value', (snapshot) => { currentShakeData = snapshot.val(); checkClawStatus(); });
-
-  function checkClawStatus() {
+  function checkMailboxStatus() {
     const todayStr = new Date().toLocaleDateString('th-TH');
-    const btn = document.getElementById('clawBtn'); const statusEl = document.getElementById('claw-status');
-    if (!currentShakeData || currentShakeData.date !== todayStr) {
-      setTimeout(() => {
-        if(fortunesPool.length > 0) {
-          const randomIndex = Math.floor(Math.random() * fortunesPool.length);
-          shakeRef.set({ date: todayStr, result: fortunesPool[randomIndex], isPlayed: false });
-        }
-      }, 1000);
+    const btn = document.getElementById('mailboxBtn'); 
+    const statusEl = document.getElementById('mailbox-status');
+    const flag = document.getElementById('mailboxFlag');
+    
+    if (!mailboxState || mailboxState.date !== todayStr) {
+      // ถ้าวันใหม่ เคลียร์สถานะเป็น false
+      shakeRef.set({ date: todayStr, result: null, isPlayed: false });
       return; 
     }
-    if (currentShakeData.isPlayed) {
-      btn.innerHTML = '🕹️ คีบใหม่ซ้ำอีกรอบ!'; statusEl.style.display = 'block'; statusEl.innerText = '✨ วันนี้ได้ของรางวัลไปแล้ว (ลองคีบซ้ำดูสิ!)';
+    
+    if (mailboxState.isPlayed) {
+      btn.innerHTML = '📬 อ่านจดหมายของวันนี้แล้ว (เปิดดูซ้ำ)'; 
+      statusEl.style.display = 'block'; 
+      statusEl.innerText = '✨ วันนี้หยิบจดหมายไปแล้วนะ!';
+      flag.style.transform = 'rotate(15deg)'; // ธงลง
+      flag.style.background = '#94a3b8'; // สีเทา
     } else {
-      btn.innerHTML = '🕹️ กดคีบเลย!'; statusEl.style.display = 'block'; statusEl.innerText = '✨ ลองคีบดูสิ!';
+      btn.innerHTML = '📬 สุ่มเปิดจดหมาย!'; 
+      statusEl.style.display = 'block'; 
+      statusEl.innerText = '✨ มีจดหมายเก่าส่งมาถึง ลองเปิดดูสิ!';
+      flag.style.transform = 'rotate(-75deg)'; // ธงชูขึ้น (มีจดหมายใหม่!)
+      flag.style.background = '#fbbf24'; // สีเหลืองทอง
     }
   }
 
-  function playClawMachine() {
-    if (isClawPlaying || !currentShakeData) return;
-    isClawPlaying = true;
-    const arm = document.getElementById('clawArm'); const line = document.getElementById('clawLine'); const btn = document.getElementById('clawBtn'); const grabbedCap = document.getElementById('grabbedCapsule');
-    btn.disabled = true; btn.innerHTML = '⏳ กำลังคีบ...';
+  function drawFromMailbox() {
+    if (isMailboxPlaying || !mailboxState) return;
     
-    const currentLeft = window.getComputedStyle(arm).left;
-    arm.classList.remove('claw-moving'); arm.style.left = currentLeft;
+    // ดึงโน้ตทั้งหมดที่อยู่ในอดีตมาใส่ใน Pool
+    const realMonth = new Date().getMonth();
+    pastNotesPool = allNotes.filter(n => Number(n.targetMonth) < realMonth);
     
+    // ถ้าไม่มีจดหมายเก่าเลย ให้ใส่ข้อความปลอบใจ
+    if(pastNotesPool.length === 0) {
+      pastNotesPool = [{
+        text: "ยังไม่มีจดหมายจากอดีตส่งมาเลย... แต่ไม่เป็นไรนะ เค้าจะคอยอยู่ข้างๆ ตัวเองเสมอ 💖",
+        from: "จากหัวใจเค้าเอง",
+        timestamp: new Date().toLocaleDateString('th-TH'),
+        isLocked: false
+      }];
+    }
+
+    isMailboxPlaying = true;
+    const btn = document.getElementById('mailboxBtn');
+    const flyingLetter = document.getElementById('flying-letter');
+    
+    btn.disabled = true; 
+    btn.innerHTML = '⏳ กำลังควานหาจดหมาย...';
+    
+    // ลบ class เก่าทิ้งก่อน
+    flyingLetter.classList.remove('flying-letter-anim');
+    flyingLetter.style.display = 'block';
+    
+    // เริ่มแอนิเมชันจดหมายบินออกมา!
     setTimeout(() => {
-      line.style.height = '145px';
+      flyingLetter.classList.add('flying-letter-anim');
+      
+      // รอให้แอนิเมชันบินใกล้จบ (ประมาณ 1.2 วิ) ค่อยเปิดป๊อปอัปผลลัพธ์
       setTimeout(() => {
-        grabbedCap.innerText = capsuleEmojis[Math.floor(Math.random() * capsuleEmojis.length)]; grabbedCap.style.display = 'block';
-        setTimeout(() => {
-          line.style.height = '25px';
-          setTimeout(() => {
-            showFortuneResult();
-            isClawPlaying = false; grabbedCap.style.display = 'none'; btn.disabled = false;
-            arm.classList.add('claw-moving'); arm.style.left = '50%'; 
-          }, 1000); 
-        }, 800); 
-      }, 800); 
+        flyingLetter.style.display = 'none'; // ซ่อนจดหมายบิน
+        
+        let drawnNote;
+        if (!mailboxState.isPlayed) {
+          // ถ้ายังไม่เคยเล่นวันนี้ สุ่มใหม่แล้วเซฟทับลงฐานข้อมูล
+          const randomIndex = Math.floor(Math.random() * pastNotesPool.length);
+          drawnNote = pastNotesPool[randomIndex];
+          shakeRef.update({ isPlayed: true, result: drawnNote }); // เซฟโน้ตที่สุ่มได้ลงไป
+        } else {
+          // ถ้าเคยเล่นแล้ว ดึงอันที่เคยสุ่มได้ในวันนี้มาโชว์ซ้ำ
+          drawnNote = mailboxState.result || pastNotesPool[0];
+        }
+        
+        showDrawnLetter(drawnNote);
+        
+        isMailboxPlaying = false; 
+        btn.disabled = false;
+        
+      }, 1200); 
     }, 100);
   }
 
-  function showFortuneResult() {
-    if (!currentShakeData) return;
-    const wasPlayedBefore = currentShakeData.isPlayed;
-    if (!wasPlayedBefore) { shakeRef.update({ isPlayed: true }); }
+  function showDrawnLetter(note) {
+    document.getElementById('drawnLetterText').innerText = note.text || "มีรูปภาพหรือเสียงถูกซ่อนไว้ในจดหมายฉบับนี้ 💌";
+    document.getElementById('drawnLetterFrom').innerText = `จาก: ${note.from}`;
+    document.getElementById('drawnLetterDate').innerText = `ส่งเมื่อ: ${note.timestamp || "อดีตที่แสนหวาน"}`;
     
-    const res = currentShakeData.result; drawnNumber = res.number || Math.floor(Math.random() * 20) + 1;
-    document.getElementById('fortuneNumberBadge').innerText = `แคปซูลเบอร์ ${drawnNumber}`;
-    document.getElementById('fortuneIcon').innerText = res.icon || '🎁';
-    document.getElementById('fortuneTitle').innerText = res.type === 'coupon' ? '🎉 ยินดีด้วย!' : '🔮 ผลการคีบของคุณ';
+    const imgEl = document.getElementById('drawnImage');
+    if (note.imageData) { imgEl.src = note.imageData; imgEl.style.display = 'block'; } else { imgEl.style.display = 'none'; }
     
-    let extraText = wasPlayedBefore ? "\n\n(คีบกี่รอบก็ได้คำนี้แหละคนดื้อ! ชะตาวันนี้ลิขิตมาแบบนี้แล้ว 😜)" : "";
-    document.getElementById('fortuneMessage').innerText = (res.text || "คุณได้แคปซูลความรัก!") + extraText;
+    const audioContainer = document.getElementById('drawnAudioContainer'); const audioEl = document.getElementById('drawnAudio');
+    if (note.audioData) { audioEl.src = note.audioData; audioContainer.style.display = 'block'; } else { audioContainer.style.display = 'none'; }
     
-    const couponEl = document.getElementById('fortuneCoupon');
-    if (res.type === 'coupon' && res.coupon) { couponEl.innerText = res.coupon; couponEl.style.display = 'block'; } else { couponEl.style.display = 'none'; }
-    document.getElementById('fortuneResultModal').style.display = 'flex'; lockScroll();
-  }
-
-  function openAddFortuneModal() {
-    document.getElementById('newFortuneText').value = ''; document.getElementById('newFortuneCoupon').value = '';
-    document.getElementById('newFortuneType').value = 'normal'; toggleCouponInput(); 
-    document.getElementById('addFortuneModal').style.display = 'flex'; lockScroll();
-  }
-  function toggleCouponInput() { document.getElementById('couponInputDiv').style.display = (document.getElementById('newFortuneType').value === 'coupon') ? 'block' : 'none'; }
-  function saveNewFortune() {
-    const text = document.getElementById('newFortuneText').value; const type = document.getElementById('newFortuneType').value; const coupon = document.getElementById('newFortuneCoupon').value;
-    if(text.trim() === '') { alert('กรุณาพิมพ์ข้อความก่อนนะคะ 🥺'); return; }
-    const nextNumber = fortunesPool.length + 1;
-    const newFortune = { number: nextNumber, type: type, icon: type === 'coupon' ? '🎟️' : '🔮', text: text, coupon: type === 'coupon' ? coupon : "" };
-    fortunesPoolRef.push(newFortune); alert(`หย่อนแคปซูลเบอร์ ${nextNumber} ลงตู้เรียบร้อย! 🎉`); closePopup('addFortuneModal');
-  }
-  function openAllFortunesModal() {
-    const container = document.getElementById('fortuneListContainer'); container.innerHTML = '';
-    if(fortunesPool.length === 0) { container.innerHTML = '<div style="text-align:center; color:#94a3b8;">ยังไม่มีแคปซูลในตู้เลยค่ะ</div>'; } 
-    else {
-      fortunesPool.forEach(f => {
-        let div = document.createElement('div'); div.className = 'fortune-list-item';
-        let couponHtml = f.type === 'coupon' ? `<br><span style="color:#e11d48; font-weight:bold;">สิทธิพิเศษ: ${f.coupon}</span>` : '';
-        div.innerHTML = `<div class="fortune-list-num">แคปซูลเบอร์ ${f.number} ${f.icon}</div><div>${f.text}${couponHtml}</div>`;
-        container.appendChild(div);
-      });
-    }
-    document.getElementById('allFortunesModal').style.display = 'flex'; lockScroll();
+    document.getElementById('drawnLetterModal').style.display = 'flex';
+    lockScroll();
   }
 
   // 📸 ระบบอัปโหลดรูปและเสียง
@@ -1059,7 +1059,7 @@
     if (text.trim() === '' && !imageBase64 && !audioBase64) { alert("ต้องพิมพ์ข้อความ ใส่รูป หรืออัดเสียงก่อนส่งน้า! 🥺"); return; }
     if (isLocked && setupPin.length !== 6) { alert("ต้องใส่รหัส 6 หลักให้ครบก่อนนะคะ! 🔑"); return; }
 
-    const btn = document.getElementById('saveNoteBtn'); const originalText = btn.innerText; btn.innerHTML = '⏳ กำลังแพ็กกระดาษโน้ต...'; btn.disabled = true;
+    const btn = document.getElementById('saveNoteBtn'); const originalText = btn.innerText; btn.innerHTML = '⏳ กำลังแพ็กจดหมาย...'; btn.disabled = true;
     const timeStr = new Date().toLocaleDateString('th-TH') + ' เวลา ' + new Date().toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit' }) + ' น.';
     notesRef.push({ targetMonth: Number(currentViewingMonthIndex), targetDay: Number(currentViewingDay), text: text, from: from, timestamp: timeStr, isLocked: isLocked, lockPin: setupPin, lockHint: lockHint, imageData: imageBase64 || null, audioData: audioBase64 || null });
     
@@ -1081,38 +1081,42 @@
     dayNotes.forEach(note => {
       const noteEl = document.createElement('div'); const timeCapsule = isFutureNote(Number(note.targetMonth), Number(note.targetDay));
       let senderClass = note.from && note.from.includes('มาย') ? ' note-may' : ' note-k';
-      let pinIcon = '📌'; let isUnlockedPast = false; let noteContentHtml = '';
+      let pinIcon = '💖'; let isUnlockedPast = false; let noteContentHtml = '';
 
       if (timeCapsule) { 
-        noteEl.className = 'mini-note time-capsule' + senderClass; pinIcon = '⏳'; 
+        noteEl.className = 'envelope-note time-capsule' + senderClass; pinIcon = '⏳'; 
         noteContentHtml = '<div class="mini-hint">(รอเปิดในอนาคต 🔒)</div>'; 
       } 
       else if (note.isLocked && isPastMonth) { 
-        noteEl.className = 'mini-note unlocked-past-note' + senderClass; pinIcon = '🔓✨'; isUnlockedPast = true;
+        noteEl.className = 'envelope-note unlocked-past-note' + senderClass; pinIcon = '🔓✨'; isUnlockedPast = true;
         noteContentHtml = `<div class="note-text-preview">${note.text || 'มีรูป/เสียง 💌'}</div>`;
       } 
       else if (note.isLocked) { 
-        noteEl.className = 'mini-note locked-note' + senderClass; pinIcon = '🔒'; 
+        noteEl.className = 'envelope-note locked-note' + senderClass; pinIcon = '🔑'; 
         noteContentHtml = '<div class="mini-hint">(ข้อความติดล็อก 🔑)</div>'; 
       } 
       else { 
-        noteEl.className = 'mini-note' + senderClass; 
+        noteEl.className = 'envelope-note' + senderClass; 
         noteContentHtml = `<div class="note-text-preview">${note.text || 'มีรูป/เสียง 💌'}</div>`;
       }
 
       let mediaIcons = ''; if (note.audioData) mediaIcons += '🎵 '; if (note.imageData) mediaIcons += '📸 ';
 
       noteEl.innerHTML = `
-        <div class="mini-pin ${isUnlockedPast ? 'magic-pin' : ''}">${pinIcon}</div>
-        <div class="mini-from-text">จาก: ${note.from}</div>
-        ${noteContentHtml}
-        <div class="mini-icons">${mediaIcons}</div>
-        <div class="mini-time-stamp">${note.timestamp}</div>
+        <div class="env-flap"></div>
+        <div class="env-seal ${isUnlockedPast ? 'magic-pin' : ''}">${pinIcon}</div>
+        <div class="env-content">
+          <div class="env-to">To: ${note.from.includes('มาย') ? 'พี่เค' : 'มาย'}</div>
+          <div style="font-size: 11px; margin-top:2px; font-weight: 600; color: #475569;">From: ${note.from}</div>
+          ${noteContentHtml}
+          <div class="mini-icons">${mediaIcons}</div>
+          <div class="mini-time-stamp">${note.timestamp}</div>
+        </div>
       `;
       
       noteEl.onclick = () => {
         if (timeCapsule) {
-          document.getElementById('capsuleUnlockText').innerText = `ข้อความนี้จะเปิดให้ดูได้ในวันที่ ${note.targetDay} ${monthNames[note.targetMonth]} เท่านั้นนะ อดใจรอหน่อยคนดื้อ!`;
+          document.getElementById('capsuleUnlockText').innerText = `จดหมายนี้จะเปิดให้ดูได้ในวันที่ ${note.targetDay} ${monthNames[note.targetMonth]} เท่านั้นนะ อดใจรอหน่อยคนดื้อ!`;
           document.getElementById('timeCapsuleModal').style.display = 'flex'; lockScroll();
         } else if (note.isLocked && !isPastMonth) {
           noteToUnlock = note; const hintStr = (note.lockHint && note.lockHint.trim() !== '') ? note.lockHint : "ไม่มีคำใบ้ (ให้เดาเอาเอง อิอิ 😜)"; 
@@ -1155,6 +1159,7 @@
   function closePopup(modalId) { 
     document.getElementById(modalId).style.display = 'none'; 
     if(modalId === 'noteDetailModal') { document.getElementById('detailAudio').pause(); }
+    if(modalId === 'drawnLetterModal') { document.getElementById('drawnAudio').pause(); }
     unlockScroll();
   }
 
@@ -1199,7 +1204,6 @@
   function stopScan() { if (hasCompletedScan) return; document.getElementById('laser').classList.remove('scanning'); clearTimeout(scanTimer); clearInterval(heartbeatInterval); document.getElementById('heartbeat-status').innerText = ''; document.getElementById('lie-result').innerHTML = '<span style="color: #e53e3e;">⚠️ สแกนยังไม่เสร็จ! แตะค้างไว้จนกว่าจะเสร็จน้า</span>'; }
   function finishScan() { hasCompletedScan = true; document.getElementById('laser').classList.remove('scanning'); clearInterval(heartbeatInterval); document.getElementById('heartbeat-status').innerHTML = '💓 135 BPM (หัวใจเต้นแรงมาก!)'; document.getElementById('lie-result').innerHTML = `🚨 <strong>RESULT: DETECTED!</strong><br><span style="color: #ff477e;">"ตรวจพบความคิดถึง 100% (ห้ามปฏิเสธเด็ดขาด!)" 🥰✨</span>`; const finalBtn = document.getElementById('final-btn-wrapper'); finalBtn.style.display = 'block'; setTimeout(() => { finalBtn.classList.add('show'); }, 600); }
   function goToNextSection() { document.getElementById('step-4-main').style.display = 'none'; document.getElementById('step-5-final').style.display = 'block'; }
-
 </script>
 
 </body>
