@@ -96,10 +96,10 @@
     .claw-hand { font-size: 40px; line-height: 0.8; margin-top: -2px; filter: drop-shadow(0 5px 5px rgba(0,0,0,0.3)); position: relative; z-index: 12;}
     .grabbed-capsule { position: absolute; bottom: -20px; left: 50%; transform: translateX(-50%); font-size: 25px; display: none; z-index: 11; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.4));}
     .capsule-pile { position: absolute; bottom: -10px; left: 0; width: 100%; text-align: center; font-size: 38px; line-height: 0.6; z-index: 5; filter: drop-shadow(0 3px 6px rgba(0,0,0,0.3)); user-select: none; letter-spacing: -8px;}
-    .claw-btn { background: linear-gradient(135deg, #ec4899, #be185d); color: white; border: 3px solid #fbcfe8; padding: 12px 35px; border-radius: 25px; font-size: 18px; font-weight: 700; font-family: 'Kanit'; cursor: pointer; box-shadow: 0 6px 15px rgba(236, 72, 153, 0.4); transition: transform 0.2s; animation: pulseGlowPink 2s infinite; margin-bottom: 5px; }
-    .claw-btn:active { transform: scale(0.92); box-shadow: 0 2px 5px rgba(236, 72, 153, 0.4); }
+    .claw-btn { background: linear-gradient(135deg, #8b5cf6, #6366f1); color: white; border: 3px solid #c4b5fd; padding: 12px 35px; border-radius: 25px; font-size: 18px; font-weight: 700; font-family: 'Kanit'; cursor: pointer; box-shadow: 0 6px 15px rgba(99, 102, 241, 0.4); transition: transform 0.2s; animation: pulseGlowBlue 2s infinite; margin-bottom: 5px; }
+    .claw-btn:active { transform: scale(0.92); box-shadow: 0 2px 5px rgba(99, 102, 241, 0.4); }
     .claw-btn:disabled { background: #94a3b8; border-color: #cbd5e1; box-shadow: none; cursor: not-allowed; animation: none; transform: none; }
-    .shake-status { font-size: 14px; font-weight: 600; color: #059669; margin-bottom: 10px; display: none; background: #d1fae5; padding: 6px 14px; border-radius: 12px; border: 1px dashed #34d399; animation: popUp 0.3s; }
+    .shake-status { font-size: 14px; font-weight: 600; color: #4338ca; margin-bottom: 10px; display: none; background: #e0e7ff; padding: 6px 14px; border-radius: 12px; border: 1px dashed #818cf8; animation: popUp 0.3s; }
     .shared-fortune-controls { display: flex; gap: 10px; width: 100%; margin-top: 15px; border-top: 1px dashed #fcd34d; padding-top: 15px; }
     .shared-btn { flex: 1; background: #fffbeb; border: 2px dashed #f59e0b; color: #d97706; border-radius: 14px; padding: 10px 5px; font-size: 13px; font-weight: 700; font-family: 'Kanit'; cursor: pointer; transition: all 0.2s; box-shadow: 0 2px 5px rgba(245,158,11,0.1); }
     .shared-btn:active { transform: scale(0.95); background: #fef3c7; }
@@ -107,7 +107,8 @@
     /* ปุ่มๆ */
     .choice-btn { padding: 12px 16px; border-radius: 14px; border: 2px solid #ffe4e8; font-family: 'Kanit', sans-serif; font-size: 15px; font-weight: 600; color: #2d3748; cursor: pointer; transition: transform 0.2s ease, box-shadow 0.2s ease; }
     .choice-btn:active { transform: scale(0.95); }
-    .today-btn { background: linear-gradient(135deg, #fef08a, #f59e0b); color: #78350f; border-color: #fcd34d; width: 100%; margin-bottom: 20px; font-size: 17px; box-shadow: 0 6px 20px rgba(245, 158, 11, 0.4); animation: pulseGlow 2s infinite; display: flex; align-items: center; justify-content: center; gap: 8px;}
+    .today-btn { background: linear-gradient(135deg, #fcd34d, #f59e0b); color: #78350f; border-color: #fef08a; width: 100%; margin-bottom: 20px; font-size: 17px; box-shadow: 0 6px 20px rgba(245, 158, 11, 0.4); animation: pulseGlow 2s infinite; display: flex; align-items: center; justify-content: center; gap: 8px;}
+    @keyframes pulseGlow { 0% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.5); } 70% { box-shadow: 0 0 0 15px rgba(245, 158, 11, 0); } 100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0); } }
 
     /* 🗓️ ปฏิทิน */
     .month-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 5px; }
@@ -126,10 +127,12 @@
     
     .special-day { background: linear-gradient(135deg, #ff477e, #ff758c) !important; color: white !important; font-weight: bold; border-radius: 50%; box-shadow: 0 6px 15px rgba(255, 71, 126, 0.5); animation: pulse 1.5s infinite; border: none; }
     .loy-krathong-day { background: linear-gradient(135deg, #fbbf24, #f59e0b) !important; color: white !important; font-weight: bold; border-radius: 50%; box-shadow: 0 6px 15px rgba(245, 158, 11, 0.5); animation: pulse 1.5s infinite; border: none; }
+    .nov21-day { background: linear-gradient(135deg, #fdf4ff, #fae8ff) !important; color: #d946ef !important; border: 2px solid #fbcfe8 !important; font-weight: bold; border-radius: 12px; box-shadow: inset 0 0 10px rgba(244, 114, 182, 0.2); }
     .has-locked-note-day { background: linear-gradient(135deg, #fef3c7, #fde68a) !important; border: 2px solid #f59e0b !important; box-shadow: 0 4px 12px rgba(245, 158, 11, 0.3) !important; color: #92400e !important; }
+
     .note-dot { position: absolute; bottom: 3px; right: 3px; background: #fcd34d; border-radius: 50%; box-shadow: 0 2px 5px rgba(245,158,11,0.6); z-index: 5; width: 12px; height: 12px; animation: pulse 2s infinite; pointer-events: none; }
     .note-dot.has-number { width: 18px; height: 18px; font-size: 11px; font-weight: bold; color: #92400e; display: flex; justify-content: center; align-items: center; border: 2px solid white; bottom: -3px; right: -3px; animation: bounce 1.5s infinite; }
-    .crown-icon { position: absolute; top: -10px; font-size: 18px; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3)); z-index: 6; animation: floatBox 2s infinite; }
+    .crown-icon { position: absolute; top: -10px; font-size: 16px; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3)); z-index: 6; animation: floatBox 2s infinite; }
     .locked-legend-box { display: none; margin-top: 20px; padding: 15px; background: #fffbeb; border: 2px dashed #f59e0b; border-radius: 16px; font-size: 14px; color: #b45309; font-weight: 600; text-align: center; box-shadow: 0 4px 10px rgba(245,158,11,0.1); animation: popUp 0.5s; }
 
     /* 📝 กระดานโน้ต */
@@ -159,30 +162,39 @@
     .hint-input-wrapper { width: 100%; margin-top: 10px; }
     .hint-input-wrapper input, .hint-input-wrapper textarea { width: 100%; border: 2px dashed #f59e0b; border-radius: 12px; padding: 14px; font-family: 'Kanit'; font-size: 15px; outline: none; background: #fffbeb; text-align: center; }
     .save-note-btn { margin-top: 15px; background: linear-gradient(135deg, #f59e0b, #d97706); color: white; border: none; padding: 15px 20px; border-radius: 16px; font-family: 'Kanit'; font-size: 17px; font-weight: 700; cursor: pointer; width: 100%; box-shadow: 0 6px 15px rgba(217, 119, 6, 0.4); }
-    .notes-board { display: flex; flex-wrap: wrap; gap: 12px; justify-content: flex-start; border-top: 2px dashed #fcd34d; padding-top: 22px; margin-top: 10px;}
-    .mini-note { width: calc(50% - 6px); aspect-ratio: 1; border-radius: 6px 24px 6px 24px; padding: 18px 12px; position: relative; cursor: pointer; box-shadow: 3px 6px 12px rgba(0,0,0,0.12); display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); animation: stickNoteAnim 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; }
-    .mini-note::before { content: ''; position: absolute; top: -8px; left: 50%; transform: translateX(-50%) rotate(-3deg); width: 45px; height: 16px; background: rgba(255,255,255,0.5); box-shadow: 0 2px 5px rgba(0,0,0,0.08); z-index: 3; border-radius: 3px; }
-    .mini-note:hover { transform: scale(1.08) rotate(-3deg); box-shadow: 6px 12px 20px rgba(0,0,0,0.18); z-index: 10; }
-    @keyframes stickNoteAnim { 0% { transform: translateY(-50px) scale(1.2) rotate(10deg); opacity: 0; } 100% { transform: translateY(0) scale(1) rotate(0deg); opacity: 1; } }
-    .mini-note.note-may { background: linear-gradient(135deg, #e0f2fe, #bae6fd); }
-    .mini-note.note-k { background: linear-gradient(135deg, #fef08a, #fde047); }
-    .mini-note.unlocked-past-note { background: linear-gradient(135deg, #fffbeb, #fef3c7) !important; border: 2px solid #fcd34d; box-shadow: 0 0 15px rgba(245,158,11,0.4), inset 0 0 10px rgba(255,255,255,0.8) !important; animation: glowNote 2s infinite alternate !important; }
-    @keyframes glowNote { from { box-shadow: 0 0 10px rgba(245,158,11,0.3); } to { box-shadow: 0 0 25px rgba(245,158,11,0.7); } }
-    .mini-note.locked-note { background: linear-gradient(135deg, #f8fafc, #f1f5f9) !important; border: 2px dashed #cbd5e1; }
-    .mini-note.time-capsule { background: linear-gradient(135deg, #e2e8f0, #cbd5e1) !important; border: 2px dashed #94a3b8; }
-    .mini-pin { position: absolute; top: -18px; font-size: 30px; filter: drop-shadow(0 3px 5px rgba(0,0,0,0.3)); z-index: 4; }
-    .mini-pin.magic-pin { animation: floatBox 2s ease-in-out infinite, glowing 1.5s infinite alternate; font-size: 35px; }
-    .mini-icons { font-size: 14px; margin-top: 4px; }
-    .mini-hint { font-size: 12px; margin-top: 8px; padding: 3px 10px; border-radius: 12px; font-weight: 600; background: rgba(255,255,255,0.5); }
-    .mini-time-stamp { font-size: 10px; margin-top: auto; opacity: 0.8; font-weight: 500; }
+
+    /* 🎀 ดีไซน์ใหม่ของกระดาษโน้ตบนบอร์ด (Washi Tape) */
+    .notes-board { display: flex; flex-wrap: wrap; gap: 15px; justify-content: flex-start; border-top: 2px dashed #fcd34d; padding-top: 25px; margin-top: 15px;}
+    .mini-note { width: calc(50% - 7.5px); aspect-ratio: 1; border-radius: 4px 4px 20px 4px; padding: 18px 10px 10px 10px; position: relative; cursor: pointer; box-shadow: 2px 6px 15px rgba(0,0,0,0.08); display: flex; flex-direction: column; align-items: center; text-align: center; transition: transform 0.3s, box-shadow 0.3s ease; animation: stickNoteAnim 0.6s forwards; }
+    .mini-note::before { content: ''; position: absolute; top: -10px; left: 50%; transform: translateX(-50%) rotate(-2deg); width: 55px; height: 18px; border-radius: 2px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); z-index: 3; }
+    .mini-note:hover { transform: scale(1.08) rotate(-3deg); box-shadow: 6px 12px 25px rgba(0,0,0,0.15); z-index: 10; }
+    @keyframes stickNoteAnim { 0% { transform: translateY(-30px) scale(1.1) rotate(5deg); opacity: 0; } 100% { transform: translateY(0) scale(1) rotate(0deg); opacity: 1; } }
+    .mini-note.note-may { background: linear-gradient(135deg, #e0f2fe, #f0f9ff); border: 1px solid #bae6fd; }
+    .mini-note.note-may::before { background: rgba(186, 230, 253, 0.85); }
+    .mini-note.note-may .mini-from-text { color: #0369a1; }
+    .mini-note.note-k { background: linear-gradient(135deg, #fef08a, #fef9c3); border: 1px solid #fde047; }
+    .mini-note.note-k::before { background: rgba(253, 224, 71, 0.85); }
+    .mini-note.note-k .mini-from-text { color: #a16207; }
+    .mini-note.unlocked-past-note { background: linear-gradient(135deg, #fffbeb, #fef3c7) !important; border: 1px solid #fcd34d !important; box-shadow: 0 0 15px rgba(245,158,11,0.3) !important; animation: glowNote 2s infinite alternate !important; }
+    .mini-note.unlocked-past-note::before { background: rgba(252, 211, 77, 0.85); }
+    @keyframes glowNote { from { box-shadow: 0 0 10px rgba(245,158,11,0.2); } to { box-shadow: 0 0 20px rgba(245,158,11,0.5); } }
+    .mini-note.locked-note { background: linear-gradient(135deg, #f8fafc, #f1f5f9) !important; border: 1px dashed #cbd5e1 !important; }
+    .mini-note.locked-note::before { background: rgba(203, 213, 225, 0.85); }
+    .mini-note.time-capsule { background: linear-gradient(135deg, #e2e8f0, #cbd5e1) !important; border: 1px dashed #94a3b8 !important; }
+    .mini-note.time-capsule::before { background: rgba(148, 163, 184, 0.85); }
+    .mini-pin { position: absolute; top: -20px; font-size: 26px; filter: drop-shadow(0 3px 5px rgba(0,0,0,0.3)); z-index: 4; }
+    .mini-from-text { font-size: 14px; font-weight: 700; line-height: 1.2; margin-bottom: 2px; }
+    .mini-icons { font-size: 12px; margin-top: 4px; }
+    .note-text-preview { font-size: 11px; margin-top: 5px; color: #475569; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; text-align: left; background: rgba(255,255,255,0.6); padding: 5px; border-radius: 6px; line-height: 1.4; width: 90%; }
+    .mini-time-stamp { font-size: 10px; margin-top: auto; opacity: 0.6; font-weight: 500; color: #475569; }
 
     /* 🌟 Modals */
     .popup-modal { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(15, 23, 42, 0.75); display: none; justify-content: center; align-items: center; z-index: 10000; padding: 20px; backdrop-filter: blur(8px); overflow: hidden; }
-    .popup-content { background: white; border-radius: 28px; padding: 30px; max-width: 340px; width: 100%; text-align: center; box-shadow: 0 15px 50px rgba(0,0,0,0.3); animation: popUp 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); position: relative; }
+    .popup-content { background: white; border-radius: 28px; padding: 30px; max-width: 340px; width: 100%; text-align: center; box-shadow: 0 15px 50px rgba(0,0,0,0.3); animation: popUp 0.4s; position: relative; }
     .choice-3sep-modal { background: linear-gradient(135deg, #fff0f3, #ffe4e8); border: 4px solid #ffb6c1; }
     .summary-modal { background: linear-gradient(135deg, #fffbeb, #fef3c7); border: 4px solid #fcd34d; }
     .summary-title { font-size: 24px; font-weight: 700; color: #d97706; margin-bottom: 10px; }
-    .summary-stat { font-size: 18px; color: #4a5568; font-weight: 600; margin: 15px 0; background: white; padding: 15px; border-radius: 16px; box-shadow: 0 4px 10px rgba(0,0,0,0.05); }
+    .summary-stat { font-size: 18px; color: #4a5568; font-weight: 600; margin: 15px 0; background: white; padding: 15px; border-radius: 16px; }
     .summary-unlock-text { font-size: 15px; color: #059669; font-weight: 700; background: #d1fae5; padding: 12px; border-radius: 12px; border: 2px dashed #10b981; margin-bottom: 20px; animation: pulse 2s infinite; }
     .fortune-modal { background: linear-gradient(135deg, #fffbeb, #fef3c7); border: 4px solid #f59e0b; padding: 35px 25px; }
     .fortune-number-badge { font-size: 20px; font-weight: bold; color: white; background: #e11d48; padding: 5px 15px; border-radius: 20px; display: inline-block; margin-bottom: 10px; }
@@ -197,14 +209,23 @@
     .secret-revealed-pin { font-size: 24px; font-weight: bold; color: #e11d48; letter-spacing: 4px; background: white; padding: 5px 15px; border-radius: 10px; display: inline-block; margin-top: 5px; }
     .unlock-box { background: #f8fafc; border: 3px solid #cbd5e1; border-radius: 24px; padding: 30px 20px; text-align: center; max-width: 340px; width: 100%; animation: popUp 0.3s; }
 
+    /* 🤍 ป๊อปอัปวันที่ 21 พ.ย. (วันสำคัญของแฟน) */
+    .nov21-modal-content { background: linear-gradient(135deg, #1e293b, #0f172a); border: 2px solid #475569; border-radius: 28px; padding: 40px 25px; width: 100%; max-width: 340px; text-align: center; position: relative; animation: popUp 0.6s ease-out; box-shadow: 0 15px 50px rgba(0,0,0,0.5); overflow: hidden;}
+    .nov21-modal-content::before { content: '✨'; position: absolute; top: 20px; left: 20px; font-size: 20px; animation: pulse 2s infinite; opacity: 0.5; }
+    .nov21-modal-content::after { content: '✨'; position: absolute; top: 40px; right: 30px; font-size: 15px; animation: pulse 3s infinite; opacity: 0.5; }
+    .nov21-heart { font-size: 50px; filter: drop-shadow(0 0 15px rgba(255,255,255,0.6)); animation: floatBox 3s ease-in-out infinite; margin-bottom: 20px; display: inline-block; }
+    .nov21-text { font-size: 15px; color: #e2e8f0; line-height: 1.7; font-weight: 400; margin-bottom: 30px; }
+
+    /* 🌕 ป๊อปอัปวันที่ 24 พ.ย. (วันลอยกระทง) */
+    .krathong-modal-content { background: linear-gradient(135deg, #1e3a8a, #172554); border: 3px solid #fcd34d; border-radius: 28px; padding: 35px 25px; width: 100%; max-width: 340px; text-align: center; position: relative; animation: popUp 0.6s ease-out; box-shadow: 0 15px 50px rgba(0,0,0,0.5); overflow: hidden;}
+    .krathong-moon { font-size: 70px; filter: drop-shadow(0 0 20px #fef08a); animation: pulse 3s infinite; margin-bottom: 10px; display: inline-block; }
+    .krathong-text { font-size: 15px; color: #bfdbfe; line-height: 1.6; font-weight: 500; margin-bottom: 25px; }
+
     @keyframes popUp { from { opacity: 0; transform: scale(0.8) translateY(30px); } to { opacity: 1; transform: scale(1) translateY(0); } }
     .pulse-anim { animation: pulse 1.5s infinite; }
     @keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.05); } 100% { transform: scale(1); } }
     .bounce-anim { animation: bounce 2s infinite; }
     @keyframes bounce { 0%, 20%, 50%, 80%, 100% { transform: translateY(0); } 40% { transform: translateY(-8px); } 60% { transform: translateY(-4px); } }
-    .bad-btn { background-color: #fff5f5; border-color: #fed7d7; color: #e53e3e; }
-    .good-btn { background-color: #f0fdf4; border-color: #bbf7d0; color: #16a34a; }
-    .best-btn { background-color: #f0f9ff; border-color: #bae6fd; color: #0284c7; }
 
     /* ✨ โซน 3 ก.ย. ✨ */
     #sept3-experience-container { position: relative; z-index: 50; }
@@ -217,7 +238,7 @@
     .next-btn { background: linear-gradient(135deg, #ff758c 0%, #ff7eb3 100%); color: #ffffff; border: none; padding: 14px 28px; font-size: 16px; font-weight: 600; font-family: 'Kanit'; border-radius: 30px; cursor: pointer; width: 100%; transition: all 0.3s ease; }
     .video-wrapper { width: 100%; border-radius: 28px; overflow: hidden; background: #000; border: 3px solid #ffffff; animation: popUp 0.5s ease-out forwards; }
     .video-wrapper video { width: 100%; height: auto; display: block; }
-    .big-rain-card { background: rgba(255, 255, 255, 0.95); border-radius: 28px; padding: 35px 20px; border: 2px solid #ffffff; animation: popUp 0.6s forwards; }
+    .big-rain-card { background: rgba(255, 255, 255, 0.95); border-radius: 28px; padding: 35px 20px; border: 2px solid #ffffff; width: 100%; animation: popUp 0.6s forwards; }
     .fade-item { opacity: 0; transform: translateY(40px) scale(0.95); transition: opacity 1.2s, transform 1.2s; }
     .fade-item.show { opacity: 1; transform: translateY(0) scale(1); }
     .vinyl-player { display: flex; align-items: center; gap: 14px; cursor: pointer; }
@@ -315,7 +336,7 @@
     
     <p style="font-size: 14px; color: #94a3b8; margin-bottom: 12px; font-weight: 500;">หรือเลือกเดือนเพื่อดูปฏิทินย้อนหลัง/อนาคต</p>
     
-    <!-- ปุ่มเดือน HTML (ยึดตามธีม) -->
+    <!-- ปุ่มเดือน HTML -->
     <div class="month-grid">
       <button class="month-btn" onclick="requestMonthAccess(0)"><span class="month-icon">❄️</span>ม.ค.</button>
       <button class="month-btn" onclick="requestMonthAccess(1)"><span class="month-icon">💝</span>ก.พ.</button>
@@ -337,6 +358,7 @@
     <div class="calendar-header" id="dynamic-cal-header">Month 2026 ❄️</div>
     <p id="cal-instruction" style="font-size: 14px; color: #718096; margin-top: 0; font-weight: 500;">แตะที่ตัวเลขวันที่ เพื่อเปิดดูความทรงจำ หรือแปะกระดาษโน้ต 💌</p>
     <div class="calendar-grid" id="dynamic-cal-grid"></div>
+    
     <div id="locked-notes-legend" class="locked-legend-box">
       🔑 วันที่มีกรอบสีส้ม คือวันที่มีข้อความลับซ่อนอยู่!<br>
       <span style="font-size: 12px; color:#d97706;">(เดือนนี้มีโน้ตที่ล็อกรหัสไว้ทั้งหมด <span id="locked-count-text">0</span> แผ่น)</span>
@@ -424,7 +446,7 @@
         <div class="calendar-header">September 🍁</div>
         <div class="calendar-grid">
           <div class="day-name">อา</div><div class="day-name">จ</div><div class="day-name">อ</div><div class="day-name">พ</div><div class="day-name">พฤ</div><div class="day-name">ศ</div><div class="day-name">ส</div>
-          <div></div><div></div><div class="day">1</div><div class="day">2</div><div class="day special-day">3</div><div class="day">4</div><div class="day">5</div><div class="day">6</div><div class="day">7</div><div class="day">8</div><div class="day">9</div><div class="day">10</div><div class="day">11</div><div class="day">12</div><div class="day">13</div><div class="day">14</div><div class="day">15</div><div class="day">16</div><div class="day">17</div><div class="day">18</div><div class="day">19</div><div class="day">20</div><div class="day">21</div><div class="day">22</div><div class="day">23</div><div class="day">24</div><div class="day">25</div><div class="day">26</div><div class="day">27</div><div class="day">28</div><div class="day">29</div><div class="day">30</div>
+          <div></div><div></div><div class="day">1</div><div class="day">2</div><div class="day special-day" style="background: linear-gradient(135deg, #ff477e, #ff758c); color: white;">3</div><div class="day">4</div><div class="day">5</div><div class="day">6</div><div class="day">7</div><div class="day">8</div><div class="day">9</div><div class="day">10</div><div class="day">11</div><div class="day">12</div><div class="day">13</div><div class="day">14</div><div class="day">15</div><div class="day">16</div><div class="day">17</div><div class="day">18</div><div class="day">19</div><div class="day">20</div><div class="day">21</div><div class="day">22</div><div class="day">23</div><div class="day">24</div><div class="day">25</div><div class="day">26</div><div class="day">27</div><div class="day">28</div><div class="day">29</div><div class="day">30</div>
         </div>
       </div>
       <div class="card-base fade-item" id="card-2">
@@ -487,7 +509,7 @@
 
 </div> <!-- ปิด main-app-container -->
 
-<!-- ➕ ป๊อปอัป ร่วมเขียนคำทำนายใส่ตู้คีบ (ล็อกหน้าจอ 100%) -->
+<!-- ➕ ป๊อปอัป ร่วมเขียนคำทำนายใส่ตู้คีบ -->
 <div id="addFortuneModal" class="popup-modal">
   <div class="admin-modal-content">
     <div class="admin-title">✍️ ใส่ของรางวัลเพิ่มลงตู้คีบ</div>
@@ -533,6 +555,38 @@
       <button class="choice-btn good-btn" onclick="openSept3Notes()">📝 ดูกระดานโน้ตปกติ</button>
       <button class="choice-btn bad-btn" onclick="closePopup('sept3ChoiceModal')">กลับไปก่อน 🔙</button>
     </div>
+  </div>
+</div>
+
+<!-- 🤍 ป๊อปอัปวันที่ 21 พ.ย. (วันสำคัญของแฟน) -->
+<div id="nov21Modal" class="popup-modal">
+  <div class="nov21-modal-content">
+    <div class="nov21-heart">🤍</div>
+    <div class="nov21-text">
+      วันนี้เป็นวันที่สำคัญของพี่เค...<br><br>
+      ไม่ว่าวันเวลาจะผ่านไปนานแค่ไหน<br>
+      หรือว่าวันนี้พี่เคจะรู้สึกยังไง<br>
+      ขอให้รู้ไว้ว่า... มีหนูคอยอยู่ตรงนี้<br>
+      และเป็นกำลังใจให้พี่เคเสมอนะคะ ✨<br><br>
+      กอดแน่นๆ นะคนเก่ง 🤍
+    </div>
+    <button class="choice-btn best-btn" style="width: 100%; border: none; background: #334155; color: white;" onclick="openNov21Notes()">เปิดดูกระดานโน้ต 💌</button>
+  </div>
+</div>
+
+<!-- 🌕 ป๊อปอัปวันที่ 24 พ.ย. (วันลอยกระทง) -->
+<div id="loyKrathongModal" class="popup-modal">
+  <div class="krathong-modal-content">
+    <div class="krathong-moon">🌕</div>
+    <div style="font-size: 35px; margin-bottom: 15px; animation: floatBox 2s infinite;">🏮</div>
+    <div class="krathong-text">
+      วันเพ็ญเดือนสิบสอง...<br>
+      สุขสันต์วันลอยกระทงนะคะคนดื้อ!<br><br>
+      ขอให้ความเศร้าและความเหนื่อยล้า<br>
+      ลอยออกไปกับกระทงให้หมดเลยนะ<br>
+      ขอให้ต่อจากนี้มีแต่รอยยิ้มเข้ามานะคะ ✨
+    </div>
+    <button class="choice-btn best-btn" style="width: 100%; border: none; background: #f59e0b; color: #78350f; font-weight: bold;" onclick="openLoyKrathongNotes()">เปิดดูกระดานโน้ต 💌</button>
   </div>
 </div>
 
@@ -605,7 +659,6 @@
   let currentViewingMonthIndex = new Date().getMonth(); 
   let currentViewingDay = null;
 
-  // ฟังก์ชันช่วยล็อกหน้าจอ
   function lockScroll() { document.body.style.overflow = 'hidden'; }
   function unlockScroll() { document.body.style.overflow = 'auto'; }
 
@@ -651,10 +704,7 @@
   function smashGlass() {
     smashCount++;
     const glass = document.getElementById('emergency-glass');
-    document.body.classList.remove('shake-screen');
-    void document.body.offsetWidth; 
-    document.body.classList.add('shake-screen');
-    
+    document.body.classList.remove('shake-screen'); void document.body.offsetWidth; document.body.classList.add('shake-screen');
     if (smashCount === 1) {
       document.getElementById('crack-1').style.opacity = '1';
       glass.style.background = 'linear-gradient(135deg, rgba(255,255,255,0.6) 0%, rgba(255,255,255,0.2) 50%, transparent 100%)';
@@ -662,37 +712,26 @@
       document.getElementById('crack-2').style.opacity = '1';
       glass.style.background = 'linear-gradient(135deg, rgba(255,255,255,0.7) 0%, transparent 50%)';
     } else if (smashCount >= 3) {
-      glass.style.display = 'none';
-      document.getElementById('crack-1').style.display = 'none';
-      document.getElementById('crack-2').style.display = 'none';
-      
+      glass.style.display = 'none'; document.getElementById('crack-1').style.display = 'none'; document.getElementById('crack-2').style.display = 'none';
       setTimeout(() => {
-        const overlay = document.getElementById('emergency-video-overlay'); 
-        const video = document.getElementById('emergency-video');
-        document.getElementById('main-app-container').style.display = 'none';
-        lockScroll();
-        overlay.style.display = 'flex'; 
-        video.play().catch(e=>console.log(e));
-        smashCount = 0;
-        glass.style.display = 'block';
+        const overlay = document.getElementById('emergency-video-overlay'); const video = document.getElementById('emergency-video');
+        document.getElementById('main-app-container').style.display = 'none'; lockScroll();
+        overlay.style.display = 'flex'; video.play().catch(e=>console.log(e));
+        smashCount = 0; glass.style.display = 'block';
         glass.style.background = 'linear-gradient(135deg, rgba(255,255,255,0.5) 0%, rgba(255,255,255,0.1) 30%, transparent 50%, rgba(255,255,255,0.1) 70%, rgba(255,255,255,0.3) 100%)';
-        document.getElementById('crack-1').style.opacity = '0';
-        document.getElementById('crack-2').style.opacity = '0';
-        document.getElementById('crack-1').style.display = 'block';
-        document.getElementById('crack-2').style.display = 'block';
+        document.getElementById('crack-1').style.opacity = '0'; document.getElementById('crack-2').style.opacity = '0';
+        document.getElementById('crack-1').style.display = 'block'; document.getElementById('crack-2').style.display = 'block';
       }, 500);
     }
   }
 
   function closeEmergencyVideo() { 
     document.getElementById('emergency-video-overlay').style.display = 'none'; 
-    document.getElementById('main-app-container').style.display = 'flex';
-    unlockScroll();
-    const video = document.getElementById('emergency-video');
-    video.pause(); video.currentTime = 0; 
+    document.getElementById('main-app-container').style.display = 'flex'; unlockScroll();
+    const video = document.getElementById('emergency-video'); video.pause(); video.currentTime = 0; 
   }
 
-  // 🕹️🧸 ระบบตู้คีบแคปซูลสื่อรัก
+  // 🕹️🧸 ระบบตู้คีบแคปซูล
   let currentShakeData = null; let isClawPlaying = false; let fortunesPool = []; let drawnNumber = null; 
   const capsuleEmojis = ['🔴', '🔵', '🟡', '🟢', '🟣', '💖', '🎁'];
 
@@ -712,9 +751,7 @@
 
   function checkClawStatus() {
     const todayStr = new Date().toLocaleDateString('th-TH');
-    const btn = document.getElementById('clawBtn');
-    const statusEl = document.getElementById('claw-status');
-    
+    const btn = document.getElementById('clawBtn'); const statusEl = document.getElementById('claw-status');
     if (!currentShakeData || currentShakeData.date !== todayStr) {
       setTimeout(() => {
         if(fortunesPool.length > 0) {
@@ -724,7 +761,6 @@
       }, 1000);
       return; 
     }
-    
     if (currentShakeData.isPlayed) {
       btn.innerHTML = '🕹️ คีบใหม่ซ้ำอีกรอบ!'; statusEl.style.display = 'block'; statusEl.innerText = '✨ วันนี้ได้ของรางวัลไปแล้ว (ลองคีบซ้ำดูสิ!)';
     } else {
@@ -762,8 +798,7 @@
     const wasPlayedBefore = currentShakeData.isPlayed;
     if (!wasPlayedBefore) { shakeRef.update({ isPlayed: true }); }
     
-    const res = currentShakeData.result;
-    drawnNumber = res.number || Math.floor(Math.random() * 20) + 1;
+    const res = currentShakeData.result; drawnNumber = res.number || Math.floor(Math.random() * 20) + 1;
     document.getElementById('fortuneNumberBadge').innerText = `แคปซูลเบอร์ ${drawnNumber}`;
     document.getElementById('fortuneIcon').innerText = res.icon || '🎁';
     document.getElementById('fortuneTitle').innerText = res.type === 'coupon' ? '🎉 ยินดีด้วย!' : '🔮 ผลการคีบของคุณ';
@@ -772,10 +807,8 @@
     document.getElementById('fortuneMessage').innerText = (res.text || "คุณได้แคปซูลความรัก!") + extraText;
     
     const couponEl = document.getElementById('fortuneCoupon');
-    if (res.type === 'coupon' && res.coupon) { couponEl.innerText = res.coupon; couponEl.style.display = 'block'; } 
-    else { couponEl.style.display = 'none'; }
-    document.getElementById('fortuneResultModal').style.display = 'flex';
-    lockScroll();
+    if (res.type === 'coupon' && res.coupon) { couponEl.innerText = res.coupon; couponEl.style.display = 'block'; } else { couponEl.style.display = 'none'; }
+    document.getElementById('fortuneResultModal').style.display = 'flex'; lockScroll();
   }
 
   function openAddFortuneModal() {
@@ -783,17 +816,13 @@
     document.getElementById('newFortuneType').value = 'normal'; toggleCouponInput(); 
     document.getElementById('addFortuneModal').style.display = 'flex'; lockScroll();
   }
-  function toggleCouponInput() {
-    const type = document.getElementById('newFortuneType').value;
-    document.getElementById('couponInputDiv').style.display = (type === 'coupon') ? 'block' : 'none';
-  }
+  function toggleCouponInput() { document.getElementById('couponInputDiv').style.display = (document.getElementById('newFortuneType').value === 'coupon') ? 'block' : 'none'; }
   function saveNewFortune() {
     const text = document.getElementById('newFortuneText').value; const type = document.getElementById('newFortuneType').value; const coupon = document.getElementById('newFortuneCoupon').value;
     if(text.trim() === '') { alert('กรุณาพิมพ์ข้อความก่อนนะคะ 🥺'); return; }
     const nextNumber = fortunesPool.length + 1;
     const newFortune = { number: nextNumber, type: type, icon: type === 'coupon' ? '🎟️' : '🔮', text: text, coupon: type === 'coupon' ? coupon : "" };
-    fortunesPoolRef.push(newFortune);
-    alert(`หย่อนแคปซูลเบอร์ ${nextNumber} ลงตู้เรียบร้อย! 🎉`); closePopup('addFortuneModal');
+    fortunesPoolRef.push(newFortune); alert(`หย่อนแคปซูลเบอร์ ${nextNumber} ลงตู้เรียบร้อย! 🎉`); closePopup('addFortuneModal');
   }
   function openAllFortunesModal() {
     const container = document.getElementById('fortuneListContainer'); container.innerHTML = '';
@@ -809,7 +838,7 @@
     document.getElementById('allFortunesModal').style.display = 'flex'; lockScroll();
   }
 
-  // 📸 ระบบอัปโหลดรูปภาพและอัดเสียง
+  // 📸 ระบบอัปโหลดรูปและเสียง
   let imageBase64 = null;
   function handleImageUpload(event) {
     const file = event.target.files[0]; if(!file) return;
@@ -860,7 +889,6 @@
     greeting.style.opacity = '0'; greeting.style.transform = 'scale(1.2)';
     setTimeout(() => {
       greeting.style.display = 'none'; document.getElementById('main-app-container').style.display = 'flex'; 
-      createBackgroundItems(); 
     }, 800);
   }
 
@@ -900,21 +928,20 @@
     
     let monthIcon = currentViewingMonthIndex === 10 ? '🏮' : (isPast ? '📜' : '✨');
     document.getElementById('dynamic-cal-header').innerText = `${monthNames[currentViewingMonthIndex]} 2026 ${monthIcon}`;
-    document.getElementById('cal-instruction').innerText = isPast ? "แตะที่ตัวเลขวันที่ เพื่อเปิดอ่านไดอารี่ในวันนั้น 📖" : "แตะที่ตัวเลขวันที่ เพื่อเปิดดูความทรงจำ หรือแปะกระดาษโน้ต 💌";
     
     const grid = document.getElementById('dynamic-cal-grid');
     grid.innerHTML = '<div class="day-name">อา</div><div class="day-name">จ</div><div class="day-name">อ</div><div class="day-name">พ</div><div class="day-name">พฤ</div><div class="day-name">ศ</div><div class="day-name">ส</div>';
     const padding = new Date(2026, currentViewingMonthIndex, 1).getDay();
     for(let i=0; i<padding; i++) { grid.innerHTML += '<div></div>'; }
     const days = monthDays[currentViewingMonthIndex];
+    
     for(let i=1; i<=days; i++) {
-      let extraClass = (currentViewingMonthIndex === 8 && i === 3) ? 'special-day' : '';
-      let crownHtml = (currentViewingMonthIndex === 8 && i === 3) ? '<div class="crown-icon">👑</div>' : '';
+      let extraClass = ''; let crownHtml = '';
       
-      // 🏮 ไฮไลต์วันลอยกระทง (พฤศจิกายน 24)
-      if (currentViewingMonthIndex === 10 && i === 24) {
-          extraClass = 'loy-krathong-day'; crownHtml = '<div class="crown-icon">🏮</div>';
-      }
+      if (currentViewingMonthIndex === 8 && i === 3) { extraClass = 'special-day'; crownHtml = '<div class="crown-icon">👑</div>'; }
+      else if (currentViewingMonthIndex === 10 && i === 21) { extraClass = 'nov21-day'; crownHtml = '<div class="crown-icon" style="animation: none;">🤍</div>'; }
+      else if (currentViewingMonthIndex === 10 && i === 24) { extraClass = 'loy-krathong-day'; crownHtml = '<div class="crown-icon">🏮</div>'; }
+
       grid.innerHTML += `<div class="day ${extraClass}" id="cal-day-${i}" onclick="clickDay(${i})">${crownHtml}${i}</div>`;
     }
     updateCalendarDots();
@@ -948,11 +975,16 @@
 
   function clickDay(day) {
     if (currentViewingMonthIndex === 8 && day === 3) { document.getElementById('sept3ChoiceModal').style.display = 'flex'; lockScroll(); } 
+    else if (currentViewingMonthIndex === 10 && day === 21) { document.getElementById('nov21Modal').style.display = 'flex'; lockScroll(); }
+    else if (currentViewingMonthIndex === 10 && day === 24) { document.getElementById('loyKrathongModal').style.display = 'flex'; lockScroll(); }
     else { proceedToNotesBoard(day); }
   }
   
   function openSept3Notes() { closePopup('sept3ChoiceModal'); proceedToNotesBoard(3); }
   function openSept3Memory() { closePopup('sept3ChoiceModal'); document.getElementById('dynamic-calendar-sec').style.display = 'none'; document.getElementById('sept3-experience-container').style.display = 'block'; }
+  function openNov21Notes() { closePopup('nov21Modal'); proceedToNotesBoard(21); }
+  function openLoyKrathongNotes() { closePopup('loyKrathongModal'); proceedToNotesBoard(24); }
+
   function openTodayNotes() { proceedToNotesBoard(new Date().getDate()); }
   
   function proceedToNotesBoard(day) {
@@ -1009,7 +1041,7 @@
     dayNotes.forEach(note => {
       const noteEl = document.createElement('div'); const timeCapsule = isFutureNote(Number(note.targetMonth), Number(note.targetDay));
       let senderClass = note.from && note.from.includes('มาย') ? ' note-may' : ' note-k';
-      let pinIcon = '📍'; let hintText = ''; let isUnlockedPast = false; let noteContentHtml = ''; 
+      let pinIcon = '📌'; let isUnlockedPast = false; let noteContentHtml = '';
 
       if (timeCapsule) { 
         noteEl.className = 'mini-note time-capsule' + senderClass; pinIcon = '⏳'; 
@@ -1017,7 +1049,7 @@
       } 
       else if (note.isLocked && isPastMonth) { 
         noteEl.className = 'mini-note unlocked-past-note' + senderClass; pinIcon = '🔓✨'; isUnlockedPast = true;
-        noteContentHtml = `<div style="font-size: 11px; margin-top: 6px; color: #475569; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; line-height: 1.4; text-align: left; background: rgba(255,255,255,0.5); padding: 5px; border-radius: 8px;">${note.text}</div>`;
+        noteContentHtml = `<div class="note-text-preview">${note.text || 'มีรูป/เสียง 💌'}</div>`;
       } 
       else if (note.isLocked) { 
         noteEl.className = 'mini-note locked-note' + senderClass; pinIcon = '🔒'; 
@@ -1025,14 +1057,14 @@
       } 
       else { 
         noteEl.className = 'mini-note' + senderClass; 
-        noteContentHtml = `<div style="font-size: 11px; margin-top: 6px; color: #475569; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; line-height: 1.4; text-align: left; background: rgba(255,255,255,0.4); padding: 5px; border-radius: 8px;">${note.text}</div>`;
+        noteContentHtml = `<div class="note-text-preview">${note.text || 'มีรูป/เสียง 💌'}</div>`;
       }
 
       let mediaIcons = ''; if (note.audioData) mediaIcons += '🎵 '; if (note.imageData) mediaIcons += '📸 ';
 
       noteEl.innerHTML = `
         <div class="mini-pin ${isUnlockedPast ? 'magic-pin' : ''}">${pinIcon}</div>
-        <div style="font-size: 13px; font-weight: 700; color: ${note.from.includes('มาย') ? '#075985' : '#92400e'}; margin-bottom: 2px;">จาก: ${note.from}</div>
+        <div class="mini-from-text">จาก: ${note.from}</div>
         ${noteContentHtml}
         <div class="mini-icons">${mediaIcons}</div>
         <div class="mini-time-stamp">${note.timestamp}</div>
@@ -1096,9 +1128,7 @@
     document.getElementById('memory-box-step').style.display = 'block'; document.getElementById('memory-box-step').scrollIntoView({ behavior: 'smooth' }); 
   }
 
-  // ==========================================
   // 🎮 ระบบประสบการณ์ 3 ก.ย.
-  // ==========================================
   let btnScale = 1; let drinkSelected = false; let timerInterval = null; let typeIndex = 0;
   const noteText = "ถึงคนดื้อ... วันนี้ตั้งใจทำงานน๊า อย่าลืมหาอะไรอร่อยๆ กินด้วยล่ะ ดื่มน้ำเยอะๆ พักผ่อนมากๆ! 💖";
   
@@ -1130,19 +1160,6 @@
   function finishScan() { hasCompletedScan = true; document.getElementById('laser').classList.remove('scanning'); clearInterval(heartbeatInterval); document.getElementById('heartbeat-status').innerHTML = '💓 135 BPM (หัวใจเต้นแรงมาก!)'; document.getElementById('lie-result').innerHTML = `🚨 <strong>RESULT: DETECTED!</strong><br><span style="color: #ff477e;">"ตรวจพบความคิดถึง 100% (ห้ามปฏิเสธเด็ดขาด!)" 🥰✨</span>`; const finalBtn = document.getElementById('final-btn-wrapper'); finalBtn.style.display = 'block'; setTimeout(() => { finalBtn.classList.add('show'); }, 600); }
   function goToNextSection() { document.getElementById('step-4-main').style.display = 'none'; document.getElementById('step-5-final').style.display = 'block'; }
 
-  // ❄️ ธีมหน้าหนาว: ปล่อยหิมะและโคมลอย 🏮
-  function createBackgroundItems() { 
-    const container = document.getElementById('heart-bg-container'); 
-    const items = ['❄️', '❄️', '🏮', '💖', '✨', '❄️']; 
-    for(let i=0; i<15; i++) { 
-      const item = document.createElement('div'); 
-      item.classList.add('floating-item-bg'); 
-      item.innerText = items[Math.floor(Math.random() * items.length)]; 
-      item.style.left = Math.random() * 100 + 'vw'; 
-      item.style.animationDuration = (Math.random() * 5 + 4) + 's'; 
-      container.appendChild(item); 
-    } 
-  }
 </script>
 
 </body>
