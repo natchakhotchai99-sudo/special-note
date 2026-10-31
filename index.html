@@ -96,10 +96,10 @@
     .claw-hand { font-size: 40px; line-height: 0.8; margin-top: -2px; filter: drop-shadow(0 5px 5px rgba(0,0,0,0.3)); position: relative; z-index: 12;}
     .grabbed-capsule { position: absolute; bottom: -20px; left: 50%; transform: translateX(-50%); font-size: 25px; display: none; z-index: 11; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.4));}
     .capsule-pile { position: absolute; bottom: -10px; left: 0; width: 100%; text-align: center; font-size: 38px; line-height: 0.6; z-index: 5; filter: drop-shadow(0 3px 6px rgba(0,0,0,0.3)); user-select: none; letter-spacing: -8px;}
-    .claw-btn { background: linear-gradient(135deg, #8b5cf6, #6366f1); color: white; border: 3px solid #c4b5fd; padding: 12px 35px; border-radius: 25px; font-size: 18px; font-weight: 700; font-family: 'Kanit'; cursor: pointer; box-shadow: 0 6px 15px rgba(99, 102, 241, 0.4); transition: transform 0.2s; animation: pulseGlowBlue 2s infinite; margin-bottom: 5px; }
-    .claw-btn:active { transform: scale(0.92); box-shadow: 0 2px 5px rgba(99, 102, 241, 0.4); }
+    .claw-btn { background: linear-gradient(135deg, #ec4899, #be185d); color: white; border: 3px solid #fbcfe8; padding: 12px 35px; border-radius: 25px; font-size: 18px; font-weight: 700; font-family: 'Kanit'; cursor: pointer; box-shadow: 0 6px 15px rgba(236, 72, 153, 0.4); transition: transform 0.2s; animation: pulseGlowPink 2s infinite; margin-bottom: 5px; }
+    .claw-btn:active { transform: scale(0.92); box-shadow: 0 2px 5px rgba(236, 72, 153, 0.4); }
     .claw-btn:disabled { background: #94a3b8; border-color: #cbd5e1; box-shadow: none; cursor: not-allowed; animation: none; transform: none; }
-    .shake-status { font-size: 14px; font-weight: 600; color: #4338ca; margin-bottom: 10px; display: none; background: #e0e7ff; padding: 6px 14px; border-radius: 12px; border: 1px dashed #818cf8; animation: popUp 0.3s; }
+    .shake-status { font-size: 14px; font-weight: 600; color: #059669; margin-bottom: 10px; display: none; background: #d1fae5; padding: 6px 14px; border-radius: 12px; border: 1px dashed #34d399; animation: popUp 0.3s; }
     .shared-fortune-controls { display: flex; gap: 10px; width: 100%; margin-top: 15px; border-top: 1px dashed #fcd34d; padding-top: 15px; }
     .shared-btn { flex: 1; background: #fffbeb; border: 2px dashed #f59e0b; color: #d97706; border-radius: 14px; padding: 10px 5px; font-size: 13px; font-weight: 700; font-family: 'Kanit'; cursor: pointer; transition: all 0.2s; box-shadow: 0 2px 5px rgba(245,158,11,0.1); }
     .shared-btn:active { transform: scale(0.95); background: #fef3c7; }
@@ -108,7 +108,6 @@
     .choice-btn { padding: 12px 16px; border-radius: 14px; border: 2px solid #ffe4e8; font-family: 'Kanit', sans-serif; font-size: 15px; font-weight: 600; color: #2d3748; cursor: pointer; transition: transform 0.2s ease, box-shadow 0.2s ease; }
     .choice-btn:active { transform: scale(0.95); }
     .today-btn { background: linear-gradient(135deg, #fcd34d, #f59e0b); color: #78350f; border-color: #fef08a; width: 100%; margin-bottom: 20px; font-size: 17px; box-shadow: 0 6px 20px rgba(245, 158, 11, 0.4); animation: pulseGlow 2s infinite; display: flex; align-items: center; justify-content: center; gap: 8px;}
-    @keyframes pulseGlow { 0% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.5); } 70% { box-shadow: 0 0 0 15px rgba(245, 158, 11, 0); } 100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0); } }
 
     /* 🗓️ ปฏิทิน */
     .month-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 5px; }
@@ -163,38 +162,74 @@
     .hint-input-wrapper input, .hint-input-wrapper textarea { width: 100%; border: 2px dashed #f59e0b; border-radius: 12px; padding: 14px; font-family: 'Kanit'; font-size: 15px; outline: none; background: #fffbeb; text-align: center; }
     .save-note-btn { margin-top: 15px; background: linear-gradient(135deg, #f59e0b, #d97706); color: white; border: none; padding: 15px 20px; border-radius: 16px; font-family: 'Kanit'; font-size: 17px; font-weight: 700; cursor: pointer; width: 100%; box-shadow: 0 6px 15px rgba(217, 119, 6, 0.4); }
 
-    /* 🎀 ดีไซน์ใหม่ของกระดาษโน้ตบนบอร์ด (Washi Tape) */
+    /* 🎀 อัปเกรดความน่ารักของกระดาษโน้ต (ลอยได้ + มุมพับ) */
     .notes-board { display: flex; flex-wrap: wrap; gap: 15px; justify-content: flex-start; border-top: 2px dashed #fcd34d; padding-top: 25px; margin-top: 15px;}
-    .mini-note { width: calc(50% - 7.5px); aspect-ratio: 1; border-radius: 4px 4px 20px 4px; padding: 18px 10px 10px 10px; position: relative; cursor: pointer; box-shadow: 2px 6px 15px rgba(0,0,0,0.08); display: flex; flex-direction: column; align-items: center; text-align: center; transition: transform 0.3s, box-shadow 0.3s ease; animation: stickNoteAnim 0.6s forwards; }
-    .mini-note::before { content: ''; position: absolute; top: -10px; left: 50%; transform: translateX(-50%) rotate(-2deg); width: 55px; height: 18px; border-radius: 2px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); z-index: 3; }
-    .mini-note:hover { transform: scale(1.08) rotate(-3deg); box-shadow: 6px 12px 25px rgba(0,0,0,0.15); z-index: 10; }
-    @keyframes stickNoteAnim { 0% { transform: translateY(-30px) scale(1.1) rotate(5deg); opacity: 0; } 100% { transform: translateY(0) scale(1) rotate(0deg); opacity: 1; } }
+    .mini-note { 
+      width: calc(50% - 7.5px); aspect-ratio: 1; 
+      border-radius: 8px 8px 24px 8px; /* มุมขวาล่างมนขึ้นสำหรับรอยพับ */
+      padding: 20px 12px 15px 12px; position: relative; cursor: pointer; 
+      box-shadow: 2px 6px 15px rgba(0,0,0,0.08); 
+      display: flex; flex-direction: column; align-items: center; text-align: center; 
+      transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.3s ease; 
+      animation: floatNoteAnim 4s ease-in-out infinite; 
+    }
+    .mini-note:nth-child(even) { animation-delay: 0.8s; animation-duration: 4.5s; }
+    
+    /* เทปแปะกระดาษแบบน่ารัก (Washi Tape) */
+    .mini-note::before { 
+      content: ''; position: absolute; top: -10px; left: 50%; transform: translateX(-50%) rotate(-2deg); 
+      width: 55px; height: 18px; border-radius: 2px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); z-index: 3; 
+    }
+    /* รอยพับกระดาษด้านขวาล่าง 3D */
+    .mini-note::after {
+      content: ''; position: absolute; bottom: 0; right: 0; width: 22px; height: 22px;
+      background: linear-gradient(135deg, rgba(0,0,0,0.05) 50%, transparent 50%);
+      border-radius: 0 0 24px 0; box-shadow: -2px -2px 4px rgba(0,0,0,0.03); z-index: 5;
+    }
+    
+    .mini-note:hover { transform: scale(1.08) rotate(0deg) !important; box-shadow: 6px 12px 25px rgba(0,0,0,0.15); z-index: 10; }
+    
+    @keyframes floatNoteAnim { 
+      0% { transform: translateY(0) rotate(-1deg); } 
+      50% { transform: translateY(-6px) rotate(1deg); } 
+      100% { transform: translateY(0) rotate(-1deg); } 
+    }
+    
+    /* สีของโน้ต */
     .mini-note.note-may { background: linear-gradient(135deg, #e0f2fe, #f0f9ff); border: 1px solid #bae6fd; }
     .mini-note.note-may::before { background: rgba(186, 230, 253, 0.85); }
     .mini-note.note-may .mini-from-text { color: #0369a1; }
+    
     .mini-note.note-k { background: linear-gradient(135deg, #fef08a, #fef9c3); border: 1px solid #fde047; }
     .mini-note.note-k::before { background: rgba(253, 224, 71, 0.85); }
     .mini-note.note-k .mini-from-text { color: #a16207; }
+    
     .mini-note.unlocked-past-note { background: linear-gradient(135deg, #fffbeb, #fef3c7) !important; border: 1px solid #fcd34d !important; box-shadow: 0 0 15px rgba(245,158,11,0.3) !important; animation: glowNote 2s infinite alternate !important; }
     .mini-note.unlocked-past-note::before { background: rgba(252, 211, 77, 0.85); }
-    @keyframes glowNote { from { box-shadow: 0 0 10px rgba(245,158,11,0.2); } to { box-shadow: 0 0 20px rgba(245,158,11,0.5); } }
+    @keyframes glowNote { from { box-shadow: 0 0 10px rgba(245,158,11,0.2); transform: translateY(0); } to { box-shadow: 0 0 20px rgba(245,158,11,0.5); transform: translateY(-4px); } }
+    
     .mini-note.locked-note { background: linear-gradient(135deg, #f8fafc, #f1f5f9) !important; border: 1px dashed #cbd5e1 !important; }
     .mini-note.locked-note::before { background: rgba(203, 213, 225, 0.85); }
+    
     .mini-note.time-capsule { background: linear-gradient(135deg, #e2e8f0, #cbd5e1) !important; border: 1px dashed #94a3b8 !important; }
     .mini-note.time-capsule::before { background: rgba(148, 163, 184, 0.85); }
+    
     .mini-pin { position: absolute; top: -20px; font-size: 26px; filter: drop-shadow(0 3px 5px rgba(0,0,0,0.3)); z-index: 4; }
-    .mini-from-text { font-size: 14px; font-weight: 700; line-height: 1.2; margin-bottom: 2px; }
-    .mini-icons { font-size: 12px; margin-top: 4px; }
-    .note-text-preview { font-size: 11px; margin-top: 5px; color: #475569; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; text-align: left; background: rgba(255,255,255,0.6); padding: 5px; border-radius: 6px; line-height: 1.4; width: 90%; }
+    .mini-pin.magic-pin { animation: floatBox 2s ease-in-out infinite, glowing 1.5s infinite alternate; font-size: 30px; }
+    .mini-from-text { font-size: 15px; font-weight: 700; word-break: break-word; line-height: 1.2; margin-bottom: 2px; }
+    .mini-icons { font-size: 13px; margin-top: 4px; }
+    .note-text-preview { font-size: 11px; margin-top: 6px; color: #475569; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; text-align: left; background: rgba(255,255,255,0.6); padding: 5px 8px; border-radius: 6px; line-height: 1.4; width: 95%; font-weight: 500;}
+    .mini-hint { font-size: 11px; margin-top: 8px; padding: 3px 10px; border-radius: 12px; font-weight: 600; background: rgba(255,255,255,0.6); color: #475569;}
+    .mini-note.unlocked-past-note .mini-hint { background: #d1fae5; color: #059669; border: 1px solid #34d399; }
     .mini-time-stamp { font-size: 10px; margin-top: auto; opacity: 0.6; font-weight: 500; color: #475569; }
 
     /* 🌟 Modals */
     .popup-modal { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(15, 23, 42, 0.75); display: none; justify-content: center; align-items: center; z-index: 10000; padding: 20px; backdrop-filter: blur(8px); overflow: hidden; }
-    .popup-content { background: white; border-radius: 28px; padding: 30px; max-width: 340px; width: 100%; text-align: center; box-shadow: 0 15px 50px rgba(0,0,0,0.3); animation: popUp 0.4s; position: relative; }
+    .popup-content { background: white; border-radius: 28px; padding: 30px; max-width: 340px; width: 100%; text-align: center; box-shadow: 0 15px 50px rgba(0,0,0,0.3); animation: popUp 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); position: relative; }
     .choice-3sep-modal { background: linear-gradient(135deg, #fff0f3, #ffe4e8); border: 4px solid #ffb6c1; }
     .summary-modal { background: linear-gradient(135deg, #fffbeb, #fef3c7); border: 4px solid #fcd34d; }
     .summary-title { font-size: 24px; font-weight: 700; color: #d97706; margin-bottom: 10px; }
-    .summary-stat { font-size: 18px; color: #4a5568; font-weight: 600; margin: 15px 0; background: white; padding: 15px; border-radius: 16px; }
+    .summary-stat { font-size: 18px; color: #4a5568; font-weight: 600; margin: 15px 0; background: white; padding: 15px; border-radius: 16px; box-shadow: 0 4px 10px rgba(0,0,0,0.05); }
     .summary-unlock-text { font-size: 15px; color: #059669; font-weight: 700; background: #d1fae5; padding: 12px; border-radius: 12px; border: 2px dashed #10b981; margin-bottom: 20px; animation: pulse 2s infinite; }
     .fortune-modal { background: linear-gradient(135deg, #fffbeb, #fef3c7); border: 4px solid #f59e0b; padding: 35px 25px; }
     .fortune-number-badge { font-size: 20px; font-weight: bold; color: white; background: #e11d48; padding: 5px 15px; border-radius: 20px; display: inline-block; margin-bottom: 10px; }
@@ -209,12 +244,12 @@
     .secret-revealed-pin { font-size: 24px; font-weight: bold; color: #e11d48; letter-spacing: 4px; background: white; padding: 5px 15px; border-radius: 10px; display: inline-block; margin-top: 5px; }
     .unlock-box { background: #f8fafc; border: 3px solid #cbd5e1; border-radius: 24px; padding: 30px 20px; text-align: center; max-width: 340px; width: 100%; animation: popUp 0.3s; }
 
-    /* 🤍 ป๊อปอัปวันที่ 21 พ.ย. (วันสำคัญของแฟน) */
-    .nov21-modal-content { background: linear-gradient(135deg, #1e293b, #0f172a); border: 2px solid #475569; border-radius: 28px; padding: 40px 25px; width: 100%; max-width: 340px; text-align: center; position: relative; animation: popUp 0.6s ease-out; box-shadow: 0 15px 50px rgba(0,0,0,0.5); overflow: hidden;}
-    .nov21-modal-content::before { content: '✨'; position: absolute; top: 20px; left: 20px; font-size: 20px; animation: pulse 2s infinite; opacity: 0.5; }
-    .nov21-modal-content::after { content: '✨'; position: absolute; top: 40px; right: 30px; font-size: 15px; animation: pulse 3s infinite; opacity: 0.5; }
-    .nov21-heart { font-size: 50px; filter: drop-shadow(0 0 15px rgba(255,255,255,0.6)); animation: floatBox 3s ease-in-out infinite; margin-bottom: 20px; display: inline-block; }
-    .nov21-text { font-size: 15px; color: #e2e8f0; line-height: 1.7; font-weight: 400; margin-bottom: 30px; }
+    /* 🤍 ป๊อปอัปวันที่ 21 พ.ย. (สีขาวบริสุทธิ์) */
+    .nov21-modal-content { background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(15px); border: 3px solid #f8fafc; border-radius: 30px; padding: 40px 25px; width: 100%; max-width: 340px; text-align: center; position: relative; animation: popUp 0.6s ease-out; box-shadow: 0 20px 50px rgba(0,0,0,0.1), 0 0 40px rgba(255,255,255,0.8); overflow: hidden;}
+    .nov21-modal-content::before { content: '✨'; position: absolute; top: 20px; left: 20px; font-size: 20px; animation: pulse 2s infinite; opacity: 0.6; }
+    .nov21-modal-content::after { content: '✨'; position: absolute; top: 40px; right: 30px; font-size: 15px; animation: pulse 3s infinite; opacity: 0.6; }
+    .nov21-heart { font-size: 55px; filter: drop-shadow(0 10px 15px rgba(0,0,0,0.1)); animation: floatBox 3s ease-in-out infinite; margin-bottom: 15px; display: inline-block; text-shadow: 0 0 20px rgba(255,255,255,1); }
+    .nov21-text { font-size: 15px; color: #475569; line-height: 1.7; font-weight: 500; margin-bottom: 30px; }
 
     /* 🌕 ป๊อปอัปวันที่ 24 พ.ย. (วันลอยกระทง) */
     .krathong-modal-content { background: linear-gradient(135deg, #1e3a8a, #172554); border: 3px solid #fcd34d; border-radius: 28px; padding: 35px 25px; width: 100%; max-width: 340px; text-align: center; position: relative; animation: popUp 0.6s ease-out; box-shadow: 0 15px 50px rgba(0,0,0,0.5); overflow: hidden;}
@@ -226,6 +261,11 @@
     @keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.05); } 100% { transform: scale(1); } }
     .bounce-anim { animation: bounce 2s infinite; }
     @keyframes bounce { 0%, 20%, 50%, 80%, 100% { transform: translateY(0); } 40% { transform: translateY(-8px); } 60% { transform: translateY(-4px); } }
+    
+    .bad-btn { background-color: #fff5f5; border-color: #fed7d7; color: #e53e3e; }
+    .good-btn { background-color: #f0fdf4; border-color: #bbf7d0; color: #16a34a; }
+    .best-btn { background-color: #f0f9ff; border-color: #bae6fd; color: #0284c7; }
+    .white-btn { background-color: #f1f5f9; border-color: #cbd5e1; color: #475569; }
 
     /* ✨ โซน 3 ก.ย. ✨ */
     #sept3-experience-container { position: relative; z-index: 50; }
@@ -267,7 +307,7 @@
   <button class="open-box-btn" onclick="openPackage()">✨ แตะเพื่อเปิดกล่อง!</button>
 </div>
 
-<!-- 🚨 โอเวอร์เลย์วิดีโอฉุกเฉิน (ล็อกหน้าจอ) -->
+<!-- 🚨 โอเวอร์เลย์วิดีโอฉุกเฉิน -->
 <div id="emergency-video-overlay">
   <div style="font-size: 24px; color: #a78bfa; font-weight: 700; margin-bottom: 20px; font-family: 'Kanit';" class="magic-glow">💖 Emergency Miss You 💖</div>
   <div class="video-glow-box">
@@ -360,8 +400,8 @@
     <div class="calendar-grid" id="dynamic-cal-grid"></div>
     
     <div id="locked-notes-legend" class="locked-legend-box">
-      🔑 วันที่มีกรอบสีส้ม คือวันที่มีข้อความลับซ่อนอยู่!<br>
-      <span style="font-size: 12px; color:#d97706;">(เดือนนี้มีโน้ตที่ล็อกรหัสไว้ทั้งหมด <span id="locked-count-text">0</span> แผ่น)</span>
+      🔑 วันที่มีกรอบ <span style="display:inline-block; width:16px; height:16px; background:linear-gradient(135deg, #fef3c7, #fde68a); border: 2px solid #f59e0b; border-radius:4px; vertical-align:middle; margin:0 4px;"></span> คือวันที่มีข้อความลับซ่อนอยู่!<br>
+      <span style="font-size: 12px; color:#d97706; font-weight:500;">(เดือนนี้มีโน้ตที่ล็อกรหัสไว้ทั้งหมด <span id="locked-count-text">0</span> แผ่น)</span>
     </div>
   </div>
 
@@ -558,7 +598,7 @@
   </div>
 </div>
 
-<!-- 🤍 ป๊อปอัปวันที่ 21 พ.ย. (วันสำคัญของแฟน) -->
+<!-- 🤍 ป๊อปอัปวันที่ 21 พ.ย. (วันสำคัญของแฟน - ธีมสีขาวบริสุทธิ์) -->
 <div id="nov21Modal" class="popup-modal">
   <div class="nov21-modal-content">
     <div class="nov21-heart">🤍</div>
@@ -570,7 +610,7 @@
       และเป็นกำลังใจให้พี่เคเสมอนะคะ ✨<br><br>
       กอดแน่นๆ นะคนเก่ง 🤍
     </div>
-    <button class="choice-btn best-btn" style="width: 100%; border: none; background: #334155; color: white;" onclick="openNov21Notes()">เปิดดูกระดานโน้ต 💌</button>
+    <button class="choice-btn white-btn" style="width: 100%; border-radius: 20px; font-weight: bold;" onclick="openNov21Notes()">เปิดดูกระดานโน้ต 💌</button>
   </div>
 </div>
 
@@ -635,7 +675,7 @@
   </div>
 </div>
 
-<!-- 💌 Popup สำหรับเปิดอ่านโน้ต (รูปภาพ & เสียง) -->
+<!-- 💌 Popup สำหรับเปิดอ่านโน้ต -->
 <div id="noteDetailModal" class="popup-modal">
   <div class="read-note-content">
     <div class="read-note-pin" id="detailPinIcon">📌</div>
