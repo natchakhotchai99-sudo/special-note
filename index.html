@@ -18,10 +18,9 @@
     /* 🎨 ตกแต่ง Scrollbar ให้ดูน่ารักมุ้งมิ้ง */
     ::-webkit-scrollbar { width: 6px; }
     ::-webkit-scrollbar-track { background: #f1f5f9; border-radius: 10px; }
-    ::-webkit-scrollbar-thumb { background: #fbcfe8; border-radius: 10px; }
-    ::-webkit-scrollbar-thumb:hover { background: #f472b6; }
+    ::-webkit-scrollbar-thumb { background: #bae6fd; border-radius: 10px; }
+    ::-webkit-scrollbar-thumb:hover { background: #7dd3fc; }
     
-    /* คลาสสำหรับพื้นที่เลื่อนในป๊อปอัป */
     .custom-scrollbar { overflow-y: auto; padding-right: 5px; }
 
     .shake-screen { animation: shakeScreenAnim 0.4s cubic-bezier(0.36, 0.07, 0.19, 0.97) both; }
@@ -32,6 +31,7 @@
     @keyframes floatBox { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
     .sparkle { position: absolute; font-size: 20px; pointer-events: none; animation: sparkleAnim 1.5s infinite; z-index: 10; }
     @keyframes sparkleAnim { 0% { transform: scale(0) rotate(0deg); opacity: 0; } 50% { transform: scale(1.5) rotate(180deg); opacity: 1; } 100% { transform: scale(0) rotate(360deg); opacity: 0; } }
+    @keyframes pulseGlowBlue { 0% { box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.6); } 70% { box-shadow: 0 0 0 20px rgba(56, 189, 248, 0); } 100% { box-shadow: 0 0 0 0 rgba(56, 189, 248, 0); } }
 
     /* 🎁 Greeting Screen */
     #greeting-overlay { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: linear-gradient(135deg, #ffccd5 0%, #ffe4e8 100%); z-index: 10005; display: flex; flex-direction: column; justify-content: center; align-items: center; transition: opacity 0.8s ease, transform 0.8s ease; }
@@ -43,7 +43,7 @@
     @keyframes pulseGlowPink { 0% { box-shadow: 0 0 0 0 rgba(255, 117, 140, 0.6); } 70% { box-shadow: 0 0 0 20px rgba(255, 117, 140, 0); } 100% { box-shadow: 0 0 0 0 rgba(255, 117, 140, 0); } }
 
     /* 🏠 Buttons & Base */
-    .home-btn { position: fixed; top: 15px; left: 15px; background: rgba(255, 255, 255, 0.95); border: 2px solid #ff477e; border-radius: 50%; width: 45px; height: 45px; font-size: 20px; cursor: pointer; box-shadow: 0 4px 15px rgba(255, 71, 126, 0.3); z-index: 10000; display: none; justify-content: center; align-items: center; transition: transform 0.2s ease; }
+    .home-btn { position: fixed; top: 15px; left: 15px; background: rgba(255, 255, 255, 0.95); border: 2px solid #0ea5e9; border-radius: 50%; width: 45px; height: 45px; font-size: 20px; cursor: pointer; box-shadow: 0 4px 15px rgba(14, 165, 233, 0.3); z-index: 10000; display: none; justify-content: center; align-items: center; transition: transform 0.2s ease; }
     .home-btn:hover, .home-btn:active { transform: scale(0.9) rotate(-10deg); }
     .back-cal-btn { background: #f1f5f9; color: #475569; border: 2px solid #cbd5e1; width: 100%; margin-top: 15px; font-size: 15px; border-radius: 16px; padding: 12px; cursor: pointer; font-weight: 600; font-family: 'Kanit'; transition: background 0.2s, transform 0.2s; }
     .back-cal-btn:hover { background: #e2e8f0; transform: translateY(-2px); }
@@ -59,9 +59,8 @@
     .theme-past.card-base { background: #fffdf0; border-color: #fcd34d; box-shadow: 0 10px 35px rgba(217, 119, 6, 0.2); }
     .theme-past .calendar-header { color: #b45309; }
     .theme-past .day:hover { background: #fef3c7; border-color: #f59e0b; }
-    .theme-past .shared-note-box { background: #fffcf2; border-color: #d97706; }
     
-    .time-greeting { font-size: 13px; font-weight: 700; color: #d97706; background: #fef3c7; padding: 6px 16px; border-radius: 20px; display: inline-block; margin-bottom: 12px; border: 1px dashed #f59e0b; animation: bounce 2s infinite; }
+    .time-greeting { font-size: 13px; font-weight: 700; color: #0284c7; background: #e0f2fe; padding: 6px 16px; border-radius: 20px; display: inline-block; margin-bottom: 12px; border: 1px dashed #7dd3fc; animation: bounce 2s infinite; }
     .main-title { font-size: 26px; font-weight: 700; color: #ff477e; margin-bottom: 15px; display: inline-block; }
 
     /* 🧪 หลอดแก้ว */
@@ -71,7 +70,7 @@
     .glass-liquid { height: 100%; width: 0%; background: linear-gradient(90deg, #ff758c, #ff0055); box-shadow: 0 0 20px #ff477e, inset 0 2px 5px rgba(255,255,255,0.6); border-radius: 18px; transition: width 1.5s cubic-bezier(0.25, 1, 0.5, 1); position: relative; }
     .glass-liquid::after { content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background-image: radial-gradient(circle, rgba(255,255,255,0.6) 15%, transparent 20%), radial-gradient(circle, rgba(255,255,255,0.4) 15%, transparent 20%); background-size: 15px 15px, 20px 20px; background-position: 0 0, 10px 10px; animation: bubbles 2s linear infinite; border-radius: 18px; }
 
-    /* 🚨 ตู้กระจกทุบเมื่อคิดถึงฉุกเฉิน (Emergency Miss You 3D) */
+    /* 🚨 ตู้กระจกทุบเมื่อคิดถึงฉุกเฉิน */
     .emergency-wrapper { margin-bottom: 25px; background: #ffffff; padding: 25px 20px; border-radius: 28px; border: 4px solid #ffe4e6; box-shadow: 0 15px 35px rgba(225, 29, 72, 0.15); display: flex; flex-direction: column; align-items: center; position: relative; overflow: hidden; }
     .emergency-wrapper::before { content:''; position: absolute; top:0; left:0; right:0; height: 8px; background: repeating-linear-gradient(45deg, #fbbf24, #fbbf24 10px, #000 10px, #000 20px); }
     .emergency-title { font-size: 16px; font-weight: 700; color: #e11d48; margin-bottom: 25px; margin-top: 10px; }
@@ -89,17 +88,18 @@
 
     /* 🎬 โอเวอร์เลย์วิดีโอ (ล็อกหน้าจอ 100%) */
     #emergency-video-overlay { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(15, 23, 42, 0.98); z-index: 10020; display: none; flex-direction: column; justify-content: center; align-items: center; backdrop-filter: blur(20px); animation: fadeIn 0.8s; padding: 20px; overflow: hidden; }
-    .video-glow-box { position: relative; padding: 6px; background: linear-gradient(135deg, #ff7eb3, #ff758c); border-radius: 24px; box-shadow: 0 0 40px rgba(255, 117, 140, 0.6), 0 0 80px rgba(255, 126, 179, 0.4); animation: pulseGlowBox 2s infinite alternate; width: 100%; max-width: 420px; }
-    @keyframes pulseGlowBox { from { box-shadow: 0 0 30px rgba(255, 117, 140, 0.5); } to { box-shadow: 0 0 60px rgba(255, 117, 140, 0.8), 0 0 100px rgba(255, 126, 179, 0.6); } }
-    /* ปิดไม่ให้แตะวิดีโอเพื่อหยุดได้ จะได้ดูเป็นหนัง (pointer-events: none) */
-    #emergency-video { width: 100%; display: block; border-radius: 18px; border: 4px solid #fff; background: #000; pointer-events: none; }
-    .close-video-btn { margin-top: 30px; background: transparent; color: #ff7eb3; border: 2px solid #ff7eb3; padding: 12px 35px; border-radius: 30px; font-size: 16px; font-family: 'Kanit'; font-weight: 700; cursor: pointer; transition: all 0.3s; }
-    .close-video-btn:hover { background: #ff7eb3; color: #fff; box-shadow: 0 0 20px rgba(255, 126, 179, 0.5); }
+    .video-glow-box { position: relative; padding: 6px; background: linear-gradient(135deg, #38bdf8, #818cf8); border-radius: 24px; box-shadow: 0 0 40px rgba(56, 189, 248, 0.6), 0 0 80px rgba(129, 140, 248, 0.4); animation: pulseGlowBoxBlue 2s infinite alternate; width: 100%; max-width: 420px; }
+    @keyframes pulseGlowBoxBlue { from { box-shadow: 0 0 30px rgba(56, 189, 248, 0.5); } to { box-shadow: 0 0 60px rgba(56, 189, 248, 0.8), 0 0 100px rgba(129, 140, 248, 0.6); } }
+    
+    /* ปิดไม่ให้แตะวิดีโอเพื่อหยุดได้ */
+    #emergency-video, #nov1Video { width: 100%; display: block; border-radius: 18px; border: 4px solid #fff; background: #000; pointer-events: none; }
+    .close-video-btn { margin-top: 30px; background: transparent; color: #38bdf8; border: 2px solid #38bdf8; padding: 12px 35px; border-radius: 30px; font-size: 16px; font-family: 'Kanit'; font-weight: 700; cursor: pointer; transition: all 0.3s; }
+    .close-video-btn:hover { background: #38bdf8; color: #fff; box-shadow: 0 0 20px rgba(56, 189, 248, 0.5); }
 
     /* 📮💌 ตู้ไปรษณีย์เวทมนตร์ (Magical Mailbox) */
-    .mailbox-wrapper { margin-bottom: 25px; position: relative; width: 100%; display: flex; flex-direction: column; align-items: center; background: #fffdf0; padding: 25px 20px 20px 20px; border-radius: 24px; border: 3px dashed #fcd34d; box-shadow: inset 0 0 20px rgba(245, 158, 11, 0.1); }
-    .mailbox-header { font-size: 17px; font-weight: 700; color: #d97706; margin-bottom: 8px; }
-    .mailbox-instruction { font-size: 13px; color: #b45309; margin-bottom: 25px; background: rgba(255,255,255,0.7); padding: 5px 15px; border-radius: 12px; font-weight: 500; text-align: center; }
+    .mailbox-wrapper { margin-bottom: 25px; position: relative; width: 100%; display: flex; flex-direction: column; align-items: center; background: #f0f9ff; padding: 25px 20px 20px 20px; border-radius: 24px; border: 3px dashed #7dd3fc; box-shadow: inset 0 0 20px rgba(14, 165, 233, 0.1); }
+    .mailbox-header { font-size: 17px; font-weight: 700; color: #0284c7; margin-bottom: 8px; }
+    .mailbox-instruction { font-size: 13px; color: #0369a1; margin-bottom: 25px; background: rgba(255,255,255,0.7); padding: 5px 15px; border-radius: 12px; font-weight: 500; text-align: center; }
     
     .mailbox-body { width: 140px; height: 160px; background: linear-gradient(135deg, #ef4444, #b91c1c); border-radius: 70px 70px 10px 10px; border: 5px solid #7f1d1d; position: relative; display: flex; flex-direction: column; align-items: center; box-shadow: inset -5px -5px 15px rgba(0,0,0,0.3), 0 10px 20px rgba(0,0,0,0.3); cursor: pointer; transition: transform 0.2s; z-index: 5; }
     .mailbox-body:hover { transform: translateY(-5px); }
@@ -124,16 +124,16 @@
       100% { top: 50%; left: 50%; transform: translate(-50%, -50%) scale(3) rotate(0deg); opacity: 0; } 
     }
 
-    .shake-status { font-size: 14px; font-weight: 600; color: #059669; margin-bottom: 10px; display: none; background: #d1fae5; padding: 6px 14px; border-radius: 12px; border: 1px dashed #34d399; animation: popUp 0.3s; margin-top: 15px;}
+    .shake-status { font-size: 14px; font-weight: 600; color: #0369a1; margin-bottom: 10px; display: none; background: #e0f2fe; padding: 6px 14px; border-radius: 12px; border: 1px dashed #7dd3fc; animation: popUp 0.3s; margin-top: 15px;}
     
-    .mail-btn { background: linear-gradient(135deg, #f43f5e, #be185d); color: white; border: 3px solid #fecdd3; padding: 12px 35px; border-radius: 25px; font-size: 17px; font-weight: 700; font-family: 'Kanit'; cursor: pointer; box-shadow: 0 6px 15px rgba(225, 29, 72, 0.4); transition: transform 0.2s; animation: pulseGlowPink 2s infinite; margin-top: 10px; }
+    .mail-btn { background: linear-gradient(135deg, #38bdf8, #0ea5e9); color: white; border: 3px solid #bae6fd; padding: 12px 35px; border-radius: 25px; font-size: 17px; font-weight: 700; font-family: 'Kanit'; cursor: pointer; box-shadow: 0 6px 15px rgba(14, 165, 233, 0.4); transition: transform 0.2s; animation: pulseGlowBlue 2s infinite; margin-top: 10px; }
     .mail-btn:active { transform: scale(0.92); }
     .mail-btn:disabled { background: #94a3b8; border-color: #cbd5e1; box-shadow: none; cursor: not-allowed; animation: none; transform: none; }
 
     /* ปุ่มๆ */
-    .choice-btn { padding: 12px 16px; border-radius: 14px; border: 2px solid #ffe4e8; font-family: 'Kanit', sans-serif; font-size: 15px; font-weight: 600; color: #2d3748; cursor: pointer; transition: transform 0.2s ease, box-shadow 0.2s ease; }
+    .choice-btn { padding: 12px 16px; border-radius: 14px; border: 2px solid #e0f2fe; font-family: 'Kanit', sans-serif; font-size: 15px; font-weight: 600; color: #0284c7; cursor: pointer; transition: transform 0.2s ease, box-shadow 0.2s ease; background: #fff;}
     .choice-btn:active { transform: scale(0.95); }
-    .today-btn { background: linear-gradient(135deg, #fcd34d, #f59e0b); color: #78350f; border-color: #fef08a; width: 100%; margin-bottom: 20px; font-size: 17px; box-shadow: 0 6px 20px rgba(245, 158, 11, 0.4); animation: pulseGlow 2s infinite; display: flex; align-items: center; justify-content: center; gap: 8px;}
+    .today-btn { background: linear-gradient(135deg, #7dd3fc, #0ea5e9); color: white; border-color: #38bdf8; width: 100%; margin-bottom: 20px; font-size: 17px; box-shadow: 0 6px 20px rgba(14, 165, 233, 0.4); animation: pulseGlowBlue 2s infinite; display: flex; align-items: center; justify-content: center; gap: 8px;}
 
     /* 🗓️ ปฏิทิน */
     .month-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 5px; }
@@ -150,50 +150,53 @@
     .day { padding: 8px 0; border-radius: 12px; color: #475569; font-weight: 600; cursor: pointer; position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 50px; background: #f8fafc; border: 2px solid #f1f5f9; transition: all 0.2s; }
     .day:hover { background: #e0f2fe; border-color: #bae6fd; transform: scale(1.08); z-index: 10; box-shadow: 0 6px 15px rgba(56, 189, 248, 0.4); }
     
+    /* 🌟 วันที่ 1 พ.ย. วงกลมสีฟ้า */
+    .nov1-day { background: linear-gradient(135deg, #7dd3fc, #38bdf8) !important; color: white !important; font-weight: bold; border-radius: 50%; box-shadow: 0 0 15px #38bdf8, inset 0 0 10px rgba(255,255,255,0.8); animation: pulseGlowBlue 2s infinite; border: none; }
     .special-day { background: linear-gradient(135deg, #ff477e, #ff758c) !important; color: white !important; font-weight: bold; border-radius: 50%; box-shadow: 0 6px 15px rgba(255, 71, 126, 0.5); animation: pulse 1.5s infinite; border: none; }
-    .loy-krathong-day { background: linear-gradient(135deg, #fbbf24, #f59e0b) !important; color: white !important; font-weight: bold; border-radius: 50%; box-shadow: 0 6px 15px rgba(245, 158, 11, 0.5); animation: pulse 1.5s infinite; border: none; }
     .nov21-day { background: linear-gradient(135deg, #fdf4ff, #fae8ff) !important; color: #d946ef !important; border: 2px solid #fbcfe8 !important; font-weight: bold; border-radius: 12px; box-shadow: inset 0 0 10px rgba(244, 114, 182, 0.2); }
-    .has-locked-note-day { background: linear-gradient(135deg, #fef3c7, #fde68a) !important; border: 2px solid #f59e0b !important; box-shadow: 0 4px 12px rgba(245, 158, 11, 0.3) !important; color: #92400e !important; }
+    
+    /* วันลอยกระทง ไม่แต่งให้เด่นในปฏิทินแล้ว */
+    .loy-krathong-day { background: #fef3c7 !important; color: #b45309 !important; border: 2px solid #fde047 !important; border-radius: 12px; }
 
     .note-dot { position: absolute; bottom: 3px; right: 3px; background: #fcd34d; border-radius: 50%; box-shadow: 0 2px 5px rgba(245,158,11,0.6); z-index: 5; width: 12px; height: 12px; animation: pulse 2s infinite; pointer-events: none; }
     .note-dot.has-number { width: 18px; height: 18px; font-size: 11px; font-weight: bold; color: #92400e; display: flex; justify-content: center; align-items: center; border: 2px solid white; bottom: -3px; right: -3px; animation: bounce 1.5s infinite; }
     .crown-icon { position: absolute; top: -10px; font-size: 16px; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3)); z-index: 6; animation: floatBox 2s infinite; }
-    .locked-legend-box { display: none; margin-top: 20px; padding: 15px; background: #fffbeb; border: 2px dashed #f59e0b; border-radius: 16px; font-size: 14px; color: #b45309; font-weight: 600; text-align: center; box-shadow: 0 4px 10px rgba(245,158,11,0.1); animation: popUp 0.5s; }
 
-    /* 📝 กระดานโน้ต (หน้าป้อนข้อมูล) */
-    .shared-note-box { background: #fffdf0; border: 2px dashed #fcd34d; border-radius: 20px; padding: 18px; text-align: left; margin-bottom: 15px; position: relative; box-shadow: inset 0 0 15px rgba(245,158,11,0.1); transition: background 0.3s; }
-    .shared-note-title { font-size: 17px; font-weight: 700; color: #d97706; margin-bottom: 15px; display: flex; align-items: center; justify-content: center; gap: 8px; border-bottom: 1px dashed #fcd34d; padding-bottom: 12px; }
-    
+    /* 📝 กระดานโน้ต ธีมสีฟ้าสดใส 🩵 */
+    .shared-note-box { background: #f0f9ff; border: 2px dashed #7dd3fc; border-radius: 20px; padding: 18px; text-align: left; margin-bottom: 15px; position: relative; box-shadow: inset 0 0 15px rgba(56, 189, 248, 0.1); transition: background 0.3s; }
+    .shared-note-title { font-size: 17px; font-weight: 700; color: #0284c7; margin-bottom: 15px; display: flex; align-items: center; justify-content: center; gap: 8px; border-bottom: 1px dashed #7dd3fc; padding-bottom: 12px; }
     .past-note-message { display: none; text-align: center; padding: 15px; background: #f0f9ff; border-radius: 18px; margin-bottom: 15px; border: 2px dashed #7dd3fc; color: #0284c7; font-weight: 600; box-shadow: inset 0 0 12px rgba(125,211,252,0.3); animation: popUp 0.4s; }
-    
     .note-meta-inputs { display: flex; justify-content: center; margin-bottom: 15px; width: 100%; }
     .input-col { flex: 1; max-width: 240px; display: flex; flex-direction: column; text-align: center; }
-    .input-label { font-size: 14px; color: #b45309; font-weight: 700; margin-bottom: 8px; }
-    .note-input-small { width: 100%; border: 2px solid #fcd34d; border-radius: 12px; padding: 12px; font-family: 'Kanit'; font-size: 16px; outline: none; background: #ffffff; color: #4a5568; cursor: pointer; font-weight: 600; text-align: center; }
-    .note-input { width: 100%; height: 90px; border: 2px solid #fef08a; border-radius: 14px; padding: 15px; font-family: 'Kanit'; font-size: 15px; resize: none; background: #ffffff; outline: none; }
+    .input-label { font-size: 14px; color: #0369a1; font-weight: 700; margin-bottom: 8px; }
+    .note-input-small { width: 100%; border: 2px solid #7dd3fc; border-radius: 12px; padding: 12px; font-family: 'Kanit'; font-size: 16px; outline: none; background: #ffffff; color: #0f172a; cursor: pointer; font-weight: 600; text-align: center; }
+    .note-input-small:focus { border-color: #0ea5e9; box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.2); }
+    .note-input { width: 100%; height: 90px; border: 2px solid #bae6fd; border-radius: 14px; padding: 15px; font-family: 'Kanit'; font-size: 15px; resize: none; background: #ffffff; outline: none; }
+    .note-input:focus { border-color: #0ea5e9; box-shadow: 0 0 0 4px rgba(14, 165, 233, 0.15); }
     
     .media-buttons { display: flex; gap: 10px; margin-top: 12px; }
     .record-btn, .image-upload-btn { flex: 1; border: 2px solid; padding: 12px; border-radius: 14px; font-family: 'Kanit'; font-weight: 600; cursor: pointer; transition: 0.3s; text-align: center; font-size: 14px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
-    .record-btn { background: #fef08a; border-color: #fcd34d; color: #92400e; }
+    .record-btn { background: #e0f2fe; border-color: #7dd3fc; color: #0284c7; }
     .record-btn.recording { background: #fca5a5; border-color: #ef4444; color: white; animation: pulse 1s infinite; }
-    .image-upload-btn { background: #fce7f3; border-color: #fbcfe8; color: #be185d; }
-    
+    .image-upload-btn { background: #f0f9ff; border-color: #bae6fd; color: #0369a1; }
     .media-preview-box { display: none; background: #fffbeb; border: 1px dashed #f59e0b; padding: 10px; border-radius: 12px; margin-top: 10px; text-align: center; }
     .media-preview-box img { max-width: 100%; max-height: 150px; border-radius: 8px; object-fit: contain; margin-bottom: 5px; border: 1px solid #fcd34d; }
-    .lock-toggle-box { background: #ffffff; border: 2px dashed #fcd34d; border-radius: 14px; padding: 18px; margin: 15px 0; font-size: 15px; color: #b45309; }
+    
+    .lock-toggle-box { background: #ffffff; border: 2px dashed #7dd3fc; border-radius: 14px; padding: 18px; margin: 15px 0; font-size: 15px; color: #0284c7; }
     .lock-inputs { display: flex; flex-direction: column; align-items: center; margin-top: 15px; }
     .pin-display { display: flex; justify-content: center; gap: 10px; margin-bottom: 15px; }
-    .pin-dot { width: 16px; height: 16px; border-radius: 50%; border: 2px solid #ff477e; background: transparent; transition: background 0.2s, transform 0.2s; }
-    .pin-dot.filled { background: #ff477e; transform: scale(1.1); box-shadow: 0 2px 6px rgba(255,71,126,0.4); }
+    .pin-dot { width: 16px; height: 16px; border-radius: 50%; border: 2px solid #0ea5e9; background: transparent; transition: background 0.2s, transform 0.2s; }
+    .pin-dot.filled { background: #0ea5e9; transform: scale(1.1); box-shadow: 0 2px 6px rgba(14, 165, 233, 0.4); }
     .pin-keypad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; width: 100%; max-width: 240px; margin: 0 auto 15px auto; }
-    .pin-keypad button { background: #fff0f3; color: #ff477e; border: 2px solid #ffccd5; border-radius: 50%; width: 60px; height: 60px; font-size: 24px; font-family: 'Kanit'; font-weight: 700; cursor: pointer; display: flex; justify-content: center; align-items: center; margin: 0 auto; box-shadow: 0 4px 10px rgba(255,182,193,0.3); }
-    .pin-keypad button:active { transform: scale(0.9); background: #ffccd5; box-shadow: none; }
+    .pin-keypad button { background: #f0f9ff; color: #0284c7; border: 2px solid #bae6fd; border-radius: 50%; width: 60px; height: 60px; font-size: 24px; font-family: 'Kanit'; font-weight: 700; cursor: pointer; display: flex; justify-content: center; align-items: center; margin: 0 auto; box-shadow: 0 4px 10px rgba(14, 165, 233, 0.2); }
+    .pin-keypad button:active { transform: scale(0.9); background: #e0f2fe; box-shadow: none; }
     .hint-input-wrapper { width: 100%; margin-top: 10px; }
-    .hint-input-wrapper input, .hint-input-wrapper textarea { width: 100%; border: 2px dashed #f59e0b; border-radius: 12px; padding: 14px; font-family: 'Kanit'; font-size: 15px; outline: none; background: #fffbeb; text-align: center; }
-    .save-note-btn { margin-top: 15px; background: linear-gradient(135deg, #f59e0b, #d97706); color: white; border: none; padding: 15px 20px; border-radius: 16px; font-family: 'Kanit'; font-size: 17px; font-weight: 700; cursor: pointer; width: 100%; box-shadow: 0 6px 15px rgba(217, 119, 6, 0.4); }
+    .hint-input-wrapper input, .hint-input-wrapper textarea { width: 100%; border: 2px dashed #7dd3fc; border-radius: 12px; padding: 14px; font-family: 'Kanit'; font-size: 15px; outline: none; background: #f0f9ff; text-align: center; }
+    .save-note-btn { margin-top: 15px; background: linear-gradient(135deg, #0ea5e9, #0284c7); color: white; border: none; padding: 15px 20px; border-radius: 16px; font-family: 'Kanit'; font-size: 17px; font-weight: 700; cursor: pointer; width: 100%; box-shadow: 0 6px 15px rgba(2, 132, 199, 0.4); transition: transform 0.2s;}
+    .save-note-btn:active { transform: translateY(2px); }
 
-    /* 💌 ดีไซน์ใหม่ซองจดหมายจิ๋ว (Mini Envelopes) ปิดข้อความไว้ ไม่ให้ลายตา */
-    .notes-board { display: flex; flex-wrap: wrap; gap: 15px; justify-content: flex-start; border-top: 2px dashed #fcd34d; padding-top: 25px; margin-top: 15px;}
+    /* 💌 ดีไซน์ซองจดหมายจิ๋ว (Mini Envelopes) */
+    .notes-board { display: flex; flex-wrap: wrap; gap: 15px; justify-content: flex-start; border-top: 2px dashed #7dd3fc; padding-top: 25px; margin-top: 15px;}
     .envelope-note { 
       width: calc(50% - 7.5px); aspect-ratio: 1.25; 
       border-radius: 8px; position: relative; cursor: pointer; 
@@ -205,58 +208,37 @@
     }
     .envelope-note:nth-child(even) { animation-delay: 0.8s; animation-duration: 4.5s; }
     
-    /* รอยพับซองจดหมายด้านบน (Flap) */
-    .env-flap {
-      position: absolute; top: 0; left: 0; width: 100%; height: 55%;
-      background: rgba(255,255,255,0.9);
-      clip-path: polygon(0 0, 100% 0, 50% 100%);
-      border-bottom: 2px solid rgba(0,0,0,0.05);
-      z-index: 2;
-    }
-    
+    .env-flap { position: absolute; top: 0; left: 0; width: 100%; height: 55%; background: rgba(255,255,255,0.9); clip-path: polygon(0 0, 100% 0, 50% 100%); border-bottom: 2px solid rgba(0,0,0,0.05); z-index: 2; }
     .envelope-note:hover { transform: scale(1.05) translateY(-5px) !important; box-shadow: 0 12px 25px rgba(0,0,0,0.15); z-index: 10; }
     
     @keyframes floatNoteAnim { 0% { transform: translateY(0); } 50% { transform: translateY(-6px); } 100% { transform: translateY(0); } }
     
-    /* สีของซองจดหมาย */
     .envelope-note.note-may { background: linear-gradient(135deg, #e0f2fe, #f0f9ff); border: 2px solid #bae6fd; }
     .envelope-note.note-may .env-flap { background: #bae6fd; }
     .envelope-note.note-may .env-to { color: #0369a1; }
-    
     .envelope-note.note-k { background: linear-gradient(135deg, #fef08a, #fef9c3); border: 2px solid #fde047; }
     .envelope-note.note-k .env-flap { background: #fde047; }
     .envelope-note.note-k .env-to { color: #a16207; }
-    
     .envelope-note.unlocked-past-note { background: linear-gradient(135deg, #fffbeb, #fef3c7) !important; border: 2px solid #fcd34d !important; box-shadow: 0 0 15px rgba(245,158,11,0.3) !important; animation: glowNote 2s infinite alternate !important; }
     .envelope-note.unlocked-past-note .env-flap { background: #fcd34d; }
     @keyframes glowNote { from { box-shadow: 0 0 10px rgba(245,158,11,0.2); transform: translateY(0); } to { box-shadow: 0 0 20px rgba(245,158,11,0.5); transform: translateY(-4px); } }
-    
     .envelope-note.locked-note { background: linear-gradient(135deg, #f8fafc, #f1f5f9) !important; border: 2px dashed #cbd5e1 !important; }
     .envelope-note.locked-note .env-flap { background: #e2e8f0; }
-    
     .envelope-note.time-capsule { background: linear-gradient(135deg, #e2e8f0, #cbd5e1) !important; border: 2px dashed #94a3b8 !important; }
     .envelope-note.time-capsule .env-flap { background: #cbd5e1; }
     
     .env-seal { position: absolute; top: 45%; left: 50%; transform: translate(-50%, -50%); font-size: 24px; z-index: 4; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2)); }
     .env-seal.magic-pin { animation: floatBox 2s ease-in-out infinite, glowing 1.5s infinite alternate; font-size: 28px; }
-    
     .env-content { margin-top: 35px; display: flex; flex-direction: column; align-items: center; z-index: 3; }
     .env-to { font-size: 14px; font-weight: 700; word-break: break-word; line-height: 1.2; margin-bottom: 2px; background: rgba(255,255,255,0.7); padding: 2px 10px; border-radius: 10px;}
     .mini-icons { font-size: 12px; margin-top: 4px; }
-    .mini-hint { font-size: 10px; margin-top: 8px; padding: 2px 8px; border-radius: 10px; font-weight: 600; background: rgba(255,255,255,0.8); color: #475569;}
-    .envelope-note.unlocked-past-note .mini-hint { background: #d1fae5; color: #059669; border: 1px solid #34d399; }
     .mini-time-stamp { font-size: 9px; margin-top: 6px; opacity: 0.7; font-weight: 500; color: #475569; }
 
     /* 🌟 Modals */
     .popup-modal { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(15, 23, 42, 0.75); display: none; justify-content: center; align-items: center; z-index: 10000; padding: 20px; backdrop-filter: blur(8px); overflow: hidden; }
     .popup-content { background: white; border-radius: 28px; padding: 30px; max-width: 340px; width: 100%; text-align: center; box-shadow: 0 15px 50px rgba(0,0,0,0.3); animation: popUp 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); position: relative; }
-    .choice-3sep-modal { background: linear-gradient(135deg, #fff0f3, #ffe4e8); border: 4px solid #ffb6c1; }
-    .summary-modal { background: linear-gradient(135deg, #fffbeb, #fef3c7); border: 4px solid #fcd34d; }
-    .summary-title { font-size: 24px; font-weight: 700; color: #d97706; margin-bottom: 10px; }
-    .summary-stat { font-size: 18px; color: #4a5568; font-weight: 600; margin: 15px 0; background: white; padding: 15px; border-radius: 16px; box-shadow: 0 4px 10px rgba(0,0,0,0.05); }
-    .summary-unlock-text { font-size: 15px; color: #059669; font-weight: 700; background: #d1fae5; padding: 12px; border-radius: 12px; border: 2px dashed #10b981; margin-bottom: 20px; animation: pulse 2s infinite; }
     
-    /* 📜 ป๊อปอัปอ่านจดหมายจากตู้ไปรษณีย์ (Scrollable แก้ให้รูปไม่ล้นแล้ว) */
+    /* 📜 ป๊อปอัปอ่านจดหมายจากตู้ไปรษณีย์ (Scrollable) */
     .drawn-letter-modal { background: linear-gradient(135deg, #fef3c7, #fffdf0); border: 4px solid #f59e0b; padding: 30px 20px 20px 20px; display: flex; flex-direction: column; max-height: 85vh; }
     .drawn-letter-title { font-size: 20px; font-weight: 700; color: #d97706; margin-bottom: 15px; border-bottom: 2px dashed #fcd34d; padding-bottom: 10px; flex-shrink: 0;}
     .drawn-letter-scroll-area { overflow-y: auto; max-height: 50vh; padding-right: 5px; text-align: left; }
@@ -298,7 +280,7 @@
     .best-btn { background-color: #f0f9ff; border-color: #bae6fd; color: #0284c7; }
     .white-btn { background-color: #f1f5f9; border-color: #cbd5e1; color: #475569; }
 
-    /* ✨ โซน 1 พ.ย. (อีเวนต์ต้อนรับเดือนใหม่) ✨ */
+    /* ✨ โซน 1 พ.ย. (ต้อนรับเดือนใหม่) ✨ */
     #nov1-experience-container { position: relative; z-index: 50; }
     
     /* ✨ โซน 3 ก.ย. ✨ */
@@ -311,9 +293,8 @@
     .welcome-card { background: rgba(255, 255, 255, 0.95); border-radius: 28px; padding: 28px 20px; box-shadow: 0 15px 35px rgba(255, 182, 193, 0.4); border: 2px solid #ffffff; animation: popUp 0.9s ease-out 0.4s forwards; opacity: 0; }
     .next-btn { background: linear-gradient(135deg, #ff758c 0%, #ff7eb3 100%); color: #ffffff; border: none; padding: 14px 28px; font-size: 16px; font-weight: 600; font-family: 'Kanit'; border-radius: 30px; cursor: pointer; width: 100%; transition: all 0.3s ease; }
     
-    /* 🎬 Video Wrapper สำหรับอีเวนต์ */
     .video-wrapper { width: 100%; border-radius: 28px; overflow: hidden; background: #000; border: 3px solid #ffffff; animation: popUp 0.5s ease-out forwards; }
-    /* ปิดไม่ให้มีปุ่ม controls กวนใจตอนดูวิดีโอ */
+    /* ปิด controls วิดีโอ */
     .video-wrapper video { width: 100%; height: auto; display: block; pointer-events: none; }
     
     .big-rain-card { background: rgba(255, 255, 255, 0.95); border-radius: 28px; padding: 35px 20px; border: 2px solid #ffffff; width: 100%; animation: popUp 0.6s forwards; }
@@ -345,12 +326,11 @@
   <button class="open-box-btn" onclick="openPackage()">✨ แตะเพื่อเปิดกล่อง!</button>
 </div>
 
-<!-- 🚨 โอเวอร์เลย์วิดีโอฉุกเฉิน (ล็อกหน้าจอ + ไร้ปุ่มกวนใจเล่นอัตโนมัติ) -->
+<!-- 🚨 โอเวอร์เลย์วิดีโอฉุกเฉิน (ล็อกหน้าจอ + ไร้ปุ่มกวนใจ) -->
 <div id="emergency-video-overlay">
-  <div style="font-size: 24px; color: #a78bfa; font-weight: 700; margin-bottom: 20px; font-family: 'Kanit';" class="magic-glow">💖 Emergency Miss You 💖</div>
+  <div style="font-size: 24px; color: #38bdf8; font-weight: 700; margin-bottom: 20px; font-family: 'Kanit';" class="magic-glow">💖 Emergency Miss You 💖</div>
   <div class="video-glow-box">
-    <!-- เอา controls ออก และใช้ pointer-events: none เพื่อป้องกันการกดหยุด/ดาวน์โหลด -->
-    <video id="emergency-video" playsinline disablePictureInPicture style="pointer-events: none;">
+    <video id="emergency-video" playsinline disablePictureInPicture>
       <source src="ae59483c-7771-4b6c-a736-d52859c39d23.mp4" type="video/mp4">
     </video>
   </div>
@@ -388,10 +368,10 @@
       </div>
     </div>
 
-    <!-- 📮💌 ตู้ไปรษณีย์เวทมนตร์ (Magical Mailbox) ดึงโน้ตในอดีตมาสุ่ม -->
+    <!-- 📮💌 ตู้ไปรษณีย์เวทมนตร์ -->
     <div class="mailbox-wrapper">
       <div class="mailbox-header">📮 ตู้จดหมายแห่งความทรงจำ 💌</div>
-      <div class="mailbox-instruction">เปิดอ่านข้อความที่เราเคยเขียนหากันในเดือนที่ผ่านมา...<br><span style="font-size:10px; color:#92400e;">(สุ่มเปิดอ่านได้วันละ 1 ฉบับนะ!)</span></div>
+      <div class="mailbox-instruction">เปิดอ่านข้อความที่เราเคยเขียนหากันในเดือนที่ผ่านมา...<br><span style="font-size:10px; color:#0369a1;">(สุ่มเปิดอ่านได้วันละ 1 ฉบับนะ!)</span></div>
       
       <div class="mailbox-body" onclick="drawFromMailbox()">
          <div class="mailbox-flag" id="mailboxFlag" style="position: absolute; right: -8px; top: 20px; width: 15px; height: 40px; background: #fbbf24; border-radius: 8px; transform-origin: bottom; transform: rotate(15deg); transition: transform 0.5s; z-index: 1;"></div>
@@ -407,7 +387,6 @@
       <div id="mailbox-status" class="shake-status">✨ ตู้ไปรษณีย์พร้อมแล้ว ลองเปิดดูสิ!</div>
       <button id="mailboxBtn" class="mail-btn" onclick="drawFromMailbox()">📬 สุ่มเปิดจดหมาย!</button>
       
-      <!-- จดหมายบิน (ซ่อนไว้ก่อน) -->
       <div id="flying-letter" style="display: none; position: absolute; z-index: 100; font-size: 55px; filter: drop-shadow(0 10px 10px rgba(0,0,0,0.3));">💌</div>
     </div>
 
@@ -446,7 +425,7 @@
     </div>
   </div>
 
-  <!-- 📝 กระดานโน้ตเฉพาะวัน -->
+  <!-- 📝 กระดานโน้ต (จดหมาย) -->
   <div id="daily-notes-sec" class="step-box card-base" style="display: none;">
     <div class="shared-note-box">
       <div class="shared-note-title" id="daily-note-title">📌 กระดานจดหมายวันที่ X</div>
@@ -482,7 +461,7 @@
             <input type="checkbox" id="lockCheckbox" onchange="toggleLockOptions()" style="transform: scale(1.2);"> 🔒 ล็อกรหัสผ่านให้ข้อความนี้
           </label>
           <div id="lockOptions" class="lock-inputs" style="display: none;">
-            <div style="text-align: center; margin-bottom: 5px; font-weight: 700; color: #e11d48; font-size: 16px;">ตั้งรหัสผ่าน 6 หลัก 🔑</div>
+            <div style="text-align: center; margin-bottom: 5px; font-weight: 700; color: #0ea5e9; font-size: 16px;">ตั้งรหัสผ่าน 6 หลัก 🔑</div>
             <div class="pin-display" id="setup-pin-display">
               <div class="pin-dot"></div><div class="pin-dot"></div><div class="pin-dot"></div><div class="pin-dot"></div><div class="pin-dot"></div><div class="pin-dot"></div>
             </div>
@@ -508,10 +487,10 @@
     <button class="back-cal-btn" onclick="backToCalendar()">🔙 กลับไปหน้าปฏิทิน</button>
   </div>
   
-  <!-- ✨ โซนความทรงจำ 1 พ.ย. (ต้อนรับเดือนใหม่) ✨ -->
+  <!-- ✨ โซน 1 พ.ย. ✨ -->
   <div id="nov1-experience-container" class="step-box" style="display: none;">
     <div id="nov1-step-1" class="step-box">
-      <div class="envelope-box roll-in-anim"><div class="envelope-icon">📅</div><div class="sparkle-heart pulse-anim">✨</div></div>
+      <div class="envelope-box roll-in-anim"><div class="envelope-icon">💙</div><div class="sparkle-heart pulse-anim">✨</div></div>
       <div class="welcome-card">
         <div class="morning-title">Welcome to November! 🍂💖</div>
         <p class="special-today-text" style="font-weight: 500; color: #475569; line-height: 1.6;">
@@ -527,7 +506,7 @@
           <source src="13c2fea0-ede3-481f-a003-76bb4b6776e5.mp4" type="video/mp4">
         </video>
       </div>
-      <button id="nov1-finish-btn" class="next-btn bounce-anim" style="margin-top: 15px; display: none;" onclick="finishNov1Experience()">📝 ไปเขียนไดอารี่ของวันนี้กัน 💌</button>
+      <button id="nov1-finish-btn" class="next-btn bounce-anim" style="margin-top: 15px; display: none; background: linear-gradient(135deg, #38bdf8, #0ea5e9);" onclick="finishNov1Experience()">📝 ไปเขียนไดอารี่ของวันนี้กัน 💌</button>
     </div>
   </div>
 
@@ -673,12 +652,11 @@
   </div>
 </div>
 
-<!-- 🔮 ป๊อปอัปผลลัพธ์ ตู้ไปรษณีย์ (Scrollable) -->
+<!-- 🔮 ป๊อปอัปอ่านจดหมายจากตู้ไปรษณีย์ (Scrollable แก้ให้รูปไม่ล้นแล้ว) -->
 <div id="drawnLetterModal" class="popup-modal">
   <div class="popup-content drawn-letter-modal">
     <div class="drawn-letter-title">💌 จดหมายความทรงจำ</div>
     
-    <!-- 🌟 เลื่อนอ่านข้อความก่อน ค่อยลงมาเจอรูปภาพ -->
     <div class="drawn-letter-scroll-area custom-scrollbar">
       <div class="drawn-letter-text" id="drawnLetterText">...</div>
       
@@ -706,7 +684,7 @@
   </div>
 </div>
 
-<!-- 🔒 ป๊อปอัปเกมทายรหัส -->
+<!-- 🔒 ป๊อปอัปทายรหัส (ธีมฟ้า) -->
 <div id="unlockModal" class="popup-modal">
   <div class="unlock-box">
     <div class="unlock-icon">🔒</div>
@@ -984,6 +962,8 @@
   }
   
   function finishNov1Experience() {
+    const v = document.getElementById('nov1Video');
+    v.pause(); v.currentTime = 0; // ตัดเสียงออกชัวร์ๆ
     document.getElementById('nov1-experience-container').style.display = 'none';
     proceedToNotesBoard(1); 
   }
@@ -1034,9 +1014,18 @@
     for(let i=1; i<=days; i++) {
       let extraClass = ''; let crownHtml = '';
       
-      if (currentViewingMonthIndex === 8 && i === 3) { extraClass = 'special-day'; crownHtml = '<div class="crown-icon">👑</div>'; }
-      else if (currentViewingMonthIndex === 10 && i === 21) { extraClass = 'nov21-day'; crownHtml = '<div class="crown-icon" style="animation: none;">🤍</div>'; }
-      else if (currentViewingMonthIndex === 10 && i === 24) { extraClass = 'loy-krathong-day'; crownHtml = '<div class="crown-icon">🏮</div>'; }
+      if (currentViewingMonthIndex === 10 && i === 1) { 
+          extraClass = 'nov1-day'; crownHtml = '<div class="crown-icon" style="font-size:14px;">💙</div>'; 
+      }
+      else if (currentViewingMonthIndex === 8 && i === 3) { 
+          extraClass = 'special-day'; crownHtml = '<div class="crown-icon">👑</div>'; 
+      }
+      else if (currentViewingMonthIndex === 10 && i === 21) { 
+          extraClass = 'nov21-day'; crownHtml = '<div class="crown-icon" style="animation: none;">🤍</div>'; 
+      }
+      else if (currentViewingMonthIndex === 10 && i === 24) { 
+          extraClass = 'loy-krathong-day'; crownHtml = ''; // ไม่ให้เด่น รอให้กดเข้าไปถึงจะเจอ
+      }
 
       grid.innerHTML += `<div class="day ${extraClass}" id="cal-day-${i}" onclick="clickDay(${i})">${crownHtml}${i}</div>`;
     }
@@ -1071,7 +1060,7 @@
 
   function clickDay(day) {
     if (currentViewingMonthIndex === 8 && day === 3) { document.getElementById('sept3ChoiceModal').style.display = 'flex'; lockScroll(); } 
-    else if (currentViewingMonthIndex === 10 && day === 1) { startNov1Experience(); } // ✨ เข้า Event 1 พ.ย.
+    else if (currentViewingMonthIndex === 10 && day === 1) { startNov1Experience(); }
     else if (currentViewingMonthIndex === 10 && day === 21) { document.getElementById('nov21Modal').style.display = 'flex'; lockScroll(); }
     else if (currentViewingMonthIndex === 10 && day === 24) { document.getElementById('loyKrathongModal').style.display = 'flex'; lockScroll(); }
     else { proceedToNotesBoard(day); }
@@ -1140,7 +1129,6 @@
       let senderClass = note.from && note.from.includes('มาย') ? ' note-may' : ' note-k';
       let pinIcon = '💖'; let isUnlockedPast = false;
 
-      // ลบข้อความที่โชว์ออก เปลี่ยนเป็นซองจดหมายปิดสนิท
       if (timeCapsule) { 
         noteEl.className = 'envelope-note time-capsule' + senderClass; pinIcon = '⏳'; 
       } 
@@ -1190,7 +1178,7 @@
   function showUnlockError(msg) { const err = document.getElementById('unlockErrorMsg'); err.innerText = msg; err.style.display = 'block'; err.classList.remove('bounce-anim'); void err.offsetWidth; err.classList.add('bounce-anim'); }
 
   function openNoteDetail(note, isUnlockedPast = false) {
-    document.getElementById('detailFromTo').innerHTML = `ส่งความรู้สึกจาก: <span style="color:#ff477e;">${note.from}</span> 💌`;
+    document.getElementById('detailFromTo').innerHTML = `ส่งความรู้สึกจาก: <span style="color:#0284c7;">${note.from}</span> 💌`;
     const textEl = document.getElementById('detailText');
     if(note.text && note.text.trim() !== '') { textEl.innerText = note.text; textEl.style.display = 'block'; } else { textEl.style.display = 'none'; }
     const imgEl = document.getElementById('detailImage');
@@ -1220,14 +1208,15 @@
     document.getElementById('home-btn').style.display = 'none'; currentViewingDay = null; noteToUnlock = null; 
     document.getElementById('daily-notes-sec').style.display = 'none'; document.getElementById('dynamic-calendar-sec').style.display = 'none';
     
-    // เคลียร์วิดีโอ 3 ก.ย. และ 1 พ.ย.
+    // เคลียร์วิดีโอทั้งหมดและปิดเสียง
     const bgMusic = document.getElementById('bgMusic'); const video = document.getElementById('myVideo'); const nov1Video = document.getElementById('nov1Video');
-    if (bgMusic) bgMusic.pause(); if (video) video.pause(); if (nov1Video) nov1Video.pause();
+    if (bgMusic) bgMusic.pause(); if (video) { video.pause(); video.currentTime = 0; } if (nov1Video) { nov1Video.pause(); nov1Video.currentTime = 0; }
     
     document.getElementById('sept3-experience-container').style.display = 'none';
     document.getElementById('step-1-intro').style.display = 'block'; document.getElementById('step-2-video').style.display = 'none'; document.getElementById('step-3-rain-text').style.display = 'none'; document.getElementById('step-4-main').style.display = 'none'; document.getElementById('step-5-final').style.display = 'none'; document.getElementById('typewriter-text').innerHTML = ''; typeIndex = 0; 
     
     document.getElementById('nov1-experience-container').style.display = 'none';
+    
     document.getElementById('memory-box-step').style.display = 'block'; document.getElementById('memory-box-step').scrollIntoView({ behavior: 'smooth' }); 
   }
 
