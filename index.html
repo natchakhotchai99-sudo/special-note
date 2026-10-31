@@ -20,6 +20,9 @@
     ::-webkit-scrollbar-track { background: #f1f5f9; border-radius: 10px; }
     ::-webkit-scrollbar-thumb { background: #fbcfe8; border-radius: 10px; }
     ::-webkit-scrollbar-thumb:hover { background: #f472b6; }
+    
+    /* คลาสสำหรับพื้นที่เลื่อนในป๊อปอัป */
+    .custom-scrollbar { overflow-y: auto; padding-right: 5px; }
 
     .shake-screen { animation: shakeScreenAnim 0.4s cubic-bezier(0.36, 0.07, 0.19, 0.97) both; }
     @keyframes shakeScreenAnim { 0% { transform: translate(3px, 2px) rotate(0deg); } 20% { transform: translate(-3px, -2px) rotate(-1deg); } 40% { transform: translate(-3px, 2px) rotate(1deg); } 60% { transform: translate(3px, -2px) rotate(0deg); } 80% { transform: translate(1px, -1px) rotate(1deg); } 100% { transform: translate(0, 0) rotate(0deg); } }
@@ -27,6 +30,8 @@
     @keyframes glowing { from { text-shadow: 0 0 5px #fff, 0 0 10px #ff477e; } to { text-shadow: 0 0 10px #fff, 0 0 20px #ff758c; } }
     .float-anim { animation: floatBox 3s ease-in-out infinite; }
     @keyframes floatBox { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+    .sparkle { position: absolute; font-size: 20px; pointer-events: none; animation: sparkleAnim 1.5s infinite; z-index: 10; }
+    @keyframes sparkleAnim { 0% { transform: scale(0) rotate(0deg); opacity: 0; } 50% { transform: scale(1.5) rotate(180deg); opacity: 1; } 100% { transform: scale(0) rotate(360deg); opacity: 0; } }
 
     /* 🎁 Greeting Screen */
     #greeting-overlay { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: linear-gradient(135deg, #ffccd5 0%, #ffe4e8 100%); z-index: 10005; display: flex; flex-direction: column; justify-content: center; align-items: center; transition: opacity 0.8s ease, transform 0.8s ease; }
@@ -66,7 +71,7 @@
     .glass-liquid { height: 100%; width: 0%; background: linear-gradient(90deg, #ff758c, #ff0055); box-shadow: 0 0 20px #ff477e, inset 0 2px 5px rgba(255,255,255,0.6); border-radius: 18px; transition: width 1.5s cubic-bezier(0.25, 1, 0.5, 1); position: relative; }
     .glass-liquid::after { content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background-image: radial-gradient(circle, rgba(255,255,255,0.6) 15%, transparent 20%), radial-gradient(circle, rgba(255,255,255,0.4) 15%, transparent 20%); background-size: 15px 15px, 20px 20px; background-position: 0 0, 10px 10px; animation: bubbles 2s linear infinite; border-radius: 18px; }
 
-    /* 🚨 ตู้กระจกทุบ */
+    /* 🚨 ตู้กระจกทุบเมื่อคิดถึงฉุกเฉิน (Emergency Miss You 3D) */
     .emergency-wrapper { margin-bottom: 25px; background: #ffffff; padding: 25px 20px; border-radius: 28px; border: 4px solid #ffe4e6; box-shadow: 0 15px 35px rgba(225, 29, 72, 0.15); display: flex; flex-direction: column; align-items: center; position: relative; overflow: hidden; }
     .emergency-wrapper::before { content:''; position: absolute; top:0; left:0; right:0; height: 8px; background: repeating-linear-gradient(45deg, #fbbf24, #fbbf24 10px, #000 10px, #000 20px); }
     .emergency-title { font-size: 16px; font-weight: 700; color: #e11d48; margin-bottom: 25px; margin-top: 10px; }
@@ -82,15 +87,16 @@
     @keyframes hammerSwing { 0%, 100% { transform: rotate(10deg); } 50% { transform: rotate(-30deg); } }
     .emergency-warning { font-size: 13px; color: #be185d; font-weight: 600; margin-top: 25px; background: rgba(255,228,230,0.8); padding: 8px 15px; border-radius: 12px; border: 1px dashed #fda4af; text-align: center;}
 
-    /* 🎬 โฮโลแกรมวิดีโอ (ล็อกจอ) */
+    /* 🎬 โอเวอร์เลย์วิดีโอ (ล็อกหน้าจอ + ไม่มี controls) */
     #emergency-video-overlay { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(15, 23, 42, 0.98); z-index: 10020; display: none; flex-direction: column; justify-content: center; align-items: center; backdrop-filter: blur(20px); animation: fadeIn 0.8s; padding: 20px; overflow: hidden; }
     .video-glow-box { position: relative; padding: 6px; background: linear-gradient(135deg, #ff7eb3, #ff758c); border-radius: 24px; box-shadow: 0 0 40px rgba(255, 117, 140, 0.6), 0 0 80px rgba(255, 126, 179, 0.4); animation: pulseGlowBox 2s infinite alternate; width: 100%; max-width: 420px; }
     @keyframes pulseGlowBox { from { box-shadow: 0 0 30px rgba(255, 117, 140, 0.5); } to { box-shadow: 0 0 60px rgba(255, 117, 140, 0.8), 0 0 100px rgba(255, 126, 179, 0.6); } }
-    #emergency-video { width: 100%; display: block; border-radius: 18px; border: 4px solid #fff; background: #000; }
+    /* ปิดไม่ให้แตะวิดีโอเพื่อหยุดได้ จะได้ดูเป็นหนัง (pointer-events: none) */
+    #emergency-video { width: 100%; display: block; border-radius: 18px; border: 4px solid #fff; background: #000; pointer-events: none; }
     .close-video-btn { margin-top: 30px; background: transparent; color: #ff7eb3; border: 2px solid #ff7eb3; padding: 12px 35px; border-radius: 30px; font-size: 16px; font-family: 'Kanit'; font-weight: 700; cursor: pointer; transition: all 0.3s; }
     .close-video-btn:hover { background: #ff7eb3; color: #fff; box-shadow: 0 0 20px rgba(255, 126, 179, 0.5); }
 
-    /* 📮💌 ตู้ไปรษณีย์เวทมนตร์ (Magical Mailbox) ดึงโน้ตอดีตมาสุ่มอ่าน */
+    /* 📮💌 ตู้ไปรษณีย์เวทมนตร์ (Magical Mailbox) */
     .mailbox-wrapper { margin-bottom: 25px; position: relative; width: 100%; display: flex; flex-direction: column; align-items: center; background: #fffdf0; padding: 25px 20px 20px 20px; border-radius: 24px; border: 3px dashed #fcd34d; box-shadow: inset 0 0 20px rgba(245, 158, 11, 0.1); }
     .mailbox-header { font-size: 17px; font-weight: 700; color: #d97706; margin-bottom: 8px; }
     .mailbox-instruction { font-size: 13px; color: #b45309; margin-bottom: 25px; background: rgba(255,255,255,0.7); padding: 5px 15px; border-radius: 12px; font-weight: 500; text-align: center; }
@@ -154,20 +160,26 @@
     .crown-icon { position: absolute; top: -10px; font-size: 16px; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3)); z-index: 6; animation: floatBox 2s infinite; }
     .locked-legend-box { display: none; margin-top: 20px; padding: 15px; background: #fffbeb; border: 2px dashed #f59e0b; border-radius: 16px; font-size: 14px; color: #b45309; font-weight: 600; text-align: center; box-shadow: 0 4px 10px rgba(245,158,11,0.1); animation: popUp 0.5s; }
 
-    /* 📝 กระดานโน้ตเฉพาะวัน (หน้าป้อนข้อมูล) */
+    /* 📝 กระดานโน้ต (หน้าป้อนข้อมูล) */
     .shared-note-box { background: #fffdf0; border: 2px dashed #fcd34d; border-radius: 20px; padding: 18px; text-align: left; margin-bottom: 15px; position: relative; box-shadow: inset 0 0 15px rgba(245,158,11,0.1); transition: background 0.3s; }
     .shared-note-title { font-size: 17px; font-weight: 700; color: #d97706; margin-bottom: 15px; display: flex; align-items: center; justify-content: center; gap: 8px; border-bottom: 1px dashed #fcd34d; padding-bottom: 12px; }
+    
     .past-note-message { display: none; text-align: center; padding: 15px; background: #f0f9ff; border-radius: 18px; margin-bottom: 15px; border: 2px dashed #7dd3fc; color: #0284c7; font-weight: 600; box-shadow: inset 0 0 12px rgba(125,211,252,0.3); animation: popUp 0.4s; }
+    
     .note-meta-inputs { display: flex; justify-content: center; margin-bottom: 15px; width: 100%; }
     .input-col { flex: 1; max-width: 240px; display: flex; flex-direction: column; text-align: center; }
     .input-label { font-size: 14px; color: #b45309; font-weight: 700; margin-bottom: 8px; }
     .note-input-small { width: 100%; border: 2px solid #fcd34d; border-radius: 12px; padding: 12px; font-family: 'Kanit'; font-size: 16px; outline: none; background: #ffffff; color: #4a5568; cursor: pointer; font-weight: 600; text-align: center; }
     .note-input { width: 100%; height: 90px; border: 2px solid #fef08a; border-radius: 14px; padding: 15px; font-family: 'Kanit'; font-size: 15px; resize: none; background: #ffffff; outline: none; }
+    
     .media-buttons { display: flex; gap: 10px; margin-top: 12px; }
     .record-btn, .image-upload-btn { flex: 1; border: 2px solid; padding: 12px; border-radius: 14px; font-family: 'Kanit'; font-weight: 600; cursor: pointer; transition: 0.3s; text-align: center; font-size: 14px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
     .record-btn { background: #fef08a; border-color: #fcd34d; color: #92400e; }
+    .record-btn:hover { background: #fde047; transform: translateY(-2px); }
     .record-btn.recording { background: #fca5a5; border-color: #ef4444; color: white; animation: pulse 1s infinite; }
     .image-upload-btn { background: #fce7f3; border-color: #fbcfe8; color: #be185d; }
+    .image-upload-btn:hover { background: #fbcfe8; transform: translateY(-2px); }
+    
     .media-preview-box { display: none; background: #fffbeb; border: 1px dashed #f59e0b; padding: 10px; border-radius: 12px; margin-top: 10px; text-align: center; }
     .media-preview-box img { max-width: 100%; max-height: 150px; border-radius: 8px; object-fit: contain; margin-bottom: 5px; border: 1px solid #fcd34d; }
     .lock-toggle-box { background: #ffffff; border: 2px dashed #fcd34d; border-radius: 14px; padding: 18px; margin: 15px 0; font-size: 15px; color: #b45309; }
@@ -182,7 +194,7 @@
     .hint-input-wrapper input, .hint-input-wrapper textarea { width: 100%; border: 2px dashed #f59e0b; border-radius: 12px; padding: 14px; font-family: 'Kanit'; font-size: 15px; outline: none; background: #fffbeb; text-align: center; }
     .save-note-btn { margin-top: 15px; background: linear-gradient(135deg, #f59e0b, #d97706); color: white; border: none; padding: 15px 20px; border-radius: 16px; font-family: 'Kanit'; font-size: 17px; font-weight: 700; cursor: pointer; width: 100%; box-shadow: 0 6px 15px rgba(217, 119, 6, 0.4); }
 
-    /* 💌 ดีไซน์ใหม่ซองจดหมายจิ๋ว (Mini Envelopes) ปิดข้อความไว้ ไม่ให้ลายตา */
+    /* 💌 ดีไซน์ใหม่ซองจดหมายจิ๋ว (Mini Envelopes) */
     .notes-board { display: flex; flex-wrap: wrap; gap: 15px; justify-content: flex-start; border-top: 2px dashed #fcd34d; padding-top: 25px; margin-top: 15px;}
     .envelope-note { 
       width: calc(50% - 7.5px); aspect-ratio: 1.25; 
@@ -195,20 +207,11 @@
     }
     .envelope-note:nth-child(even) { animation-delay: 0.8s; animation-duration: 4.5s; }
     
-    /* รอยพับซองจดหมาย (Flap) */
-    .env-flap {
-      position: absolute; top: 0; left: 0; width: 100%; height: 55%;
-      background: rgba(255,255,255,0.9);
-      clip-path: polygon(0 0, 100% 0, 50% 100%);
-      border-bottom: 2px solid rgba(0,0,0,0.05);
-      z-index: 2;
-    }
-    
+    .env-flap { position: absolute; top: 0; left: 0; width: 100%; height: 55%; background: rgba(255,255,255,0.9); clip-path: polygon(0 0, 100% 0, 50% 100%); border-bottom: 2px solid rgba(0,0,0,0.05); z-index: 2; }
     .envelope-note:hover { transform: scale(1.05) translateY(-5px) !important; box-shadow: 0 12px 25px rgba(0,0,0,0.15); z-index: 10; }
     
     @keyframes floatNoteAnim { 0% { transform: translateY(0); } 50% { transform: translateY(-6px); } 100% { transform: translateY(0); } }
     
-    /* สีของซองจดหมาย */
     .envelope-note.note-may { background: linear-gradient(135deg, #e0f2fe, #f0f9ff); border: 2px solid #bae6fd; }
     .envelope-note.note-may .env-flap { background: #bae6fd; }
     .envelope-note.note-may .env-to { color: #0369a1; }
@@ -223,13 +226,11 @@
     
     .envelope-note.locked-note { background: linear-gradient(135deg, #f8fafc, #f1f5f9) !important; border: 2px dashed #cbd5e1 !important; }
     .envelope-note.locked-note .env-flap { background: #e2e8f0; }
-    
     .envelope-note.time-capsule { background: linear-gradient(135deg, #e2e8f0, #cbd5e1) !important; border: 2px dashed #94a3b8 !important; }
     .envelope-note.time-capsule .env-flap { background: #cbd5e1; }
     
     .env-seal { position: absolute; top: 45%; left: 50%; transform: translate(-50%, -50%); font-size: 24px; z-index: 4; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2)); }
     .env-seal.magic-pin { animation: floatBox 2s ease-in-out infinite, glowing 1.5s infinite alternate; font-size: 28px; }
-    
     .env-content { margin-top: 35px; display: flex; flex-direction: column; align-items: center; z-index: 3; }
     .env-to { font-size: 14px; font-weight: 700; word-break: break-word; line-height: 1.2; margin-bottom: 2px; background: rgba(255,255,255,0.7); padding: 2px 10px; border-radius: 10px;}
     .mini-icons { font-size: 12px; margin-top: 4px; }
@@ -246,12 +247,13 @@
     .summary-stat { font-size: 18px; color: #4a5568; font-weight: 600; margin: 15px 0; background: white; padding: 15px; border-radius: 16px; box-shadow: 0 4px 10px rgba(0,0,0,0.05); }
     .summary-unlock-text { font-size: 15px; color: #059669; font-weight: 700; background: #d1fae5; padding: 12px; border-radius: 12px; border: 2px dashed #10b981; margin-bottom: 20px; animation: pulse 2s infinite; }
     
-    /* 📜 ป๊อปอัปอ่านจดหมายจากตู้ไปรษณีย์ (Scrollable) */
+    /* 📜 ป๊อปอัปอ่านจดหมายจากตู้ไปรษณีย์ (Scrollable แก้ให้รูปไม่ล้นแล้ว) */
     .drawn-letter-modal { background: linear-gradient(135deg, #fef3c7, #fffdf0); border: 4px solid #f59e0b; padding: 30px 20px 20px 20px; display: flex; flex-direction: column; max-height: 85vh; }
     .drawn-letter-title { font-size: 20px; font-weight: 700; color: #d97706; margin-bottom: 15px; border-bottom: 2px dashed #fcd34d; padding-bottom: 10px; flex-shrink: 0;}
-    .drawn-letter-text { font-size: 16px; color: #4a5568; font-weight: 500; line-height: 1.6; background: rgba(255,255,255,0.8); padding: 20px; border-radius: 16px; box-shadow: inset 0 0 10px rgba(0,0,0,0.05); margin-bottom: 15px; text-align: left; word-break: break-word; overflow-y: auto; max-height: 40vh; }
-    .drawn-letter-from { font-size: 14px; font-weight: 700; color: #b45309; text-align: right; flex-shrink: 0;}
-    .drawn-letter-date { font-size: 12px; color: #94a3b8; text-align: right; margin-top: 5px; flex-shrink: 0;}
+    .drawn-letter-scroll-area { overflow-y: auto; max-height: 50vh; padding-right: 5px; text-align: left; }
+    .drawn-letter-text { font-size: 16px; color: #4a5568; font-weight: 500; line-height: 1.6; background: rgba(255,255,255,0.8); padding: 20px; border-radius: 16px; box-shadow: inset 0 0 10px rgba(0,0,0,0.05); margin-bottom: 15px; word-break: break-word; }
+    .drawn-letter-from { font-size: 14px; font-weight: 700; color: #b45309; text-align: right; flex-shrink: 0; margin-top: 10px;}
+    .drawn-letter-date { font-size: 12px; color: #94a3b8; text-align: right; margin-top: 2px; flex-shrink: 0;}
     
     /* 💌 Popup อ่านโน้ต (Scrollable) */
     .read-note-content { background: #fffdf0; border: 3px solid #fcd34d; border-radius: 24px; padding: 40px 24px 24px 24px; text-align: left; max-width: 380px; width: 100%; animation: popUp 0.4s; max-height: 85vh; display: flex; flex-direction: column;}
@@ -259,7 +261,7 @@
     .read-note-fromto { font-weight: 700; color: #b45309; font-size: 18px; margin-bottom: 15px; border-bottom: 2px dashed #fcd34d; padding-bottom: 12px; text-align: center; flex-shrink: 0;}
     .read-note-text-container { overflow-y: auto; max-height: 45vh; padding-right: 5px; margin-bottom: 15px; }
     .read-note-text { font-size: 16px; color: #374151; line-height: 1.6; font-weight: 500; word-break: break-word; }
-    .detail-image { width: 100%; border-radius: 12px; margin-bottom: 15px; border: 2px solid #fff; }
+    .detail-image { width: 100%; border-radius: 12px; margin-top: 10px; margin-bottom: 15px; object-fit: contain; border: 2px solid #fff; }
     .secret-revealed-box { margin-top: 10px; background: #ecfdf5; border: 2px dashed #10b981; padding: 15px; border-radius: 16px; text-align: center; display: none; animation: popUp 0.5s; flex-shrink: 0;}
     .secret-revealed-pin { font-size: 24px; font-weight: bold; color: #e11d48; letter-spacing: 4px; background: white; padding: 5px 15px; border-radius: 10px; display: inline-block; margin-top: 5px; }
     .unlock-box { background: #f8fafc; border: 3px solid #cbd5e1; border-radius: 24px; padding: 30px 20px; text-align: center; max-width: 340px; width: 100%; animation: popUp 0.3s; }
@@ -327,11 +329,12 @@
   <button class="open-box-btn" onclick="openPackage()">✨ แตะเพื่อเปิดกล่อง!</button>
 </div>
 
-<!-- 🚨 โอเวอร์เลย์วิดีโอฉุกเฉิน (ล็อกหน้าจอ) -->
+<!-- 🚨 โอเวอร์เลย์วิดีโอฉุกเฉิน (ล็อกหน้าจอ + ไร้ปุ่มกวนใจเล่นอัตโนมัติ) -->
 <div id="emergency-video-overlay">
   <div style="font-size: 24px; color: #a78bfa; font-weight: 700; margin-bottom: 20px; font-family: 'Kanit';" class="magic-glow">💖 Emergency Miss You 💖</div>
   <div class="video-glow-box">
-    <video id="emergency-video" controls playsinline>
+    <!-- เอา controls ออก และใช้ pointer-events: none เพื่อป้องกันการกดหยุด/ดาวน์โหลด -->
+    <video id="emergency-video" playsinline disablePictureInPicture style="pointer-events: none;">
       <source src="ae59483c-7771-4b6c-a736-d52859c39d23.mp4" type="video/mp4">
     </video>
   </div>
@@ -388,7 +391,7 @@
       <div id="mailbox-status" class="shake-status">✨ ตู้ไปรษณีย์พร้อมแล้ว ลองเปิดดูสิ!</div>
       <button id="mailboxBtn" class="mail-btn" onclick="drawFromMailbox()">📬 สุ่มเปิดจดหมาย!</button>
       
-      <!-- จดหมายบิน (ซ่อนไว้ก่อน) -->
+      <!-- จดหมายบิน -->
       <div id="flying-letter" style="display: none; position: absolute; z-index: 100; font-size: 55px; filter: drop-shadow(0 10px 10px rgba(0,0,0,0.3));">💌</div>
     </div>
 
@@ -636,13 +639,17 @@
   <div class="popup-content drawn-letter-modal">
     <div class="drawn-letter-title">💌 จดหมายความทรงจำ</div>
     
-    <div class="drawn-letter-text" id="drawnLetterText">...</div>
-    
-    <div id="drawnAudioContainer" style="display: none; margin-bottom: 15px; background: rgba(255,255,255,0.6); padding: 10px; border-radius: 12px; border: 1px dashed #fcd34d;">
-      <div style="font-size: 12px; color: #b45309; font-weight: 700; margin-bottom: 5px; text-align: center;">🎵 เสียงจากในจดหมาย:</div>
-      <audio id="drawnAudio" controls style="width: 100%; height: 35px; outline: none;"></audio>
+    <!-- 🌟 เลื่อนอ่านข้อความก่อน ค่อยลงมาเจอรูปภาพ -->
+    <div class="drawn-letter-scroll-area custom-scrollbar">
+      <div class="drawn-letter-text" id="drawnLetterText">...</div>
+      
+      <div id="drawnAudioContainer" style="display: none; margin-bottom: 15px; background: rgba(255,255,255,0.6); padding: 10px; border-radius: 12px; border: 1px dashed #fcd34d;">
+        <div style="font-size: 12px; color: #b45309; font-weight: 700; margin-bottom: 5px; text-align: center;">🎵 เสียงจากในจดหมาย:</div>
+        <audio id="drawnAudio" controls style="width: 100%; height: 35px; outline: none;"></audio>
+      </div>
+      
+      <img id="drawnImage" class="detail-image" src="" style="display: none; border-color: #fcd34d;">
     </div>
-    <img id="drawnImage" class="detail-image" src="" style="display: none; border-color: #fcd34d;">
     
     <div class="drawn-letter-from" id="drawnLetterFrom"></div>
     <div class="drawn-letter-date" id="drawnLetterDate"></div>
@@ -690,13 +697,15 @@
     <div class="read-note-fromto" id="detailFromTo"></div>
     
     <div class="read-note-text-container custom-scrollbar">
-      <img id="detailImage" class="detail-image" src="" style="display: none;">
       <div class="read-note-text" id="detailText"></div>
+      
+      <div id="detailAudioContainer" style="display: none; margin-bottom: 15px;">
+        <audio id="detailAudio" controls style="width: 100%;"></audio>
+      </div>
+      
+      <img id="detailImage" class="detail-image" src="" style="display: none;">
     </div>
     
-    <div id="detailAudioContainer" style="display: none; margin-bottom: 15px;">
-      <audio id="detailAudio" controls style="width: 100%;"></audio>
-    </div>
     <div id="secretRevealBox" class="secret-revealed-box"></div>
     <button class="choice-btn bad-btn" style="width: 100%; margin-top: 15px;" onclick="closePopup('noteDetailModal')">พับเก็บจดหมาย 💌</button>
   </div>
@@ -1068,7 +1077,7 @@
       let senderClass = note.from && note.from.includes('มาย') ? ' note-may' : ' note-k';
       let pinIcon = '💖'; let isUnlockedPast = false;
 
-      // ลบ preview text ออก เปลี่ยนเป็นซองจดหมายจิ๋วล้วนๆ
+      // ลบข้อความที่โชว์ออก เปลี่ยนเป็นซองจดหมายปิดสนิท
       if (timeCapsule) { 
         noteEl.className = 'envelope-note time-capsule' + senderClass; pinIcon = '⏳'; 
       } 
@@ -1185,7 +1194,6 @@
   function stopScan() { if (hasCompletedScan) return; document.getElementById('laser').classList.remove('scanning'); clearTimeout(scanTimer); clearInterval(heartbeatInterval); document.getElementById('heartbeat-status').innerText = ''; document.getElementById('lie-result').innerHTML = '<span style="color: #e53e3e;">⚠️ สแกนยังไม่เสร็จ! แตะค้างไว้จนกว่าจะเสร็จน้า</span>'; }
   function finishScan() { hasCompletedScan = true; document.getElementById('laser').classList.remove('scanning'); clearInterval(heartbeatInterval); document.getElementById('heartbeat-status').innerHTML = '💓 135 BPM (หัวใจเต้นแรงมาก!)'; document.getElementById('lie-result').innerHTML = `🚨 <strong>RESULT: DETECTED!</strong><br><span style="color: #ff477e;">"ตรวจพบความคิดถึง 100% (ห้ามปฏิเสธเด็ดขาด!)" 🥰✨</span>`; const finalBtn = document.getElementById('final-btn-wrapper'); finalBtn.style.display = 'block'; setTimeout(() => { finalBtn.classList.add('show'); }, 600); }
   function goToNextSection() { document.getElementById('step-4-main').style.display = 'none'; document.getElementById('step-5-final').style.display = 'block'; }
-
 </script>
 
 </body>
